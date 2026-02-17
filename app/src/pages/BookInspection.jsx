@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
-import { GoogleMap, Marker, useJsApiLoader } from "@react-google-maps/api";
+import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
+import AdvancedMarker from "./AdvancedMarker";
 import "./BookInspection.css";
 
 const CUSTOMER_API_URL =
   import.meta.env.VITE_CUSTOMER_API_BASE_URL || "http://localhost:5005";
+
+const GOOGLE_MAPS_LIBRARIES = ["marker"];
 
 async function geocodeAddress(address) {
   const res = await fetch(
@@ -39,6 +42,7 @@ export default function BookInspection() {
   const [selectedLat, setSelectedLat] = useState(null);
   const [selectedLng, setSelectedLng] = useState(null);
   const [markerPosition, setMarkerPosition] = useState(null);
+  const [mapInstance, setMapInstance] = useState(null);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const [mapError, setMapError] = useState("");
@@ -52,6 +56,7 @@ export default function BookInspection() {
 
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
+    libraries: GOOGLE_MAPS_LIBRARIES,
   });
 
   useEffect(() => {
@@ -414,16 +419,16 @@ export default function BookInspection() {
                   mapContainerStyle={mapContainerStyle}
                   center={markerPosition}
                   zoom={14}
+                  options={{
+                    mapId: import.meta.env.VITE_GOOGLE_MAPS_MAP_ID,
+                  }}
+                  onLoad={(map) => setMapInstance(map)}
                 >
                   {markerPosition && (
-                    <Marker
+                    <AdvancedMarker
+                      map={mapInstance}
                       position={markerPosition}
-                      draggable
-                      onDragEnd={(event) => {
-                        const lat = event.latLng.lat();
-                        const lng = event.latLng.lng();
-                        setMarkerPosition({ lat, lng });
-                      }}
+                      onDragEnd={(coords) => setMarkerPosition(coords)}
                     />
                   )}
                 </GoogleMap>
