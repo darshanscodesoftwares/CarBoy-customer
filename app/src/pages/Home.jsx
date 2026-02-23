@@ -45,10 +45,10 @@ export default function Home() {
 
 
       <section className="about">
-        <h3 className="about-title">Why Choose CarBoy?</h3>
+        <h3 className="about-title">Why Choose MYCARBOY?</h3>
 
         <p className="about-short">
-          CarBoy.in is where trust meets the road. We eliminate the fear of buying a used car and the guesswork of purchasing a new one by delivering smart, expert inspections that dig deep-from engine health and electronics to hidden accident damage.
+          MYCARBOY is where trust meets the road. We eliminate the fear of buying a used car and the guesswork of purchasing a new one by delivering smart, expert inspections that dig deep-from engine health and electronics to hidden accident damage.
           {/* You receive a 100% unbiased, detailed report you can rely on, personally reviewed with the founder’s meticulous attention.  */}
           Stop worrying about unexpected repairs, mitigate your risks, and drive away with complete confidence.
           <br /><br />
@@ -239,10 +239,10 @@ export default function Home() {
 
 
       {/* ------------------------------
-          WHY CHOOSE CARBOY?
+          WHY CHOOSE MYCARBOY?
       ------------------------------ */}
       <section className="why-section">
-        <h3 className="why-title">Why Choose CARBOY?</h3>
+        <h3 className="why-title">Why Choose MYCARBOY?</h3>
 
         <div className="why-grid">
           <div className="why-box">
@@ -284,7 +284,7 @@ export default function Home() {
 
         <div className="testimonial-box">
           <p className="testimonial-text">
-            “I recently used CarBoy for a used-car inspection, and I couldn't be
+            “I recently used MYCARBOY for a used-car inspection, and I couldn't be
             happier. Extremely professional team, detailed report, and complete
             peace of mind. Highly recommended!”
           </p>
@@ -324,7 +324,7 @@ export default function Home() {
 
 
       <footer className="footer">
-        © {new Date().getFullYear()} CarBoy — All Rights Reserved.
+        © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
       </footer>
     </>
   );

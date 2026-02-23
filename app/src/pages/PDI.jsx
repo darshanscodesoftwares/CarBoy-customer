@@ -134,7 +134,7 @@ export default function PDI() {
       </section>
 
       <footer className="footer">
-        © {new Date().getFullYear()} CarBoy — All Rights Reserved.
+        © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
       </footer>
     </>
   );

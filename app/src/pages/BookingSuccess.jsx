@@ -12,7 +12,7 @@ export default function BookingSuccess() {
         <p>
           Your Request ID: <strong>{requestId || "Pending"}</strong>
         </p>
-        <p>Our team will review and assign a technician.</p>
+        <p>Our team will review and assign a Inspection Expert.</p>
       </div>
     </div>
   );

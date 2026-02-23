@@ -36,7 +36,7 @@ export default function App() {
     <div className="app-container">
       {/* NAVBAR */}
       <nav className="navbar">
-        <h1 className="logo">CARBOY</h1>
+        <h1 className="logo">MYCARBOY</h1>
 
         <ul className="nav-links">
           <li>

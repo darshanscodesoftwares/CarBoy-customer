@@ -23,7 +23,7 @@ export default function About() {
           </h2>
 
           <p className="about-desc">
-            At CARBOY, we are dedicated to helping car buyers make informed and
+            At <strong>MYCARBOY</strong>, we are dedicated to helping car buyers make informed and
             confident decisions. Specializing in comprehensive used car inspections
             and pre-delivery inspections (PDI), our mission is to ensure you drive
             away with a vehicle that meets your expectations and safety standards.
@@ -44,13 +44,13 @@ export default function About() {
           </p>
 
           <p className="about-desc">
-            Your trust drives us forward. Choose <strong>CARBOY</strong> for inspections you can rely on.
+            Your trust drives us forward. Choose <strong>MYCARBOY</strong> for inspections you can rely on.
           </p>
         </div>
 
         {/* RIGHT IMAGE */}
         <div className="about-right">
-          <img src={aboutImg} alt="CarBoy Team" className="about-image" />
+          <img src={aboutImg} alt="MYCARBOY Team" className="about-image" />
         </div>
       </section>
 
