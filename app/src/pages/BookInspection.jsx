@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
 import AdvancedMarker from "./AdvancedMarker";
+import { useVehicleMaster } from "../hooks/useVehicleMaster";
 import "./BookInspection.css";
 
 const CUSTOMER_API_URL =
@@ -26,11 +27,23 @@ export default function BookInspection() {
   const [searchParams] = useSearchParams();
   const urlServiceType = searchParams.get("type") || "PDI";
 
+  const {
+    brands,
+    models,
+    loadingBrands,
+    loadingModels,
+    error: vehicleError,
+    fetchModels,
+    getYearOptions,
+  } = useVehicleMaster();
+
   const [form, setForm] = useState({
     customerName: "",
     customerPhone: "",
     customerEmail: "",
+    vehicleBrandId: "",
     vehicleBrand: "",
+    vehicleModelId: "",
     vehicleModel: "",
     vehicleYear: "",
     scheduledDate: "",
@@ -88,11 +101,11 @@ export default function BookInspection() {
       nextErrors.customerEmail = "Enter a valid email address.";
     }
 
-    if (!form.vehicleBrand.trim()) {
+    if (!form.vehicleBrandId) {
       nextErrors.vehicleBrand = "Brand is required.";
     }
 
-    if (!form.vehicleModel.trim()) {
+    if (!form.vehicleModelId) {
       nextErrors.vehicleModel = "Model is required.";
     }
 
@@ -288,16 +301,41 @@ export default function BookInspection() {
         <section className="book-inspection__card">
           <h2>Vehicle Information</h2>
 
+          {vehicleError && (
+            <p style={{ color: "#e74c3c", marginBottom: "1rem" }}>{vehicleError}</p>
+          )}
+
           <div className="book-inspection__field">
             <label htmlFor="vehicleBrand">Brand *</label>
-            <input
+            <select
               id="vehicleBrand"
-              type="text"
-              value={form.vehicleBrand}
-              onChange={handleChange("vehicleBrand")}
-              placeholder="e.g., Hyundai"
+              value={form.vehicleBrandId}
+              onChange={(e) => {
+                const selectedBrand = brands.find((b) => b.id === e.target.value);
+                setForm((prev) => ({
+                  ...prev,
+                  vehicleBrandId: e.target.value,
+                  vehicleBrand: selectedBrand?.name || "",
+                  vehicleModelId: "",
+                  vehicleModel: "",
+                }));
+                if (e.target.value) {
+                  fetchModels(e.target.value);
+                }
+                setErrors((prev) => ({ ...prev, vehicleBrand: "" }));
+              }}
+              disabled={loadingBrands}
               required
-            />
+            >
+              <option value="">
+                {loadingBrands ? "Loading brands..." : "Select a brand"}
+              </option>
+              {brands.map((brand) => (
+                <option key={brand.id} value={brand.id}>
+                  {brand.name}
+                </option>
+              ))}
+            </select>
             {errors.vehicleBrand && (
               <span className="book-inspection__error">{errors.vehicleBrand}</span>
             )}
@@ -305,14 +343,34 @@ export default function BookInspection() {
 
           <div className="book-inspection__field">
             <label htmlFor="vehicleModel">Model *</label>
-            <input
+            <select
               id="vehicleModel"
-              type="text"
-              value={form.vehicleModel}
-              onChange={handleChange("vehicleModel")}
-              placeholder="e.g., Creta"
+              value={form.vehicleModelId}
+              onChange={(e) => {
+                const selectedModel = models.find((m) => m.id === e.target.value);
+                setForm((prev) => ({
+                  ...prev,
+                  vehicleModelId: e.target.value,
+                  vehicleModel: selectedModel?.name || "",
+                }));
+                setErrors((prev) => ({ ...prev, vehicleModel: "" }));
+              }}
+              disabled={!form.vehicleBrandId || loadingModels}
               required
-            />
+            >
+              <option value="">
+                {!form.vehicleBrandId
+                  ? "Select a brand first"
+                  : loadingModels
+                    ? "Loading models..."
+                    : "Select a model"}
+              </option>
+              {models.map((model) => (
+                <option key={model.id} value={model.id}>
+                  {model.name}
+                </option>
+              ))}
+            </select>
             {errors.vehicleModel && (
               <span className="book-inspection__error">{errors.vehicleModel}</span>
             )}
@@ -320,16 +378,19 @@ export default function BookInspection() {
 
           <div className="book-inspection__field">
             <label htmlFor="vehicleYear">Year *</label>
-            <input
+            <select
               id="vehicleYear"
-              type="number"
-              min={1900}
-              max={currentYear + 1}
               value={form.vehicleYear}
               onChange={handleChange("vehicleYear")}
-              placeholder="e.g., 2024"
               required
-            />
+            >
+              <option value="">Select a year</option>
+              {getYearOptions().map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
             {errors.vehicleYear && (
               <span className="book-inspection__error">{errors.vehicleYear}</span>
             )}
