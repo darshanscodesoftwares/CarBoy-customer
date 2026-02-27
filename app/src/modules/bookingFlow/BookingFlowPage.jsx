@@ -1,0 +1,409 @@
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import axios from "axios";
+import { useVehicleMaster } from "../../hooks/useVehicleMaster";
+import StepProgressBar from "./StepProgressBar";
+import StepLocation from "./StepLocation";
+import StepCarDetails from "./StepCarDetails";
+import StepPricing from "./StepPricing";
+import StepUserInfo from "./StepUserInfo";
+import StepDateTime from "./StepDateTime";
+import StepPayment from "./StepPayment";
+import EnquiryModal from "./EnquiryModal";
+import "./BookingFlow.css";
+
+const CUSTOMER_API_URL =
+  import.meta.env.VITE_CUSTOMER_API_BASE_URL || "http://localhost:5005";
+
+const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore"];
+
+export default function BookingFlowPage() {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const urlServiceType = searchParams.get("type") || "PDI";
+
+  const {
+    brands,
+    models,
+    loadingBrands,
+    loadingModels,
+    error: vehicleError,
+    fetchModels,
+    getYearOptions,
+  } = useVehicleMaster();
+
+  // Shared booking state
+  const [bookingState, setBookingState] = useState({
+    district: "",
+    isServiceable: false,
+    customerName: "",
+    customerPhone: "",
+    customerEmail: "",
+    customerNotes: "",
+    vehicleBrandId: "",
+    vehicleBrand: "",
+    vehicleModelId: "",
+    vehicleModel: "",
+    vehicleYear: "",
+    scheduledDate: "",
+    scheduledSlot: "",
+    locationAddress: "",
+    coordinates: { lat: null, lng: null },
+  });
+
+  const [currentStep, setCurrentStep] = useState(1);
+  const [errors, setErrors] = useState({});
+  const [showEnquiry, setShowEnquiry] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [serviceType, setServiceType] = useState(urlServiceType);
+
+  const currentYear = useMemo(() => new Date().getFullYear(), []);
+  const minDate = useMemo(() => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return today.toISOString().split("T")[0];
+  }, []);
+
+  // Find selected model object for pricing display
+  const selectedModel = models.find((m) => m.id === bookingState.vehicleModelId);
+
+  useEffect(() => {
+    setServiceType(urlServiceType);
+  }, [urlServiceType]);
+
+  // Update booking state helper
+  const updateBooking = (field, value) => {
+    setBookingState((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => ({ ...prev, [field]: "" }));
+  };
+
+  // Validation logic per step
+  const validateStep = (step) => {
+    const nextErrors = {};
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const maxYear = currentYear + 1;
+
+    if (step === 1) {
+      if (!bookingState.district) {
+        nextErrors.district = "District is required.";
+      }
+      if (
+        bookingState.district &&
+        !SERVICEABLE_DISTRICTS.includes(bookingState.district)
+      ) {
+        nextErrors.district = "This district is not serviceable.";
+      }
+      if (
+        bookingState.district &&
+        SERVICEABLE_DISTRICTS.includes(bookingState.district)
+      ) {
+        if (!bookingState.locationAddress.trim()) {
+          nextErrors.locationAddress = "Address is required.";
+        }
+        if (
+          bookingState.coordinates.lat === null ||
+          bookingState.coordinates.lng === null
+        ) {
+          nextErrors.locationCoordinates =
+            "Please confirm the location pin on the map.";
+        }
+      }
+    }
+
+    if (step === 2) {
+      if (!bookingState.vehicleBrandId) {
+        nextErrors.vehicleBrand = "Brand is required.";
+      }
+      if (!bookingState.vehicleModelId) {
+        nextErrors.vehicleModel = "Model is required.";
+      }
+      if (!bookingState.vehicleYear) {
+        nextErrors.vehicleYear = "Year is required.";
+      } else {
+        const yearValue = Number(bookingState.vehicleYear);
+        if (Number.isNaN(yearValue)) {
+          nextErrors.vehicleYear = "Enter a valid year.";
+        } else if (yearValue < 1900 || yearValue > maxYear) {
+          nextErrors.vehicleYear = `Year must be between 1900 and ${maxYear}.`;
+        }
+      }
+    }
+
+    if (step === 4) {
+      if (!bookingState.customerName.trim()) {
+        nextErrors.customerName = "Full name is required.";
+      }
+      if (!bookingState.customerPhone.trim()) {
+        nextErrors.customerPhone = "Phone number is required.";
+      }
+      if (!bookingState.customerEmail.trim()) {
+        nextErrors.customerEmail = "Email is required.";
+      } else if (!emailPattern.test(bookingState.customerEmail)) {
+        nextErrors.customerEmail = "Enter a valid email address.";
+      }
+    }
+
+    if (step === 5) {
+      if (!bookingState.scheduledDate) {
+        nextErrors.scheduledDate = "Scheduled date is required.";
+      } else if (bookingState.scheduledDate < minDate) {
+        nextErrors.scheduledDate = "Date cannot be in the past.";
+      }
+      if (!bookingState.scheduledSlot) {
+        nextErrors.scheduledSlot = "Time slot is required.";
+      }
+    }
+
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  // Handle next step
+  const handleNext = () => {
+    if (validateStep(currentStep)) {
+      if (currentStep < 6) {
+        setCurrentStep(currentStep + 1);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  };
+
+  // Handle back step
+  const handleBack = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  // Handle step click from progress bar
+  const handleStepClick = (step) => {
+    if (step < currentStep) {
+      setCurrentStep(step);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  // Handle location change (Step 1)
+  const handleDistrictChange = (district) => {
+    updateBooking("district", district);
+    if (SERVICEABLE_DISTRICTS.includes(district)) {
+      updateBooking("isServiceable", true);
+    } else {
+      updateBooking("isServiceable", false);
+    }
+  };
+
+  // Handle brand change (Step 2)
+  const handleBrandChange = (brandId, brandName) => {
+    updateBooking("vehicleBrandId", brandId);
+    updateBooking("vehicleBrand", brandName);
+    updateBooking("vehicleModelId", "");
+    updateBooking("vehicleModel", "");
+  };
+
+  // Handle model change (Step 2)
+  const handleModelChange = (modelId, modelName) => {
+    updateBooking("vehicleModelId", modelId);
+    updateBooking("vehicleModel", modelName);
+  };
+
+  // Handle year change (Step 2)
+  const handleYearChange = (year) => {
+    updateBooking("vehicleYear", year);
+  };
+
+  // Handle customer info change (Step 4)
+  const handleCustomerChange = (field, value) => {
+    updateBooking(field, value);
+  };
+
+  // Handle address change (Step 4)
+  const handleAddressChange = (address) => {
+    updateBooking("locationAddress", address);
+  };
+
+  // Handle location confirmation (Step 4)
+  const handleConfirmLocation = (lat, lng) => {
+    updateBooking("coordinates", { lat, lng });
+  };
+
+  // Handle date change (Step 5)
+  const handleDateChange = (date) => {
+    updateBooking("scheduledDate", date);
+  };
+
+  // Handle slot change (Step 5)
+  const handleSlotChange = (slot) => {
+    updateBooking("scheduledSlot", slot);
+  };
+
+  // Handle final submission
+  const handleSubmit = async () => {
+    if (!validateStep(6)) {
+      // No validation on step 6, just proceed
+    }
+
+    // Extract notes for top-level customerNotes field (for Admin backend)
+    const notesText = bookingState.customerNotes?.trim() || "";
+
+    const payload = {
+      serviceType,
+      customerSnapshot: {
+        name: bookingState.customerName,
+        phone: bookingState.customerPhone,
+        email: bookingState.customerEmail,
+        notes: notesText,
+      },
+      vehicleSnapshot: {
+        brand: bookingState.vehicleBrand,
+        model: bookingState.vehicleModel,
+        year: Number(bookingState.vehicleYear),
+      },
+      schedule: {
+        date: bookingState.scheduledDate,
+        slot: bookingState.scheduledSlot,
+      },
+      location: {
+        address: bookingState.locationAddress,
+        coordinates: {
+          lat: bookingState.coordinates.lat,
+          lng: bookingState.coordinates.lng,
+        },
+      },
+      customerNotes: notesText,
+    };
+
+    try {
+      setLoading(true);
+
+      const res = await axios.post(
+        `${CUSTOMER_API_URL}/api/customer/inspection-request`,
+        payload
+      );
+
+      const { requestId } = res.data.data;
+
+      navigate(`/booking-success?requestId=${requestId}`);
+    } catch (err) {
+      console.error(err);
+      alert("Failed to submit booking. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="booking-flow">
+      <header className="booking-flow__header">
+        <h1>Book Your Inspection</h1>
+        <p>Fill in the details to schedule your inspection.</p>
+      </header>
+
+      <StepProgressBar currentStep={currentStep} onStepClick={handleStepClick} />
+
+      <div className="booking-flow__content">
+        {currentStep === 1 && (
+          <StepLocation
+            district={bookingState.district}
+            locationAddress={bookingState.locationAddress}
+            coordinates={bookingState.coordinates}
+            onDistrictChange={handleDistrictChange}
+            onAddressChange={handleAddressChange}
+            onConfirmLocation={handleConfirmLocation}
+            errors={errors}
+            onEnquiry={setShowEnquiry}
+          />
+        )}
+
+        {currentStep === 2 && (
+          <StepCarDetails
+            vehicleBrandId={bookingState.vehicleBrandId}
+            vehicleBrand={bookingState.vehicleBrand}
+            vehicleModelId={bookingState.vehicleModelId}
+            vehicleModel={bookingState.vehicleModel}
+            vehicleYear={bookingState.vehicleYear}
+            onBrandChange={handleBrandChange}
+            onModelChange={handleModelChange}
+            onYearChange={handleYearChange}
+            brands={brands}
+            models={models}
+            loadingBrands={loadingBrands}
+            loadingModels={loadingModels}
+            errors={errors}
+            vehicleError={vehicleError}
+            onFetchModels={fetchModels}
+            getYearOptions={getYearOptions}
+          />
+        )}
+
+        {currentStep === 3 && (
+          <StepPricing
+            serviceType={serviceType}
+            vehicleBrand={bookingState.vehicleBrand}
+            vehicleModel={bookingState.vehicleModel}
+            vehicleYear={bookingState.vehicleYear}
+            selectedModel={selectedModel}
+          />
+        )}
+
+        {currentStep === 4 && (
+          <StepUserInfo
+            customerName={bookingState.customerName}
+            customerPhone={bookingState.customerPhone}
+            customerEmail={bookingState.customerEmail}
+            customerNotes={bookingState.customerNotes}
+            locationAddress={bookingState.locationAddress}
+            coordinates={bookingState.coordinates}
+            onCustomerChange={handleCustomerChange}
+            errors={errors}
+          />
+        )}
+
+        {currentStep === 5 && (
+          <StepDateTime
+            scheduledDate={bookingState.scheduledDate}
+            scheduledSlot={bookingState.scheduledSlot}
+            onDateChange={handleDateChange}
+            onSlotChange={handleSlotChange}
+            errors={errors}
+          />
+        )}
+
+        {currentStep === 6 && (
+          <StepPayment
+            bookingState={bookingState}
+            serviceType={serviceType}
+            selectedModel={selectedModel}
+            onSubmit={handleSubmit}
+            loading={loading}
+          />
+        )}
+      </div>
+
+      <div className="booking-flow__navigation">
+        <button
+          type="button"
+          className="book-inspection__secondary-btn"
+          onClick={handleBack}
+          disabled={currentStep === 1 || loading}
+        >
+          Back
+        </button>
+
+        {currentStep < 6 ? (
+          <button
+            type="button"
+            className="book-inspection__primary-btn"
+            onClick={handleNext}
+            disabled={loading}
+          >
+            Continue
+          </button>
+        ) : null}
+      </div>
+
+      <EnquiryModal isOpen={showEnquiry} onClose={() => setShowEnquiry(false)} />
+    </div>
+  );
+}

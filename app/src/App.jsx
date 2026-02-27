@@ -12,7 +12,7 @@ import UCI from "./pages/UCI";
 import VSH from "./pages/VSH";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
-import BookInspection from "./pages/BookInspection";
+import BookingFlowPage from "./modules/bookingFlow/BookingFlowPage";
 import BookingSuccess from "./pages/BookingSuccess";
 
 export default function App() {
@@ -108,7 +108,7 @@ export default function App() {
         <Route path="/services/vsh" element={<VSH />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
-        <Route path="/book-inspection" element={<BookInspection />} />
+        <Route path="/book-inspection" element={<BookingFlowPage />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
       </Routes>
     </div>
