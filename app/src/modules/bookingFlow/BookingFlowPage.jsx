@@ -56,6 +56,9 @@ export default function BookingFlowPage() {
   const [showEnquiry, setShowEnquiry] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serviceType, setServiceType] = useState(urlServiceType);
+  const [requestId, setRequestId] = useState(null);
+  const [paymentStatus, setPaymentStatus] = useState(null);
+  const [paymentError, setPaymentError] = useState(null);
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const minDate = useMemo(() => {
@@ -238,58 +241,74 @@ export default function BookingFlowPage() {
     updateBooking("scheduledSlot", slot);
   };
 
-  // Handle final submission
-  const handleSubmit = async () => {
+  // Handle final submission - Create inspection request
+  const handleSubmit = async (paymentResult = null) => {
     if (!validateStep(6)) {
       // No validation on step 6, just proceed
     }
 
-    // Extract notes for top-level customerNotes field (for Admin backend)
-    const notesText = bookingState.customerNotes?.trim() || "";
-
-    const payload = {
-      serviceType,
-      customerSnapshot: {
-        name: bookingState.customerName,
-        phone: bookingState.customerPhone,
-        email: bookingState.customerEmail,
-        notes: notesText,
-      },
-      vehicleSnapshot: {
-        brand: bookingState.vehicleBrand,
-        model: bookingState.vehicleModel,
-        year: Number(bookingState.vehicleYear),
-      },
-      schedule: {
-        date: bookingState.scheduledDate,
-        slot: bookingState.scheduledSlot,
-      },
-      location: {
-        address: bookingState.locationAddress,
-        coordinates: {
-          lat: bookingState.coordinates.lat,
-          lng: bookingState.coordinates.lng,
-        },
-      },
-      customerNotes: notesText,
-    };
-
-    try {
-      setLoading(true);
-
-      const res = await axios.post(
-        `${CUSTOMER_API_URL}/api/customer/inspection-request`,
-        payload
-      );
-
-      const { requestId } = res.data.data;
-
+    // If requestId already exists and we got here from payment success
+    if (requestId && paymentResult) {
+      // Payment was successful, redirect to success page
       navigate(`/booking-success?requestId=${requestId}`);
-    } catch (err) {
-      console.error(err);
-      alert("Failed to submit booking. Please try again.");
-    } finally {
-      setLoading(false);
+      return;
+    }
+
+    // First time: Create the inspection request
+    if (!requestId) {
+      // Extract notes for top-level customerNotes field (for Admin backend)
+      const notesText = bookingState.customerNotes?.trim() || "";
+
+      const payload = {
+        serviceType,
+        customerSnapshot: {
+          name: bookingState.customerName,
+          phone: bookingState.customerPhone,
+          email: bookingState.customerEmail,
+          notes: notesText,
+        },
+        vehicleSnapshot: {
+          brand: bookingState.vehicleBrand,
+          model: bookingState.vehicleModel,
+          year: Number(bookingState.vehicleYear),
+        },
+        schedule: {
+          date: bookingState.scheduledDate,
+          slot: bookingState.scheduledSlot,
+        },
+        location: {
+          address: bookingState.locationAddress,
+          coordinates: {
+            lat: bookingState.coordinates.lat,
+            lng: bookingState.coordinates.lng,
+          },
+        },
+        customerNotes: notesText,
+      };
+
+      try {
+        setLoading(true);
+        setPaymentError(null);
+
+        const res = await axios.post(
+          `${CUSTOMER_API_URL}/api/customer/inspection-request`,
+          payload
+        );
+
+        const newRequestId = res.data.data.requestId;
+        setRequestId(newRequestId);
+
+        // If no pricing (no payment required), redirect directly
+        if (!selectedModel?.price) {
+          navigate(`/booking-success?requestId=${newRequestId}`);
+        }
+        // Otherwise, payment modal will be shown by StepPayment
+      } catch (err) {
+        console.error(err);
+        setPaymentError("Failed to create booking. Please try again.");
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -377,6 +396,9 @@ export default function BookingFlowPage() {
             selectedModel={selectedModel}
             onSubmit={handleSubmit}
             loading={loading}
+            requestId={requestId}
+            paymentStatus={paymentStatus}
+            paymentError={paymentError}
           />
         )}
       </div>

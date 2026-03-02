@@ -1,10 +1,30 @@
+import { useState } from "react";
+import PaymentModal from "./PaymentModal";
+
 export default function StepPayment({
   bookingState,
   serviceType,
   selectedModel,
   onSubmit,
   loading,
+  requestId,
+  paymentStatus,
+  paymentError,
 }) {
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+
+  const amount = selectedModel?.price ? selectedModel.price * 100 : 0; // Convert to paise
+
+  const handlePaymentSuccess = (paymentResult) => {
+    setShowPaymentModal(false);
+    onSubmit(paymentResult);
+  };
+
+  const handlePaymentError = (err) => {
+    console.error("Payment error:", err);
+    // Error is handled in the modal, user can retry
+  };
+
   return (
     <div className="booking-flow__step-content">
       <h2 className="booking-flow__step-title">Confirm Booking</h2>
@@ -81,20 +101,56 @@ export default function StepPayment({
 
         <div className="booking-flow__summary-divider" />
 
+        {paymentStatus === "PAID" && (
+          <div className="booking-flow__success-message">
+            ✓ Payment Confirmed!
+          </div>
+        )}
+
+        {paymentError && (
+          <div className="booking-flow__error-message">
+            {paymentError}
+          </div>
+        )}
+
         <p className="booking-flow__summary-note">
           By clicking "Confirm Booking", you agree to our terms and conditions. Our
           inspection expert will contact you to confirm the booking.
         </p>
       </div>
 
-      <button
-        type="button"
-        className="book-inspection__primary-btn booking-flow__confirm-button"
-        onClick={onSubmit}
-        disabled={loading}
-      >
-        {loading ? "Confirming..." : "Confirm Booking"}
-      </button>
+      {requestId && amount > 0 ? (
+        <button
+          type="button"
+          className="book-inspection__primary-btn booking-flow__confirm-button"
+          onClick={() => setShowPaymentModal(true)}
+          disabled={loading || paymentStatus === "PAID"}
+        >
+          {paymentStatus === "PAID" ? "Payment Confirmed ✓" : "Proceed to Payment"}
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="book-inspection__primary-btn booking-flow__confirm-button"
+          onClick={() => onSubmit(null)}
+          disabled={loading}
+        >
+          {loading ? "Confirming..." : "Confirm Booking"}
+        </button>
+      )}
+
+      {showPaymentModal && requestId && amount > 0 && (
+        <PaymentModal
+          requestId={requestId}
+          amount={amount}
+          customerName={bookingState.customerName}
+          customerEmail={bookingState.customerEmail}
+          customerPhone={bookingState.customerPhone}
+          onSuccess={handlePaymentSuccess}
+          onError={handlePaymentError}
+          onClose={() => setShowPaymentModal(false)}
+        />
+      )}
     </div>
   );
 }
