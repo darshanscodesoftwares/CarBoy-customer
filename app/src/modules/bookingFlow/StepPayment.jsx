@@ -15,9 +15,18 @@ export default function StepPayment({
 
   const amount = selectedModel?.price ? selectedModel.price * 100 : 0; // Convert to paise
 
+  const handleProceedToPayment = async () => {
+    // First time: create inspection request
+    if (!requestId) {
+      await onSubmit();
+    }
+    // After request is created, show payment modal
+    setShowPaymentModal(true);
+  };
+
   const handlePaymentSuccess = (paymentResult) => {
     setShowPaymentModal(false);
-    onSubmit(paymentResult);
+    onSubmit(paymentResult);  // Pass to BookingFlowPage to redirect
   };
 
   const handlePaymentError = (err) => {
@@ -119,27 +128,18 @@ export default function StepPayment({
         </p>
       </div>
 
-      {requestId && amount > 0 ? (
+      {amount > 0 ? (
         <button
           type="button"
           className="book-inspection__primary-btn booking-flow__confirm-button"
-          onClick={() => setShowPaymentModal(true)}
+          onClick={handleProceedToPayment}
           disabled={loading || paymentStatus === "PAID"}
         >
           {paymentStatus === "PAID" ? "Payment Confirmed ✓" : "Proceed to Payment"}
         </button>
-      ) : (
-        <button
-          type="button"
-          className="book-inspection__primary-btn booking-flow__confirm-button"
-          onClick={() => onSubmit(null)}
-          disabled={loading}
-        >
-          {loading ? "Confirming..." : "Confirm Booking"}
-        </button>
-      )}
+      ) : null}
 
-      {showPaymentModal && requestId && amount > 0 && (
+      {showPaymentModal && requestId && (
         <PaymentModal
           requestId={requestId}
           amount={amount}

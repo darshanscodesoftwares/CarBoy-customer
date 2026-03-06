@@ -12,10 +12,9 @@ import StepPayment from "./StepPayment";
 import EnquiryModal from "./EnquiryModal";
 import "./BookingFlow.css";
 
+const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore"];
 const CUSTOMER_API_URL =
   import.meta.env.VITE_CUSTOMER_API_BASE_URL || "http://localhost:5005";
-
-const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore"];
 
 export default function BookingFlowPage() {
   const navigate = useNavigate();
@@ -57,7 +56,7 @@ export default function BookingFlowPage() {
   const [loading, setLoading] = useState(false);
   const [serviceType, setServiceType] = useState(urlServiceType);
   const [requestId, setRequestId] = useState(null);
-  const [paymentStatus, setPaymentStatus] = useState(null);
+  const [paymentStatus] = useState(null);
   const [paymentError, setPaymentError] = useState(null);
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
@@ -243,22 +242,15 @@ export default function BookingFlowPage() {
 
   // Handle final submission - Create inspection request
   const handleSubmit = async (paymentResult = null) => {
-    if (!validateStep(6)) {
-      // No validation on step 6, just proceed
-    }
-
-    // If requestId already exists and we got here from payment success
-    if (requestId && paymentResult) {
-      // Payment was successful, redirect to success page
+    // If payment just succeeded
+    if (requestId && paymentResult?.status === 'PAID') {
       navigate(`/booking-success?requestId=${requestId}`);
       return;
     }
 
-    // First time: Create the inspection request
+    // Create inspection request (first time only)
     if (!requestId) {
-      // Extract notes for top-level customerNotes field (for Admin backend)
       const notesText = bookingState.customerNotes?.trim() || "";
-
       const payload = {
         serviceType,
         customerSnapshot: {
@@ -273,7 +265,7 @@ export default function BookingFlowPage() {
           year: Number(bookingState.vehicleYear),
         },
         schedule: {
-          date: bookingState.scheduledDate,
+          date: new Date(bookingState.scheduledDate).toISOString(),
           slot: bookingState.scheduledSlot,
         },
         location: {
@@ -288,23 +280,20 @@ export default function BookingFlowPage() {
 
       try {
         setLoading(true);
-        setPaymentError(null);
-
+        console.log("📤 Payload being sent:", JSON.stringify(payload, null, 2));
         const res = await axios.post(
           `${CUSTOMER_API_URL}/api/customer/inspection-request`,
           payload
         );
 
-        const newRequestId = res.data.data.requestId;
-        setRequestId(newRequestId);
+        setRequestId(res.data.data.requestId);
 
-        // If no pricing (no payment required), redirect directly
         if (!selectedModel?.price) {
-          navigate(`/booking-success?requestId=${newRequestId}`);
+          navigate(`/booking-success?requestId=${res.data.data.requestId}`);
         }
-        // Otherwise, payment modal will be shown by StepPayment
+        // Otherwise, PaymentModal will show for Step 6
       } catch (err) {
-        console.error(err);
+        console.error("Booking creation failed:", err);
         setPaymentError("Failed to create booking. Please try again.");
       } finally {
         setLoading(false);

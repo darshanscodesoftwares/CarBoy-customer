@@ -26,6 +26,7 @@ export default function PaymentModal({
       setLoading(true);
       setError(null);
 
+      // Only handle payment - NO inspection request creation
       const paymentResult = await processPayment({
         requestId,
         customerName,
@@ -63,10 +64,6 @@ export default function PaymentModal({
 
           <div className="payment-modal__details">
             <div className="payment-modal__row">
-              <span>Request ID:</span>
-              <strong>{requestId}</strong>
-            </div>
-            <div className="payment-modal__row">
               <span>Customer:</span>
               <strong>{customerName}</strong>
             </div>
@@ -79,6 +76,7 @@ export default function PaymentModal({
           {error && (
             <div className="payment-modal__error">
               <p>{error}</p>
+              <small>You can retry by clicking "Pay Now" again</small>
             </div>
           )}
 

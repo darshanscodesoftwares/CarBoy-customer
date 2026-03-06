@@ -8,14 +8,14 @@ const CUSTOMER_API_URL =
 
 /**
  * Create a payment order on the backend
- * @param {string} requestId - The inspection request ID
+ * @param {string} requestId - The inspection request number (e.g. REQ-000020)
  * @returns {Promise<{orderId, amount, key}>} Order details from backend
  */
 export async function createPaymentOrder(requestId) {
   const res = await fetch(`${CUSTOMER_API_URL}/api/customer/payments/create-order`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ requestId }),
+    body: JSON.stringify({ requestNumber: requestId }),
   });
 
   if (!res.ok) {
@@ -69,6 +69,7 @@ export function initiateRazorpayCheckout({
           paymentId: response.razorpay_payment_id,
           orderId: response.razorpay_order_id,
           signature: response.razorpay_signature,
+          status: 'PAID',
         });
       },
       modal: {

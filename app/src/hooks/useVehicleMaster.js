@@ -10,7 +10,6 @@ export function useVehicleMaster() {
   const [loadingModels, setLoadingModels] = useState(false);
   const [error, setError] = useState("");
 
-  // Fetch brands on mount
   useEffect(() => {
     fetchBrands();
   }, []);
@@ -19,7 +18,16 @@ export function useVehicleMaster() {
     try {
       setLoadingBrands(true);
       setError("");
-      const res = await axios.get(`${API_URL}/api/customer/vehicle-master/brands`);
+
+      const res = await axios.get(
+        `${API_URL}/api/customer/vehicle-master/brands`,
+        {
+          headers: {
+            "ngrok-skip-browser-warning": "true",
+          },
+        }
+      );
+
       setBrands(res.data.data || []);
     } catch (err) {
       console.error("Error fetching brands:", err);
@@ -38,9 +46,16 @@ export function useVehicleMaster() {
     try {
       setLoadingModels(true);
       setError("");
+
       const res = await axios.get(
-        `${API_URL}/api/customer/vehicle-master/brands/${brandId}/models`
+        `${API_URL}/api/customer/vehicle-master/brands/${brandId}/models`,
+        {
+          headers: {
+            "ngrok-skip-browser-warning": "true",
+          },
+        }
       );
+
       setModels(res.data.data || []);
     } catch (err) {
       console.error("Error fetching models:", err);
