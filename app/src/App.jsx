@@ -1,9 +1,14 @@
-// App.js
-import React, { useState } from "react";
+import { useState } from "react";
 import "./App.css";
 
 import { Routes, Route, Link } from "react-router-dom";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { FaUserCircle } from "react-icons/fa";
+import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
+import { IoChevronForward } from "react-icons/io5";
+
+import { useAuth } from "./contexts/AuthContext";
+import { ProtectedRoute, PublicRoute } from "./components/ProtectedRoute";
 
 import Home from "./pages/Home";
 import Services from "./pages/Services";
@@ -14,12 +19,16 @@ import Contact from "./pages/Contact";
 import About from "./pages/About";
 import BookingFlowPage from "./modules/bookingFlow/BookingFlowPage";
 import BookingSuccess from "./pages/BookingSuccess";
+import Signup from "./pages/Signup";
+import Login from "./pages/Login";
+import Profile from "./pages/Profile";
 
 export default function App() {
+  const { isAuthenticated, user } = useAuth();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Close dropdown when clicking a link
   const closeDropdown = (e) => {
     e.stopPropagation();
     setLocked(false);
@@ -32,15 +41,36 @@ export default function App() {
     setServicesOpen(newLockState);
   };
 
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    setServicesOpen(false);
+    setLocked(false);
+  };
+
   return (
     <div className="app-container">
       {/* NAVBAR */}
       <nav className="navbar">
         <h1 className="logo">MYCARBOY</h1>
 
-        <ul className="nav-links">
+        {/* Hamburger button - mobile only */}
+        <button
+          className="hamburger"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? <HiX size={26} /> : <HiOutlineMenuAlt3 size={26} />}
+        </button>
+
+        {/* Overlay for mobile menu */}
+        <div
+          className={`mobile-overlay ${mobileMenuOpen ? "mobile-overlay--visible" : ""}`}
+          onClick={closeMobileMenu}
+        />
+
+        <ul className={`nav-links ${mobileMenuOpen ? "nav-links--open" : ""}`}>
           <li>
-            <Link to="/">Home</Link>
+            <Link to="/" onClick={closeMobileMenu}>Home</Link>
           </li>
 
           {/* CLICK + HOVER DROPDOWN */}
@@ -52,49 +82,59 @@ export default function App() {
             onMouseLeave={() => {
               if (!locked) setServicesOpen(false);
             }}
-            onClick={toggleDropdown}
           >
-            Services{" "}
-            <span className={`arrow ${locked ? "down" : "up"}`}></span>
+            <div className="dropdown-trigger" onClick={toggleDropdown}>
+              <span>Services</span>
+              {/* Desktop arrow (CSS triangle) */}
+              <span className={`arrow ${locked ? "down" : "up"}`} />
+              {/* Mobile arrow (chevron icon) */}
+              <IoChevronForward className={`mobile-arrow ${servicesOpen ? "mobile-arrow--open" : ""}`} />
+            </div>
 
             <ul
               className={`services-dropdown ${servicesOpen ? "open" : ""}`}
               onClick={(e) => e.stopPropagation()}
             >
-              
-              <Link to="/services/pdi" onClick={closeDropdown}>
-                <li>
-                  Pre-Delivery Inspection (PDI)
-                </li>
+              <Link to="/services/pdi" onClick={(e) => { closeDropdown(e); closeMobileMenu(); }}>
+                <li>Pre-Delivery Inspection (PDI)</li>
               </Link>
 
-              <Link to="/services/uci" onClick={closeDropdown}>
-                <li>
-                  Used-Car Inspection (UCI)
-                </li>
+              <Link to="/services/uci" onClick={(e) => { closeDropdown(e); closeMobileMenu(); }}>
+                <li>Used-Car Inspection (UCI)</li>
               </Link>
 
-              <Link to="/services/vsh" onClick={closeDropdown}>
-                <li>
-                  Vehicle Service History (VSH)
-                </li>
+              <Link to="/services/vsh" onClick={(e) => { closeDropdown(e); closeMobileMenu(); }}>
+                <li>Vehicle Service History (VSH)</li>
               </Link>
 
-              <Link className="view-services" to="/services" onClick={closeDropdown}>
+              <Link className="view-services" to="/services" onClick={(e) => { closeDropdown(e); closeMobileMenu(); }}>
                 <li className="view-services-link">
                   View all services <FaArrowRightLong />
                 </li>
               </Link>
-
             </ul>
           </li>
 
           <li>
-            <Link to="/contact">Contact</Link>
+            <Link to="/contact" onClick={closeMobileMenu}>Contact</Link>
           </li>
 
           <li>
-            <Link to="/about">About</Link>
+            <Link to="/about" onClick={closeMobileMenu}>About</Link>
+          </li>
+
+          {/* Auth Links */}
+          <li className="nav-auth">
+            {isAuthenticated ? (
+              <Link to="/profile" className="nav-auth__profile" onClick={closeMobileMenu}>
+                <FaUserCircle size={22} />
+                <span>{user?.name?.split(" ")[0]}</span>
+              </Link>
+            ) : (
+              <Link to="/login" className="nav-auth__login-btn" onClick={closeMobileMenu}>
+                Sign In
+              </Link>
+            )}
           </li>
         </ul>
       </nav>
@@ -108,8 +148,15 @@ export default function App() {
         <Route path="/services/vsh" element={<VSH />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
-        <Route path="/book-inspection" element={<BookingFlowPage />} />
-        <Route path="/booking-success" element={<BookingSuccess />} />
+
+        {/* Auth Routes */}
+        <Route path="/signup" element={<PublicRoute><Signup /></PublicRoute>} />
+        <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+
+        {/* Protected Routes */}
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/book-inspection" element={<ProtectedRoute><BookingFlowPage /></ProtectedRoute>} />
+        <Route path="/booking-success" element={<ProtectedRoute><BookingSuccess /></ProtectedRoute>} />
       </Routes>
     </div>
   );

@@ -34,8 +34,7 @@
 }
 
 .nav-links li:hover {
-  /* opacity: 0.65; */
-  color:  #347b65;
+  color: #347b65;
 }
 
 .dropdown-wrapper {
@@ -44,6 +43,12 @@
   user-select: none;
   display: flex;
   align-items: center;
+}
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 /* DROPDOWN MENU */
@@ -66,7 +71,6 @@
 
   transition:
     opacity 0.25s cubic-bezier(0.55, 0, 1, 0.45),
-
     transform 1.95s cubic-bezier(0.18, 1, 0.15, 1);
 
   z-index: 20;
@@ -85,7 +89,7 @@
   padding: 12px 18px;
   font-size: 15px;
   white-space: nowrap;
-  transition: 
+  transition:
     background 0.35s ease,
     color 0.35s ease,
     transform 0.25s ease;
@@ -94,10 +98,9 @@
 .services-dropdown li:hover {
   background: #000;
   color: #347b65;
-  /* transform: translateX(2px); */
 }
 
-
+/* Desktop arrow (CSS triangle) */
 .arrow {
   display: inline-block;
   margin-left: 4px;
@@ -111,26 +114,286 @@
   transition: transform 0.25s ease;
 }
 
-
 .arrow.up {
   transform: rotate(0deg);
   border-top-color: black;
 }
-
 
 .arrow.down {
   transform: rotate(180deg);
   border-top-color: rgb(62, 166, 133);
 }
 
-.view-services-link{
+/* Mobile arrow (chevron icon) - hidden on desktop */
+.mobile-arrow {
+  display: none;
+}
+
+.view-services-link {
   color: #ffffff77;
 }
 
-.view-services{
+.view-services {
   display: flex;
   align-items: center;
   gap: 10px;
   text-align: center;
-  
+}
+
+/* Auth Nav Links */
+.nav-auth {
+  margin-left: 10px;
+}
+
+.nav-auth__login-btn {
+  background: #347b65;
+  color: #fff !important;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav-auth__login-btn:hover {
+  background: #2c6854;
+}
+
+.nav-auth__profile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #347b65;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.nav-auth__profile:hover {
+  opacity: 0.8;
+}
+
+/* Hamburger - hidden on desktop */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  padding: 4px;
+  z-index: 201;
+}
+
+/* Mobile overlay */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 199;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+
+/* ========== MOBILE NAV (768px and below) ========== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  /* ---- Overlay ---- */
+  .mobile-overlay {
+    display: block;
+  }
+
+  .mobile-overlay--visible {
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: auto;
+  }
+
+  /* ---- Slide-in panel ---- */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100vh;
+    height: 100dvh;
+    background: #fff;
+    flex-direction: column;
+    padding: 60px 0 24px;
+    gap: 0;
+    font-size: 16px;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+    z-index: 200;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .nav-links--open {
+    transform: translateX(0);
+  }
+
+  /* ---- Nav items ---- */
+  .nav-links a {
+    text-decoration: none;
+    color: #1a1a1a;
+  }
+
+  .nav-links > li {
+    padding: 0 20px;
+  }
+
+  .nav-links > li > a:not(.nav-auth__login-btn):not(.nav-auth__profile),
+  .dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    width: 100%;
+  }
+
+  .nav-links > li:hover {
+    color: #1a1a1a;
+  }
+
+  /* Remove default li hover color on mobile */
+  .nav-links li:hover {
+    color: inherit;
+  }
+
+  /* Active tap feedback */
+  .nav-links > li > a:active,
+  .dropdown-trigger:active {
+    opacity: 0.6;
+  }
+
+  /* ---- Hide desktop arrow, show mobile chevron ---- */
+  .arrow {
+    display: none;
+  }
+
+  .mobile-arrow {
+    display: block;
+    font-size: 16px;
+    color: #999;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .mobile-arrow--open {
+    transform: rotate(90deg);
+    color: #347b65;
+  }
+
+  /* ---- Services dropdown (mobile) ---- */
+  .dropdown-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .services-dropdown {
+    position: static;
+    width: 100%;
+    background: #f7f7f7;
+    border-radius: 10px;
+    margin: 0 0 8px;
+    opacity: 1;
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transform: none;
+    padding: 0;
+    transition: max-height 0.3s ease;
+  }
+
+  .services-dropdown.open,
+  .dropdown-wrapper.force-open .services-dropdown {
+    max-height: 300px;
+    pointer-events: auto;
+    transform: none;
+    padding: 4px 0;
+  }
+
+  /* Disable hover on mobile */
+  .dropdown-wrapper:hover .services-dropdown {
+    max-height: 0;
+    pointer-events: none;
+  }
+
+  .dropdown-wrapper.force-open:hover .services-dropdown {
+    max-height: 300px;
+    pointer-events: auto;
+  }
+
+  .services-dropdown a {
+    text-decoration: none;
+    color: #333 !important;
+  }
+
+  .services-dropdown li {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    border-bottom: none;
+    transition: background 0.15s ease;
+  }
+
+  .services-dropdown li:active {
+    background: #efefef;
+  }
+
+  .services-dropdown .view-services-link {
+    color: #347b65 !important;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .services-dropdown .view-services {
+    color: #347b65;
+  }
+
+  /* ---- Auth in mobile menu ---- */
+  .nav-auth {
+    margin-left: 0;
+    margin-top: auto;
+    padding: 16px 20px 8px !important;
+    border-bottom: none !important;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .nav-auth__login-btn {
+    display: block;
+    text-align: center;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+
+  .nav-auth__profile {
+    padding: 4px 0;
+  }
+
+  .nav-auth__profile span {
+    display: inline;
+  }
 }

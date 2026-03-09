@@ -3,8 +3,7 @@
  * Handles payment order creation and Razorpay checkout
  */
 
-const CUSTOMER_API_URL =
-  import.meta.env.VITE_CUSTOMER_API_BASE_URL || "http://localhost:5005";
+import api from "./api";
 
 /**
  * Create a payment order on the backend
@@ -12,19 +11,10 @@ const CUSTOMER_API_URL =
  * @returns {Promise<{orderId, amount, key}>} Order details from backend
  */
 export async function createPaymentOrder(requestId) {
-  const res = await fetch(`${CUSTOMER_API_URL}/api/customer/payments/create-order`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ requestNumber: requestId }),
+  const res = await api.post("/api/customer/payments/create-order", {
+    requestNumber: requestId,
   });
-
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || "Failed to create payment order");
-  }
-
-  const result = await res.json();
-  return result.data;
+  return res.data.data;
 }
 
 /**

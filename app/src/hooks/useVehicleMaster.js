@@ -1,7 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
-
-const API_URL = import.meta.env.VITE_CUSTOMER_API_BASE_URL || "http://localhost:5005";
+import api from "../services/api";
 
 export function useVehicleMaster() {
   const [brands, setBrands] = useState([]);
@@ -19,14 +17,7 @@ export function useVehicleMaster() {
       setLoadingBrands(true);
       setError("");
 
-      const res = await axios.get(
-        `${API_URL}/api/customer/vehicle-master/brands`,
-        {
-          headers: {
-            "ngrok-skip-browser-warning": "true",
-          },
-        }
-      );
+      const res = await api.get("/api/customer/vehicle-master/brands");
 
       setBrands(res.data.data || []);
     } catch (err) {
@@ -47,14 +38,7 @@ export function useVehicleMaster() {
       setLoadingModels(true);
       setError("");
 
-      const res = await axios.get(
-        `${API_URL}/api/customer/vehicle-master/brands/${brandId}/models`,
-        {
-          headers: {
-            "ngrok-skip-browser-warning": "true",
-          },
-        }
-      );
+      const res = await api.get(`/api/customer/vehicle-master/brands/${brandId}/models`);
 
       setModels(res.data.data || []);
     } catch (err) {

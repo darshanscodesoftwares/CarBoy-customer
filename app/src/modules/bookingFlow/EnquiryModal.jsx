@@ -1,10 +1,7 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../../services/api";
 import { FiX } from "react-icons/fi";
 import InputWithClear from "./InputWithClear";
-
-const CUSTOMER_API_URL =
-  import.meta.env.VITE_CUSTOMER_API_BASE_URL || "http://localhost:5005";
 
 export default function EnquiryModal({ isOpen, onClose }) {
   const [formData, setFormData] = useState({
@@ -37,7 +34,7 @@ export default function EnquiryModal({ isOpen, onClose }) {
     try {
       setLoading(true);
       // TODO: Replace with actual enquiry endpoint when available
-      await axios.post(`${CUSTOMER_API_URL}/api/customer/enquiry`, formData);
+      await api.post("/api/customer/enquiry", formData);
       setSubmitted(true);
       setTimeout(() => {
         onClose();

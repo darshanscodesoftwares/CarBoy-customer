@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import { useVehicleMaster } from "../../hooks/useVehicleMaster";
 import StepProgressBar from "./StepProgressBar";
 import StepLocation from "./StepLocation";
@@ -13,8 +13,6 @@ import EnquiryModal from "./EnquiryModal";
 import "./BookingFlow.css";
 
 const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore"];
-const CUSTOMER_API_URL =
-  import.meta.env.VITE_CUSTOMER_API_BASE_URL || "http://localhost:5005";
 
 export default function BookingFlowPage() {
   const navigate = useNavigate();
@@ -281,8 +279,8 @@ export default function BookingFlowPage() {
       try {
         setLoading(true);
         console.log("📤 Payload being sent:", JSON.stringify(payload, null, 2));
-        const res = await axios.post(
-          `${CUSTOMER_API_URL}/api/customer/inspection-request`,
+        const res = await api.post(
+          `/api/customer/inspection-request`,
           payload
         );
 
