@@ -199,6 +199,21 @@
   color: #1a6b4a;
 }
 
+.badge--rescheduled {
+  background: #e6f4ed;
+  color: #1a6b4a;
+}
+
+.badge--failed {
+  background: #fff5f5;
+  color: #e53e3e;
+}
+
+.badge--refunded {
+  background: #e6f4ed;
+  color: #1a6b4a;
+}
+
 .booking-card__status-msg {
   font-size: 0.82rem;
   color: #e53e3e;
@@ -207,6 +222,35 @@
   line-height: 1.4;
   flex-shrink: 0;
   max-width: 220px;
+}
+
+.status-msg--orange {
+  color: #d97706;
+}
+
+/* ===== Booking Card Info Messages ===== */
+.booking-card__info {
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.booking-card__info--green {
+  background: #f0fff4;
+  color: #2f855a;
+}
+
+.booking-card__info--red {
+  background: #fff5f5;
+  color: #c53030;
+}
+
+/* Settled booking card (cancelled/refunded) */
+.booking-card--settled {
+  opacity: 0.85;
 }
 
 /* ===== Booking Card Details ===== */

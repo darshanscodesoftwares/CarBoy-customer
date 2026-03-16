@@ -16,10 +16,11 @@ const SERVICE_LABELS = {
 
 const STATUS_CONFIG = {
   FORWARDED: { badge: "Booked", badgeClass: "badge--booked" },
-  RESCHEDULED: { badge: "Booked", badgeClass: "badge--booked" },
-  RESCHEDULE_REQUESTED: { badge: null, message: "Reschedule in progress... We'll notify you soon." },
-  CANCELLATION_REQUESTED: { badge: null, message: "Cancellation in progress... We'll notify you soon." },
+  RESCHEDULED: { badge: "Rescheduled", badgeClass: "badge--rescheduled" },
+  RESCHEDULE_REQUESTED: { badge: null, message: "Reschedule in progress... We'll notify you soon.", messageClass: "status-msg--orange" },
+  CANCELLATION_REQUESTED: { badge: null, message: "Cancellation in progress... We'll notify you soon.", messageClass: "status-msg--orange" },
   CANCELLED: { badge: "Cancelled", badgeClass: "badge--cancelled" },
+  ASSIGNMENT_FAILED: { badge: "Assignment Failed", badgeClass: "badge--failed" },
   PENDING_PAYMENT: { badge: "Pending Payment", badgeClass: "badge--pending" },
   PAID: { badge: "Paid", badgeClass: "badge--paid" },
 };
@@ -203,20 +204,38 @@ export default function Profile() {
         ) : (
           <div className="bookings-list">
             {bookings.map((b) => {
-              const config = STATUS_CONFIG[b.status] || {};
+              const hasRefund = b.refund?.processedAt;
+              const effectiveStatus = hasRefund ? "REFUNDED" : b.status;
+
+              let badge = null;
+              let badgeClass = "";
+              let statusMsg = null;
+              let statusMsgClass = "";
+
+              if (hasRefund) {
+                badge = "Refunded";
+                badgeClass = "badge--refunded";
+              } else {
+                const config = STATUS_CONFIG[b.status] || {};
+                badge = config.badge;
+                badgeClass = config.badgeClass || "";
+                statusMsg = config.message;
+                statusMsgClass = config.messageClass || "";
+              }
+
               return (
-                <div className="booking-card" key={b.requestId || b._id}>
+                <div className={`booking-card ${hasRefund || b.status === "CANCELLED" ? "booking-card--settled" : ""}`} key={b.requestId || b._id}>
                   <div className="booking-card__header">
                     <h3 className="booking-card__title">
                       {SERVICE_LABELS[b.serviceType] || b.serviceType}
                     </h3>
-                    {config.badge && (
-                      <span className={`booking-card__badge ${config.badgeClass}`}>
-                        {config.badge}
+                    {badge && (
+                      <span className={`booking-card__badge ${badgeClass}`}>
+                        {badge}
                       </span>
                     )}
-                    {config.message && (
-                      <span className="booking-card__status-msg">{config.message}</span>
+                    {statusMsg && (
+                      <span className={`booking-card__status-msg ${statusMsgClass}`}>{statusMsg}</span>
                     )}
                   </div>
 
@@ -239,9 +258,40 @@ export default function Profile() {
                     </div>
                   </div>
 
-                  {(canCancel(b.status) || canReschedule(b.status)) && (
+                  {/* Extra info based on status */}
+                  {b.status === "RESCHEDULED" && b.reschedule?.originalSchedule?.date && (
+                    <div className="booking-card__info booking-card__info--green">
+                      Rescheduled from {formatDate(b.reschedule.originalSchedule.date)} {b.reschedule.originalSchedule.slot}
+                    </div>
+                  )}
+
+                  {b.status === "CANCELLED" && b.cancellation?.reason && (
+                    <div className="booking-card__info booking-card__info--red">
+                      Reason: {b.cancellation.reason}
+                    </div>
+                  )}
+
+                  {b.status === "ASSIGNMENT_FAILED" && (
+                    <div className="booking-card__info booking-card__info--red">
+                      {b.assignmentFailure?.reason || "No expert was assigned within the required time."}
+                    </div>
+                  )}
+
+                  {hasRefund && (
+                    <div className="booking-card__info booking-card__info--green">
+                      ₹{b.refund.amount} has been refunded to your account
+                      {b.refund.cancellationFee > 0 && (
+                        <span className="booking-card__refund-fee">
+                          {" "}A cancellation fee of ₹{b.refund.cancellationFee} ({b.refund.cancellationFeePercent}%) was deducted due to late cancellation (within 1 hour of inspection)
+                        </span>
+                      )}
+                      <span className="booking-card__refund-note">Refund typically takes 5-7 business days to reflect</span>
+                    </div>
+                  )}
+
+                  {(canCancel(effectiveStatus) || canReschedule(effectiveStatus)) && (
                     <div className="booking-card__actions">
-                      {canCancel(b.status) && (
+                      {canCancel(effectiveStatus) && (
                         <button
                           className="btn btn--outline btn--sm"
                           onClick={() => setCancelTarget(b)}
@@ -249,7 +299,7 @@ export default function Profile() {
                           Cancel
                         </button>
                       )}
-                      {canReschedule(b.status) && (
+                      {canReschedule(effectiveStatus) && (
                         <button
                           className="btn btn--outline-primary btn--sm"
                           onClick={() => setRescheduleTarget(b)}
