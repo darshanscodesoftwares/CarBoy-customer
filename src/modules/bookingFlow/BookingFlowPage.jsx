@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import api from "../../services/api";
+import { useAuth } from "../../contexts/AuthContext";
 import { useVehicleMaster } from "../../hooks/useVehicleMaster";
 import StepProgressBar from "./StepProgressBar";
 import StepLocation from "./StepLocation";
@@ -18,6 +19,7 @@ export default function BookingFlowPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const urlServiceType = searchParams.get("type") || "PDI";
+  const { isAuthenticated, user } = useAuth();
 
   const {
     brands,
@@ -70,6 +72,30 @@ export default function BookingFlowPage() {
   useEffect(() => {
     setServiceType(urlServiceType);
   }, [urlServiceType]);
+
+  // Restore booking draft saved before login redirect
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const saved = sessionStorage.getItem("booking_draft");
+    if (!saved) return;
+    try {
+      const draft = JSON.parse(saved);
+      sessionStorage.removeItem("booking_draft");
+      setBookingState(draft.bookingState);
+      setServiceType(draft.serviceType);
+      setCurrentStep(4);
+    } catch {
+      sessionStorage.removeItem("booking_draft");
+    }
+  }, [isAuthenticated]);
+
+  // Auto-fill user details when reaching step 4
+  useEffect(() => {
+    if (currentStep !== 4 || !isAuthenticated || !user) return;
+    if (!bookingState.customerName && user.name) updateBooking("customerName", user.name);
+    if (!bookingState.customerEmail && user.email) updateBooking("customerEmail", user.email);
+    if (!bookingState.customerPhone && user.phone) updateBooking("customerPhone", user.phone);
+  }, [currentStep, isAuthenticated, user]);
 
   // Update booking state helper
   const updateBooking = (field, value) => {
@@ -161,6 +187,15 @@ export default function BookingFlowPage() {
   // Handle next step
   const handleNext = () => {
     if (validateStep(currentStep)) {
+      // Gate at step 3 → 4: require login
+      if (currentStep === 3 && !isAuthenticated) {
+        sessionStorage.setItem(
+          "booking_draft",
+          JSON.stringify({ bookingState, serviceType })
+        );
+        navigate("/login?return=/book-inspection");
+        return;
+      }
       if (currentStep < 6) {
         setCurrentStep(currentStep + 1);
         window.scrollTo({ top: 0, behavior: "smooth" });

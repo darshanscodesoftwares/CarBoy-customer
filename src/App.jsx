@@ -155,7 +155,7 @@ export default function App() {
 
         {/* Protected Routes */}
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="/book-inspection" element={<ProtectedRoute><BookingFlowPage /></ProtectedRoute>} />
+        <Route path="/book-inspection" element={<BookingFlowPage />} />
         <Route path="/booking-success" element={<ProtectedRoute><BookingSuccess /></ProtectedRoute>} />
       </Routes>
     </div>

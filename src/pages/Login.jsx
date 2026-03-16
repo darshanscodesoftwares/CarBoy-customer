@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
 import AppleSignin from "react-apple-signin-auth";
 import { useAuth } from "../contexts/AuthContext";
@@ -9,6 +9,9 @@ import "./Auth.css";
 
 export default function Login() {
   const { login, googleLogin, appleLogin } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const returnUrl = new URLSearchParams(location.search).get("return") || "/";
   const googleBtnRef = useRef(null);
 
   const [form, setForm] = useState({ email: "", password: "" });
@@ -41,6 +44,7 @@ export default function Login() {
       setLoading(true);
       setApiError("");
       await login(form.email, form.password);
+      navigate(returnUrl);
     } catch (err) {
       setApiError(err.response?.data?.message || "Login failed. Please try again.");
     } finally {
@@ -53,6 +57,7 @@ export default function Login() {
       setLoading(true);
       setApiError("");
       await googleLogin(credentialResponse.credential);
+      navigate(returnUrl);
     } catch (err) {
       setApiError(err.response?.data?.message || "Google sign-in failed.");
     } finally {
@@ -74,6 +79,7 @@ export default function Login() {
         ? { name: { firstName: response.user.name?.firstName, lastName: response.user.name?.lastName } }
         : undefined;
       await appleLogin(idToken, appleUser);
+      navigate(returnUrl);
     } catch (err) {
       setApiError(err.response?.data?.message || "Apple sign-in failed.");
     } finally {
@@ -166,7 +172,7 @@ export default function Login() {
         </form>
 
         <p className="auth-card__switch">
-          Don't have an account? <Link to="/signup">Sign Up</Link>
+          Don't have an account? <Link to={returnUrl !== "/" ? `/signup?return=${returnUrl}` : "/signup"}>Sign Up</Link>
         </p>
       </div>
     </div>

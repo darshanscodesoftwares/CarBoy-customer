@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
 export function ProtectedRoute({ children }) {
@@ -21,6 +21,8 @@ export function ProtectedRoute({ children }) {
 
 export function PublicRoute({ children }) {
   const { isAuthenticated, isLoading } = useAuth();
+  const location = useLocation();
+  const returnUrl = new URLSearchParams(location.search).get("return") || "/";
 
   if (isLoading) {
     return (
@@ -31,7 +33,7 @@ export function PublicRoute({ children }) {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={returnUrl} replace />;
   }
 
   return children;
