@@ -646,11 +646,9 @@
 .enquiry-modal {
   background: var(--color-card);
   border-radius: 16px;
-  padding: 32px;
-  max-width: 500px;
+  padding: 18px 22px;
+  max-width: 440px;
   width: 90%;
-  max-height: 90vh;
-  overflow-y: auto;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
   animation: modalSlideUp 0.3s ease-out;
 }
@@ -670,11 +668,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 10px;
 }
 
 .enquiry-modal__header h2 {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   color: var(--color-text-dark);
   margin: 0;
   font-weight: 700;
@@ -684,7 +682,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 8px;
+  padding: 6px;
   color: var(--color-text-muted);
   transition: all 0.2s ease;
   display: flex;
@@ -701,23 +699,35 @@
 .enquiry-modal__form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 
 .enquiry-modal__form .book-inspection__field {
   margin-bottom: 0;
 }
 
+.enquiry-modal__form .book-inspection__field label {
+  font-size: 12px;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.enquiry-modal__form .input-with-clear,
+.enquiry-modal__form input {
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
 .enquiry-modal__form textarea {
-  padding: 12px 14px;
+  padding: 7px 11px;
   border-radius: 11px;
   border: 1.5px solid var(--color-border);
-  font-size: 0.9rem;
+  font-size: 13px;
   font-family: inherit;
   outline: none;
   transition: all 0.2s ease;
   background: #fafbfc;
   color: var(--color-text-dark);
+  resize: none;
 }
 
 .enquiry-modal__form textarea:focus {
@@ -729,7 +739,7 @@
 .enquiry-modal__actions {
   display: flex;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 14px;
   justify-content: flex-end;
 }
 

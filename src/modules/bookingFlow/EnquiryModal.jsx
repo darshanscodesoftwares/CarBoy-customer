@@ -118,7 +118,7 @@ export default function EnquiryModal({ isOpen, onClose }) {
                 value={formData.message}
                 onChange={handleChange("message")}
                 placeholder="Tell us more about your needs..."
-                rows="4"
+                rows="2"
               />
             </div>
 
