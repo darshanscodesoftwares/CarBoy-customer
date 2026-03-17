@@ -214,6 +214,41 @@
   color: #1a6b4a;
 }
 
+.badge--partial {
+  background: #fff8e1;
+  color: #b45309;
+}
+
+/* Payment info row on booking card */
+.booking-card__payment-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 4px;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.booking-card__payment-paid {
+  color: #1a6b4a;
+  font-weight: 500;
+}
+
+.booking-card__payment-dot {
+  color: #aaa;
+}
+
+.booking-card__payment-remaining {
+  color: #b45309;
+  font-weight: 500;
+}
+
+.booking-card__pay-remaining {
+  margin-left: auto;
+  font-size: 0.8rem !important;
+  padding: 4px 12px !important;
+}
+
 .booking-card__status-msg {
   font-size: 0.82rem;
   color: #e53e3e;

@@ -12,26 +12,25 @@ export default function StepPayment({
   paymentError,
 }) {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [paymentType, setPaymentType] = useState("FULL");
 
-  const amount = selectedModel?.price ? selectedModel.price * 100 : 0; // Convert to paise
+  const fullPrice = selectedModel?.price || 0;
+  const partialPrice = Math.ceil(fullPrice / 2);
 
   const handleProceedToPayment = async () => {
-    // First time: create inspection request
     if (!requestId) {
       await onSubmit();
     }
-    // After request is created, show payment modal
     setShowPaymentModal(true);
   };
 
   const handlePaymentSuccess = (paymentResult) => {
     setShowPaymentModal(false);
-    onSubmit(paymentResult);  // Pass to BookingFlowPage to redirect
+    onSubmit(paymentResult);
   };
 
   const handlePaymentError = (err) => {
     console.error("Payment error:", err);
-    // Error is handled in the modal, user can retry
   };
 
   return (
@@ -66,7 +65,7 @@ export default function StepPayment({
           </div>
           <div className="booking-flow__summary-row">
             <span>Price:</span>
-            <strong>{selectedModel?.price ? `₹${selectedModel.price}` : "Pricing on request"}</strong>
+            <strong>{fullPrice ? `₹${fullPrice}` : "Pricing on request"}</strong>
           </div>
         </div>
 
@@ -110,6 +109,54 @@ export default function StepPayment({
 
         <div className="booking-flow__summary-divider" />
 
+        {/* Payment Type Selection */}
+        {fullPrice > 0 && paymentStatus !== "PAID" && (
+          <div className="booking-flow__summary-section">
+            <h3>Choose Payment Option</h3>
+            <div className="payment-type-options">
+              <label
+                className={`payment-type-option ${paymentType === "FULL" ? "payment-type-option--selected" : ""}`}
+                onClick={() => setPaymentType("FULL")}
+              >
+                <input
+                  type="radio"
+                  name="paymentType"
+                  value="FULL"
+                  checked={paymentType === "FULL"}
+                  onChange={() => setPaymentType("FULL")}
+                />
+                <div className="payment-type-option__content">
+                  <div className="payment-type-option__label">
+                    Full Payment
+                    <span className="payment-type-option__amount">₹{fullPrice.toLocaleString("en-IN")}</span>
+                  </div>
+                  <p className="payment-type-option__desc">Pay the full amount now</p>
+                </div>
+              </label>
+
+              <label
+                className={`payment-type-option ${paymentType === "PARTIAL" ? "payment-type-option--selected" : ""}`}
+                onClick={() => setPaymentType("PARTIAL")}
+              >
+                <input
+                  type="radio"
+                  name="paymentType"
+                  value="PARTIAL"
+                  checked={paymentType === "PARTIAL"}
+                  onChange={() => setPaymentType("PARTIAL")}
+                />
+                <div className="payment-type-option__content">
+                  <div className="payment-type-option__label">
+                    Partial Payment
+                    <span className="payment-type-option__amount">₹{partialPrice.toLocaleString("en-IN")}</span>
+                  </div>
+                  <p className="payment-type-option__desc">Pay 50% now, rest later</p>
+                </div>
+              </label>
+            </div>
+          </div>
+        )}
+
         {paymentStatus === "PAID" && (
           <div className="booking-flow__success-message">
             ✓ Payment Confirmed!
@@ -128,7 +175,7 @@ export default function StepPayment({
         </p>
       </div>
 
-      {amount > 0 ? (
+      {fullPrice > 0 ? (
         <button
           type="button"
           className="book-inspection__primary-btn booking-flow__confirm-button"
@@ -142,7 +189,8 @@ export default function StepPayment({
       {showPaymentModal && requestId && (
         <PaymentModal
           requestId={requestId}
-          amount={amount}
+          paymentType={paymentType}
+          amount={paymentType === "PARTIAL" ? partialPrice * 100 : fullPrice * 100}
           customerName={bookingState.customerName}
           customerEmail={bookingState.customerEmail}
           customerPhone={bookingState.customerPhone}

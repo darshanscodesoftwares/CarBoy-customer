@@ -23,6 +23,7 @@ const STATUS_CONFIG = {
   ASSIGNMENT_FAILED: { badge: "Assignment Failed", badgeClass: "badge--failed" },
   PENDING_PAYMENT: { badge: "Pending Payment", badgeClass: "badge--pending" },
   PAID: { badge: "Paid", badgeClass: "badge--paid" },
+  PARTIALLY_PAID: { badge: "Partial Payment", badgeClass: "badge--partial" },
 };
 
 function formatDate(dateStr) {
@@ -108,8 +109,8 @@ export default function Profile() {
     }
   };
 
-  const canCancel = (status) => ["FORWARDED", "RESCHEDULED", "RESCHEDULE_REQUESTED", "PAID"].includes(status);
-  const canReschedule = (status) => ["FORWARDED", "PAID"].includes(status);
+  const canCancel = (status) => ["FORWARDED", "RESCHEDULED", "RESCHEDULE_REQUESTED", "PAID", "PARTIALLY_PAID"].includes(status);
+  const canReschedule = (status) => ["FORWARDED", "PAID", "PARTIALLY_PAID"].includes(status);
 
   return (
     <div className="profile-page">
@@ -257,6 +258,31 @@ export default function Profile() {
                       </span>
                     </div>
                   </div>
+
+                  {/* Payment info */}
+                  {b.status === "PARTIALLY_PAID" && b.payment && (
+                    <div className="booking-card__payment-info">
+                      <span className="booking-card__payment-paid">₹{b.payment.paidAmount?.toLocaleString("en-IN")} paid</span>
+                      <span className="booking-card__payment-dot">·</span>
+                      <span className="booking-card__payment-remaining">₹{b.payment.remainingAmount?.toLocaleString("en-IN")} remaining</span>
+                      {b.payment.razorpayPaymentLinkUrl && (
+                        <a
+                          className="btn btn--outline-primary btn--sm booking-card__pay-remaining"
+                          href={b.payment.razorpayPaymentLinkUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Pay Remaining
+                        </a>
+                      )}
+                    </div>
+                  )}
+
+                  {b.status === "PAID" && b.payment?.type === "FULL" && b.payment?.amount && (
+                    <div className="booking-card__payment-info">
+                      <span className="booking-card__payment-paid">Full payment of ₹{b.payment.amount?.toLocaleString("en-IN")} paid</span>
+                    </div>
+                  )}
 
                   {/* Extra info based on status */}
                   {b.status === "RESCHEDULED" && b.reschedule?.originalSchedule?.date && (

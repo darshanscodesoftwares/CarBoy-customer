@@ -3,6 +3,7 @@ import { processPayment } from "../../services/payment.service";
 
 export default function PaymentModal({
   requestId,
+  paymentType = "FULL",
   amount,
   customerName,
   customerEmail,
@@ -26,9 +27,9 @@ export default function PaymentModal({
       setLoading(true);
       setError(null);
 
-      // Only handle payment - NO inspection request creation
       const paymentResult = await processPayment({
         requestId,
+        paymentType,
         customerName,
         customerEmail,
         customerPhone,
@@ -66,6 +67,10 @@ export default function PaymentModal({
             <div className="payment-modal__row">
               <span>Customer:</span>
               <strong>{customerName}</strong>
+            </div>
+            <div className="payment-modal__row">
+              <span>Payment Type:</span>
+              <strong>{paymentType === "PARTIAL" ? "Partial (50%)" : "Full Payment"}</strong>
             </div>
             <div className="payment-modal__row payment-modal__amount">
               <span>Amount:</span>
