@@ -29,3 +29,13 @@ export async function getMe() {
   const res = await api.get("/api/customer/auth/me");
   return res.data.data;
 }
+
+export async function verifyEmail({ email, otp }) {
+  const res = await api.post("/api/customer/auth/verify-email", { email, otp });
+  return res.data.data; // { token, user }
+}
+
+export async function resendOtp({ email }) {
+  const res = await api.post("/api/customer/auth/resend-otp", { email });
+  return res.data.data;
+}

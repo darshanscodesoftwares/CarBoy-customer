@@ -46,6 +46,12 @@ export default function Login() {
       await login(form.email, form.password);
       navigate(returnUrl);
     } catch (err) {
+      if (err.response?.status === 403) {
+        const params = new URLSearchParams({ email: form.email });
+        if (returnUrl !== "/") params.set("return", returnUrl);
+        navigate(`/verify-email?${params.toString()}`);
+        return;
+      }
       setApiError(err.response?.data?.message || "Login failed. Please try again.");
     } finally {
       setLoading(false);

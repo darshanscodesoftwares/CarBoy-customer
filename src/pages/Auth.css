@@ -391,6 +391,87 @@
   }
 }
 
+/* OTP Inputs */
+.otp-inputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.otp-input {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  background: #f8f9fa;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  caret-color: #347b65;
+  color: #1a1a1a;
+}
+
+.otp-input:focus {
+  border-color: #347b65;
+  box-shadow: 0 0 0 3px rgba(52, 123, 101, 0.12);
+  background: #fff;
+}
+
+.otp-input--filled {
+  border-color: #347b65;
+  background: #fff;
+}
+
+.otp-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.otp-resend {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.otp-resend__btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #347b65;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.otp-resend__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.otp-resend__timer {
+  color: #999;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .otp-input {
+    width: 40px;
+    height: 48px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+  }
+
+  .otp-inputs {
+    gap: 7px;
+  }
+}
+
 /* Responsive - Very small screens */
 @media (max-width: 360px) {
   .auth-card {

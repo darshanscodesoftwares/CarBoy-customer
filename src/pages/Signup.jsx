@@ -61,7 +61,9 @@ export default function Signup() {
       setLoading(true);
       setApiError("");
       await signup(form.name, form.email, form.password, form.phone || undefined);
-      navigate(returnUrl);
+      const params = new URLSearchParams({ email: form.email });
+      if (returnUrl !== "/") params.set("return", returnUrl);
+      navigate(`/verify-email?${params.toString()}`);
     } catch (err) {
       setApiError(err.response?.data?.message || "Signup failed. Please try again.");
     } finally {

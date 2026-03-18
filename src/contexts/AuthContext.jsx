@@ -6,6 +6,7 @@ import {
   googleAuth,
   appleAuth,
   getMe,
+  verifyEmail as verifyEmailService,
 } from "../services/auth.service";
 
 const AuthContext = createContext(null);
@@ -56,7 +57,13 @@ export function AuthProvider({ children }) {
   }, [clearAuth]);
 
   const signup = async (name, email, password, phone) => {
+    // Returns { email, message } — no token until email is verified
     const data = await signupLocal({ name, email, password, phone });
+    return data;
+  };
+
+  const verifyEmail = async (email, otp) => {
+    const data = await verifyEmailService({ email, otp });
     saveAuth(data);
     return data;
   };
@@ -93,6 +100,7 @@ export function AuthProvider({ children }) {
         isLoading,
         signup,
         login,
+        verifyEmail,
         googleLogin,
         appleLogin,
         logout,

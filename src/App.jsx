@@ -21,6 +21,7 @@ import BookingFlowPage from "./modules/bookingFlow/BookingFlowPage";
 import BookingSuccess from "./pages/BookingSuccess";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
+import VerifyEmail from "./pages/VerifyEmail";
 import Profile from "./pages/Profile";
 
 export default function App() {
@@ -152,6 +153,7 @@ export default function App() {
         {/* Auth Routes */}
         <Route path="/signup" element={<PublicRoute><Signup /></PublicRoute>} />
         <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
 
         {/* Protected Routes */}
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
