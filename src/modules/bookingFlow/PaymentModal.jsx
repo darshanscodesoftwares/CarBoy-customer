@@ -1,9 +1,18 @@
 import { useState } from "react";
 import { processPayment } from "../../services/payment.service";
 
+const COUPON_ERRORS = [
+  "Invalid coupon code",
+  "This coupon has expired",
+  "This coupon is not valid for your account",
+  "You have already used this coupon",
+  "This coupon has reached its maximum usage limit",
+];
+
 export default function PaymentModal({
   requestId,
   paymentType = "FULL",
+  couponCode,
   amount,
   customerName,
   customerEmail,
@@ -30,6 +39,7 @@ export default function PaymentModal({
       const paymentResult = await processPayment({
         requestId,
         paymentType,
+        couponCode,
         customerName,
         customerEmail,
         customerPhone,
@@ -37,9 +47,15 @@ export default function PaymentModal({
 
       onSuccess(paymentResult);
     } catch (err) {
-      const errorMessage = err.message || "Payment failed";
+      const errorMessage = err.response?.data?.message || err.message || "Payment failed";
+      const isCouponError = COUPON_ERRORS.includes(errorMessage);
+      if (isCouponError) {
+        onError?.(errorMessage, true);
+        onClose();
+        return;
+      }
       setError(errorMessage);
-      onError?.(err);
+      onError?.(err, false);
     } finally {
       setLoading(false);
     }

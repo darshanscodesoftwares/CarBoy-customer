@@ -284,6 +284,12 @@ export default function Profile() {
                     </div>
                   )}
 
+                  {b.appliedCoupon?.code && (
+                    <div className="booking-card__coupon-info">
+                      🏷️ Coupon <strong>{b.appliedCoupon.code}</strong> applied — ₹{b.appliedCoupon.discount?.toLocaleString("en-IN")} off
+                    </div>
+                  )}
+
                   {/* Extra info based on status */}
                   {b.status === "RESCHEDULED" && b.reschedule?.originalSchedule?.date && (
                     <div className="booking-card__info booking-card__info--green">

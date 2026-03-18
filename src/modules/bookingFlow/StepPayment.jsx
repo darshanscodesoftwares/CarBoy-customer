@@ -1,4 +1,6 @@
 import { useState } from "react";
+import api from "../../services/api";
+import { useAuth } from "../../contexts/AuthContext";
 import PaymentModal from "./PaymentModal";
 
 export default function StepPayment({
@@ -11,11 +13,46 @@ export default function StepPayment({
   paymentStatus,
   paymentError,
 }) {
+  const { user } = useAuth();
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [paymentType, setPaymentType] = useState("FULL");
 
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [couponError, setCouponError] = useState(null);
+  const [couponLoading, setCouponLoading] = useState(false);
+
   const fullPrice = selectedModel?.price || 0;
   const partialPrice = Math.ceil(fullPrice / 2);
+
+  const effectivePrice = appliedCoupon ? appliedCoupon.finalAmount : fullPrice;
+  const effectivePartialPrice = partialPrice; // coupon never applies to partial
+
+  const handleApplyCoupon = async () => {
+    const trimmedCode = couponInput.trim().toUpperCase();
+    if (!trimmedCode) return;
+    setCouponLoading(true);
+    setCouponError(null);
+    try {
+      const res = await api.post("/api/customer/coupons/validate", {
+        code: trimmedCode,
+        phone: user?.phone || bookingState.customerPhone,
+        orderAmount: fullPrice,
+      });
+      setAppliedCoupon(res.data.data);
+    } catch (err) {
+      setAppliedCoupon(null);
+      setCouponError(err.response?.data?.message || "Invalid coupon");
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponInput("");
+    setCouponError(null);
+  };
 
   const handleProceedToPayment = async () => {
     if (!requestId) {
@@ -109,6 +146,63 @@ export default function StepPayment({
 
         <div className="booking-flow__summary-divider" />
 
+        {/* Coupon Code Section — full payment only */}
+        {fullPrice > 0 && paymentStatus !== "PAID" && paymentType === "FULL" && (
+          <div className="booking-flow__summary-section coupon-section">
+            <h3>Have a coupon code?</h3>
+            {appliedCoupon ? (
+              <div className="coupon-applied">
+                <div className="coupon-applied__header">
+                  <span className="coupon-applied__tag">
+                    <span className="coupon-applied__check">✓</span> {appliedCoupon.code} applied
+                  </span>
+                  <button type="button" className="coupon-applied__remove" onClick={handleRemoveCoupon}>
+                    Remove
+                  </button>
+                </div>
+                <div className="coupon-applied__breakdown">
+                  <div className="coupon-breakdown__row">
+                    <span>Service Price:</span>
+                    <span>₹{fullPrice.toLocaleString("en-IN")}</span>
+                  </div>
+                  <div className="coupon-breakdown__row coupon-breakdown__row--discount">
+                    <span>
+                      Discount{appliedCoupon.discountType === "PERCENTAGE" ? ` (${appliedCoupon.discountValue}%)` : ""}:
+                    </span>
+                    <span>−₹{appliedCoupon.discount.toLocaleString("en-IN")}</span>
+                  </div>
+                  <div className="coupon-breakdown__divider" />
+                  <div className="coupon-breakdown__row coupon-breakdown__row--total">
+                    <span>You Pay:</span>
+                    <strong>₹{appliedCoupon.finalAmount.toLocaleString("en-IN")}</strong>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="coupon-input-row">
+                <input
+                  type="text"
+                  className="coupon-input"
+                  placeholder="ENTER CODE..."
+                  value={couponInput}
+                  onChange={(e) => { setCouponInput(e.target.value.toUpperCase()); setCouponError(null); }}
+                  onKeyDown={(e) => e.key === "Enter" && handleApplyCoupon()}
+                  disabled={couponLoading}
+                />
+                <button
+                  type="button"
+                  className="coupon-apply-btn"
+                  onClick={handleApplyCoupon}
+                  disabled={couponLoading || !couponInput.trim()}
+                >
+                  {couponLoading ? <span className="coupon-spinner" /> : "Apply"}
+                </button>
+              </div>
+            )}
+            {couponError && <p className="coupon-error">❌ {couponError}</p>}
+          </div>
+        )}
+
         {/* Payment Type Selection */}
         {fullPrice > 0 && paymentStatus !== "PAID" && (
           <div className="booking-flow__summary-section">
@@ -128,7 +222,7 @@ export default function StepPayment({
                 <div className="payment-type-option__content">
                   <div className="payment-type-option__label">
                     Full Payment
-                    <span className="payment-type-option__amount">₹{fullPrice.toLocaleString("en-IN")}</span>
+                    <span className="payment-type-option__amount">₹{effectivePrice.toLocaleString("en-IN")}</span>
                   </div>
                   <p className="payment-type-option__desc">Pay the full amount now</p>
                 </div>
@@ -136,19 +230,19 @@ export default function StepPayment({
 
               <label
                 className={`payment-type-option ${paymentType === "PARTIAL" ? "payment-type-option--selected" : ""}`}
-                onClick={() => setPaymentType("PARTIAL")}
+                onClick={() => { setPaymentType("PARTIAL"); handleRemoveCoupon(); }}
               >
                 <input
                   type="radio"
                   name="paymentType"
                   value="PARTIAL"
                   checked={paymentType === "PARTIAL"}
-                  onChange={() => setPaymentType("PARTIAL")}
+                  onChange={() => { setPaymentType("PARTIAL"); handleRemoveCoupon(); }}
                 />
                 <div className="payment-type-option__content">
                   <div className="payment-type-option__label">
                     Partial Payment
-                    <span className="payment-type-option__amount">₹{partialPrice.toLocaleString("en-IN")}</span>
+                    <span className="payment-type-option__amount">₹{effectivePartialPrice.toLocaleString("en-IN")}</span>
                   </div>
                   <p className="payment-type-option__desc">Pay 50% now, rest later</p>
                 </div>
@@ -170,8 +264,7 @@ export default function StepPayment({
         )}
 
         <p className="booking-flow__summary-note">
-          By clicking "Confirm Booking", you agree to our terms and conditions. Our
-          inspection expert will contact you to confirm the booking.
+          Your payment is secured via Razorpay. Once confirmed, our inspection expert will reach out to schedule your visit.
         </p>
       </div>
 
@@ -182,7 +275,9 @@ export default function StepPayment({
           onClick={handleProceedToPayment}
           disabled={loading || paymentStatus === "PAID"}
         >
-          {paymentStatus === "PAID" ? "Payment Confirmed ✓" : "Proceed to Payment"}
+          {paymentStatus === "PAID"
+            ? "Payment Confirmed ✓"
+            : `Pay ₹${(paymentType === "PARTIAL" ? effectivePartialPrice : effectivePrice).toLocaleString("en-IN")}`}
         </button>
       ) : null}
 
@@ -190,12 +285,18 @@ export default function StepPayment({
         <PaymentModal
           requestId={requestId}
           paymentType={paymentType}
-          amount={paymentType === "PARTIAL" ? partialPrice * 100 : fullPrice * 100}
+          couponCode={appliedCoupon?.code}
+          amount={paymentType === "PARTIAL" ? effectivePartialPrice * 100 : effectivePrice * 100}
           customerName={bookingState.customerName}
           customerEmail={bookingState.customerEmail}
           customerPhone={bookingState.customerPhone}
           onSuccess={handlePaymentSuccess}
-          onError={handlePaymentError}
+          onError={(err, isCouponError) => {
+            if (isCouponError) {
+              handleRemoveCoupon();
+              setCouponError(err);
+            }
+          }}
           onClose={() => setShowPaymentModal(false)}
         />
       )}

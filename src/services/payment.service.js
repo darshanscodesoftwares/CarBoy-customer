@@ -10,11 +10,10 @@ import api from "./api";
  * @param {string} requestId - The inspection request number (e.g. REQ-000020)
  * @returns {Promise<{orderId, amount, key}>} Order details from backend
  */
-export async function createPaymentOrder(requestId, paymentType = "FULL") {
-  const res = await api.post("/api/customer/payments/create-order", {
-    requestNumber: requestId,
-    paymentType,
-  });
+export async function createPaymentOrder(requestId, paymentType = "FULL", couponCode) {
+  const body = { requestNumber: requestId, paymentType };
+  if (couponCode) body.couponCode = couponCode;
+  const res = await api.post("/api/customer/payments/create-order", body);
   return res.data.data;
 }
 
@@ -86,7 +85,7 @@ export function initiateRazorpayCheckout({
 export async function processPayment(paymentOptions) {
   try {
     // Step 1: Create order on backend
-    const orderData = await createPaymentOrder(paymentOptions.requestId, paymentOptions.paymentType);
+    const orderData = await createPaymentOrder(paymentOptions.requestId, paymentOptions.paymentType, paymentOptions.couponCode);
 
     // Step 2: Initiate Razorpay checkout
     const paymentResult = await initiateRazorpayCheckout({

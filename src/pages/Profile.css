@@ -443,3 +443,10 @@
     flex-direction: column;
   }
 }
+
+/* Coupon info on booking card */
+.booking-card__coupon-info {
+  font-size: 0.82rem;
+  color: #276749;
+  margin-top: 0.35rem;
+}
