@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import "./HeroCarousel.css";
 
 export default function HeroCarousel({ slides }) {
+  const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const intervalRef = useRef(null);
 
@@ -38,8 +40,21 @@ export default function HeroCarousel({ slides }) {
         <p className="hero-description">{slides[index].description}</p>
 
         <div className="hero-buttons">
-          <button className="primary-btn">Book Inspection Now →</button>
-          <button className="outline-btn">View All Services</button>
+          {slides[index].serviceType ? (
+            <button
+              className="primary-btn"
+              onClick={() => navigate(`/book-inspection?type=${slides[index].serviceType}`)}
+            >
+              Book Inspection Now →
+            </button>
+          ) : (
+            <button className="primary-btn" disabled style={{ opacity: 0.5, cursor: "not-allowed" }}>
+              Coming Soon
+            </button>
+          )}
+          <button className="outline-btn" onClick={() => navigate("/services")}>
+            View All Services
+          </button>
         </div>
       </div>
 

@@ -18,6 +18,7 @@ const slides = [
     description:
       "Get peace of mind knowing your new vehicle meets the highest standards before taking it home.",
     image: img6,
+    serviceType: "PDI",
   },
   {
     title: "Thorough",
@@ -25,6 +26,7 @@ const slides = [
     description:
       "Detect hidden mechanical or electrical issues before buying a used car. Includes full OBD scan and Service History as add-on.",
     image: img1,
+    serviceType: "UCI",
   },
   {
     title: "Verified",
@@ -32,6 +34,7 @@ const slides = [
     description:
       "Access real past service records, mileage verification, and background checks.",
     image: img3,
+    serviceType: null,
   },
 ];
 
