@@ -1,7 +1,43 @@
+import { useState } from "react";
 import "./Contact.css";
 import { FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import api from "../services/api";
 
 export default function Contact() {
+  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleChange = (field) => (e) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    setError("");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.phone.trim() || !form.email.trim() || !form.message.trim()) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+    try {
+      setLoading(true);
+      await api.post("/api/customer/enquiry", {
+        name: form.name,
+        phone: form.phone,
+        address: form.email,
+        message: form.message,
+      });
+      setSubmitted(true);
+      setForm({ name: "", phone: "", email: "", message: "" });
+    } catch (err) {
+      console.error("Enquiry error:", err);
+      setError("Failed to send message. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="contact-page">
 
@@ -43,29 +79,58 @@ export default function Contact() {
         <div className="contact-right">
           <h3>Send us a Message</h3>
 
-          <form className="contact-form">
-            <label>
-              FULL NAME <span>*</span>
-              <input type="text" placeholder="Full Name" />
-            </label>
+          {submitted ? (
+            <div className="contact-success">
+              ✓ Thank you! We'll get back to you soon.
+            </div>
+          ) : (
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <label>
+                FULL NAME <span>*</span>
+                <input
+                  type="text"
+                  placeholder="Full Name"
+                  value={form.name}
+                  onChange={handleChange("name")}
+                />
+              </label>
 
-            <label>
-              PHONE NUMBER <span>*</span>
-              <input type="text" placeholder="Phone Number" />
-            </label>
+              <label>
+                PHONE NUMBER <span>*</span>
+                <input
+                  type="text"
+                  placeholder="Phone Number"
+                  value={form.phone}
+                  onChange={handleChange("phone")}
+                />
+              </label>
 
-            <label>
-              EMAIL ID <span>*</span>
-              <input type="text" placeholder="Email ID" />
-            </label>
+              <label>
+                EMAIL ID <span>*</span>
+                <input
+                  type="email"
+                  placeholder="Email ID"
+                  value={form.email}
+                  onChange={handleChange("email")}
+                />
+              </label>
 
-            <label>
-              MESSAGE <span>*</span>
-              <textarea placeholder="How can we help you?"></textarea>
-            </label>
+              <label>
+                MESSAGE <span>*</span>
+                <textarea
+                  placeholder="How can we help you?"
+                  value={form.message}
+                  onChange={handleChange("message")}
+                />
+              </label>
 
-            <button className="contact-submit">Send Message</button>
-          </form>
+              {error && <p className="contact-error">{error}</p>}
+
+              <button className="contact-submit" disabled={loading}>
+                {loading ? "Sending..." : "Send Message"}
+              </button>
+            </form>
+          )}
         </div>
       </section>
 
