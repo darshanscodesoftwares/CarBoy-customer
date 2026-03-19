@@ -7,6 +7,9 @@ export default function StepPayment({
   bookingState,
   serviceType,
   selectedModel,
+  addOnVSH = false,
+  addOnVSHPrice = 0,
+  onAddOnToggle,
   onSubmit,
   loading,
   requestId,
@@ -22,7 +25,8 @@ export default function StepPayment({
   const [couponError, setCouponError] = useState(null);
   const [couponLoading, setCouponLoading] = useState(false);
 
-  const fullPrice = selectedModel?.price || 0;
+  const basePrice = selectedModel?.price || 0;
+  const fullPrice = basePrice + (addOnVSH ? addOnVSHPrice : 0);
   const partialPrice = Math.ceil(fullPrice / 2);
 
   const effectivePrice = appliedCoupon ? appliedCoupon.finalAmount : fullPrice;
@@ -102,8 +106,20 @@ export default function StepPayment({
           </div>
           <div className="booking-flow__summary-row">
             <span>Price:</span>
-            <strong>{fullPrice ? `₹${fullPrice}` : "Pricing on request"}</strong>
+            <strong>{basePrice ? `₹${basePrice.toLocaleString("en-IN")}` : "Pricing on request"}</strong>
           </div>
+          {addOnVSH && (
+            <div className="booking-flow__summary-row">
+              <span>Add-on: Car Service History:</span>
+              <strong>+₹{addOnVSHPrice.toLocaleString("en-IN")}</strong>
+            </div>
+          )}
+          {addOnVSH && (
+            <div className="booking-flow__summary-row booking-flow__summary-row--total">
+              <span>Total:</span>
+              <strong>₹{fullPrice.toLocaleString("en-IN")}</strong>
+            </div>
+          )}
         </div>
 
         <div className="booking-flow__summary-section">
@@ -145,6 +161,38 @@ export default function StepPayment({
         </div>
 
         <div className="booking-flow__summary-divider" />
+
+        {/* VSH Add-on toggle — UCI only, before payment is initiated */}
+        {serviceType === "UCI" && !requestId && onAddOnToggle && (
+          <div className="booking-flow__summary-section">
+            <div className="addon-toggle">
+              {addOnVSH ? (
+                <div className="addon-toggle__active">
+                  <div className="addon-toggle__active-info">
+                    <span className="addon-toggle__check">✓</span>
+                    <div>
+                      <p className="addon-toggle__name">Car Service History added</p>
+                      <p className="addon-toggle__desc">+₹{addOnVSHPrice} · Report delivered via email</p>
+                    </div>
+                  </div>
+                  <button className="addon-toggle__remove-btn" onClick={() => onAddOnToggle(false)}>
+                    Remove
+                  </button>
+                </div>
+              ) : (
+                <div className="addon-toggle__inactive">
+                  <div className="addon-toggle__inactive-info">
+                    <p className="addon-toggle__name">Car Service History</p>
+                    <p className="addon-toggle__desc">Add a verified history report — ₹499</p>
+                  </div>
+                  <button className="addon-toggle__add-btn" onClick={() => onAddOnToggle(true)}>
+                    + Add
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Coupon Code Section — full payment only */}
         {fullPrice > 0 && paymentStatus !== "PAID" && paymentType === "FULL" && (

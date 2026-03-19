@@ -88,10 +88,12 @@ export default function PaymentModal({
               <span>Payment Type:</span>
               <strong>{paymentType === "PARTIAL" ? "Partial (50%)" : "Full Payment"}</strong>
             </div>
-            <div className="payment-modal__row payment-modal__amount">
-              <span>Amount:</span>
-              <strong>{formatAmount(amount)}</strong>
-            </div>
+            {amount != null && (
+              <div className="payment-modal__row payment-modal__amount">
+                <span>Amount:</span>
+                <strong>{formatAmount(amount)}</strong>
+              </div>
+            )}
           </div>
 
           {error && (

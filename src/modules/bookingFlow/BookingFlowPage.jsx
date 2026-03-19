@@ -11,6 +11,8 @@ import StepUserInfo from "./StepUserInfo";
 import StepDateTime from "./StepDateTime";
 import StepPayment from "./StepPayment";
 import EnquiryModal from "./EnquiryModal";
+import VSHBookingFlow from "./VSHBookingFlow";
+import VSHAddOnModal from "./VSHAddOnModal";
 import "./BookingFlow.css";
 
 const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore"];
@@ -48,6 +50,8 @@ export default function BookingFlowPage() {
     scheduledSlot: "",
     locationAddress: "",
     coordinates: { lat: null, lng: null },
+    addOnVSH: false,
+    addOnVSHPrice: 0,
   });
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -58,6 +62,29 @@ export default function BookingFlowPage() {
   const [requestId, setRequestId] = useState(null);
   const [paymentStatus] = useState(null);
   const [paymentError, setPaymentError] = useState(null);
+  const [showAddOnModal, setShowAddOnModal] = useState(false);
+  const [addOnModalShown, setAddOnModalShown] = useState(false);
+
+  // Show VSH add-on modal when entering step 3 for UCI (once per session)
+  useEffect(() => {
+    if (currentStep === 3 && serviceType === "UCI" && !addOnModalShown) {
+      setShowAddOnModal(true);
+    }
+  }, [currentStep, serviceType, addOnModalShown]);
+
+  const handleAddOnAccept = () => {
+    updateBooking("addOnVSH", true);
+    updateBooking("addOnVSHPrice", 499);
+    setShowAddOnModal(false);
+    setAddOnModalShown(true);
+  };
+
+  const handleAddOnDecline = () => {
+    updateBooking("addOnVSH", false);
+    updateBooking("addOnVSHPrice", 0);
+    setShowAddOnModal(false);
+    setAddOnModalShown(true);
+  };
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const minDate = useMemo(() => {
@@ -92,9 +119,12 @@ export default function BookingFlowPage() {
   // Auto-fill user details when reaching step 4
   useEffect(() => {
     if (currentStep !== 4 || !isAuthenticated || !user) return;
-    if (!bookingState.customerName && user.name) updateBooking("customerName", user.name);
-    if (!bookingState.customerEmail && user.email) updateBooking("customerEmail", user.email);
-    if (!bookingState.customerPhone && user.phone) updateBooking("customerPhone", user.phone);
+    setBookingState((prev) => ({
+      ...prev,
+      customerName: prev.customerName || user.name || "",
+      customerEmail: prev.customerEmail || user.email || "",
+      customerPhone: prev.customerPhone || user.phone || "",
+    }));
   }, [currentStep, isAuthenticated, user]);
 
   // Update booking state helper
@@ -309,6 +339,10 @@ export default function BookingFlowPage() {
           },
         },
         customerNotes: notesText,
+        ...(bookingState.addOnVSH && {
+          addOnVSH: true,
+          addOnVSHPrice: bookingState.addOnVSHPrice,
+        }),
       };
 
       try {
@@ -333,6 +367,8 @@ export default function BookingFlowPage() {
       }
     }
   };
+
+  if (serviceType === "VSH") return <VSHBookingFlow />;
 
   return (
     <div className="booking-flow">
@@ -385,6 +421,12 @@ export default function BookingFlowPage() {
             vehicleModel={bookingState.vehicleModel}
             vehicleYear={bookingState.vehicleYear}
             selectedModel={selectedModel}
+            addOnVSH={bookingState.addOnVSH}
+            addOnVSHPrice={bookingState.addOnVSHPrice}
+            onAddOnToggle={(active) => {
+              updateBooking("addOnVSH", active);
+              updateBooking("addOnVSHPrice", active ? 499 : 0);
+            }}
           />
         )}
 
@@ -416,6 +458,12 @@ export default function BookingFlowPage() {
             bookingState={bookingState}
             serviceType={serviceType}
             selectedModel={selectedModel}
+            addOnVSH={bookingState.addOnVSH}
+            addOnVSHPrice={bookingState.addOnVSHPrice}
+            onAddOnToggle={(active) => {
+              updateBooking("addOnVSH", active);
+              updateBooking("addOnVSHPrice", active ? 499 : 0);
+            }}
             onSubmit={handleSubmit}
             loading={loading}
             requestId={requestId}
@@ -448,6 +496,13 @@ export default function BookingFlowPage() {
       </div>
 
       <EnquiryModal isOpen={showEnquiry} onClose={() => setShowEnquiry(false)} />
+
+      {showAddOnModal && (
+        <VSHAddOnModal
+          onAccept={handleAddOnAccept}
+          onDecline={handleAddOnDecline}
+        />
+      )}
     </div>
   );
 }
