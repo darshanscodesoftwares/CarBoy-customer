@@ -1,88 +1,205 @@
-import "./VSH.css";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
+import { useAuth } from "../contexts/AuthContext";
+import api from "../services/api";
+import PaymentModal from "../modules/bookingFlow/PaymentModal";
+import "./VSH.css";
 
 import heroImg from "../assets/1309.jpg";
 import img1 from "../assets/16351.jpg";
 import img2 from "../assets/21186.jpg";
 
 export default function VSH() {
+  const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuth();
+
+  const [form, setForm] = useState({
+    fullName: user?.name || "",
+    vehicleNumber: "",
+    vehicleModel: "",
+  });
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [requestId, setRequestId] = useState(null);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+
+  const handleChange = (field) => (e) => {
+    const val = field === "vehicleNumber" ? e.target.value.toUpperCase() : e.target.value;
+    setForm((prev) => ({ ...prev, [field]: val }));
+    setErrors((prev) => ({ ...prev, [field]: "" }));
+    setSubmitError("");
+  };
+
+  const validate = () => {
+    const errs = {};
+    if (!form.fullName.trim()) errs.fullName = "Full name is required.";
+    if (!form.vehicleNumber.trim()) errs.vehicleNumber = "Vehicle number is required.";
+    if (!form.vehicleModel.trim()) errs.vehicleModel = "Vehicle model is required.";
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
+
+  const handleBookNow = async () => {
+    if (!isAuthenticated) {
+      navigate("/login?return=/services/vsh");
+      return;
+    }
+    if (!validate()) return;
+    try {
+      setLoading(true);
+      setSubmitError("");
+      const res = await api.post("/api/customer/inspection-request", {
+        serviceType: "VSH",
+        customerSnapshot: {
+          name: form.fullName.trim(),
+          phone: user.phone,
+          email: user.email,
+        },
+        vehicleSnapshot: {
+          registrationNumber: form.vehicleNumber.trim(),
+          model: form.vehicleModel.trim(),
+        },
+      });
+      const id = res.data.data.requestId || res.data.data._id;
+      setRequestId(id);
+      setShowPaymentModal(true);
+    } catch (err) {
+      setSubmitError(err.response?.data?.message || "Failed to submit. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePaymentSuccess = () => {
+    setShowPaymentModal(false);
+    navigate(`/booking-success?requestId=${requestId}&type=VSH`);
+  };
+
   return (
     <div className="vsh-page">
 
-      {/* -------------------- HERO SECTION -------------------- */}
+      {/* HERO */}
       <section className="vsh-hero">
-        <img src={heroImg} className="vsh-hero-img" alt="Used Car Inspection" />
-
+        <img src={heroImg} className="vsh-hero-img" alt="Vehicle Service History" />
         <div className="vsh-hero-content">
           <button className="vsh-back-btn" onClick={() => window.history.back()}>
             <FaArrowLeft /> Back
           </button>
-
-          <h1 className="vsh-title">Pre-Delivery Inspection</h1>
+          <h1 className="vsh-title">Car Service History Report</h1>
           <p className="vsh-subtitle">
-            Ensure your brand-new car is delivered in perfect condition with our 150+ checkpoint inspection.
+            Get a complete record of your car's previous service history to understand its condition.
           </p>
-
-          <button className="vsh-book-btn">Book Inspection Now →</button>
-
         </div>
       </section>
 
-      {/* -------------------- MAIN CONTENT -------------------- */}
+      {/* MAIN CONTENT */}
       <section className="vsh-content">
 
-        {/* LEFT SIDE DESCRIPTION */}
+        {/* LEFT */}
         <div className="vsh-left">
           <h2>VEHICLE SERVICE HISTORY CHECK</h2>
-
           <p className="vsh-sub">
-            Know the vehicle’s past before making a decision — avoid tampered odometers, hidden accidents,
-            or unpaid loans.
+            Know the vehicle's past before making a decision — avoid tampered odometers, hidden accidents, or unpaid loans.
           </p>
-
           <p className="vsh-desc">
             This service does not require physical inspection. Our expert admin team collects verified
             service history directly from OEMs, dealerships, previous owners, insurance portals,
             and government records to prepare a complete background report for you.
           </p>
 
-          <h3>What We Check</h3>
+          <h3>1. Previous Service Records</h3>
           <ul>
-            <li>Authorized service center history</li>
-            <li>Mileage verification & odometer fraud check</li>
-            <li>Insurance claim history</li>
-            <li>Accident & flood damage verification</li>
+            <li>Last service date</li>
+            <li>Service center name</li>
+            <li>Air Conditioning System &amp; Test Drive</li>
+            <li>Brakes, Clutch &amp; Suspension</li>
+            <li>Tyres &amp; Battery</li>
+            <li>Detection of Major Accidents, Flood Damage &amp; Hidden Repairs</li>
+          </ul>
+
+          <h3>2. Onboard Diagnostics (OBD) Scan</h3>
+          <p className="vsh-desc">Advanced diagnostic scan includes:</p>
+          <ul>
+            <li>Engine &amp; Electrical Systems</li>
+            <li>Sensors, Actuators &amp; ECM</li>
+            <li>ABS, Airbags &amp; More</li>
+          </ul>
+
+          <h3>3. Background Verification</h3>
+          <ul>
+            <li>Challan / Fine verification</li>
+            <li>Blacklist verification</li>
             <li>RC, loan, hypothecation status</li>
             <li>Previous owner details (when available)</li>
-            <li>Pending challans & legal issues</li>
           </ul>
 
-          <h3>How You Receive the Report</h3>
-          <ul>
-            <li>WhatsApp PDF</li>
-            <li>Email Delivery</li>
-            <li>Both (recommended)</li>
-          </ul>
+          <div className="vsh-meta-cards">
+            <div className="vsh-meta-item">
+              <span className="vsh-meta-label">Report Preparation Time</span>
+              <span className="vsh-meta-value">4–12 hours</span>
+            </div>
+            <div className="vsh-meta-item">
+              <span className="vsh-meta-label">Data Sources</span>
+              <span className="vsh-meta-value">Dealerships, OEM, Insurance, Govt Portals</span>
+            </div>
+            <div className="vsh-meta-item">
+              <span className="vsh-meta-label">Delivery Method</span>
+              <span className="vsh-meta-value">Email Delivery</span>
+            </div>
+          </div>
         </div>
 
-        {/* RIGHT SUMMARY CARD + IMAGES */}
+        {/* RIGHT — Booking Form */}
         <div className="vsh-right">
-          <div className="vsh-card">
-            <h4>Report Preparation Time:</h4>
-            <p>4–12 hours</p>
+          <div className="vsh-booking-card">
+            <h4 className="vsh-booking-card__title">Enter Service History Details</h4>
 
-            <h4>Data Sources:</h4>
-            <p>Dealerships, OEM, Insurance, Govt Portals</p>
+            <div className="vsh-field">
+              <label className="vsh-label">FULL NAME <span className="vsh-required">*</span></label>
+              <input
+                className={`vsh-input ${errors.fullName ? "vsh-input--error" : ""}`}
+                type="text"
+                placeholder="Your full name"
+                value={form.fullName}
+                onChange={handleChange("fullName")}
+              />
+              {errors.fullName && <p className="vsh-error">{errors.fullName}</p>}
+            </div>
 
-            <h4>Delivery Method:</h4>
-            <p>Email / WhatsApp / Both</p>
+            <div className="vsh-field">
+              <label className="vsh-label">VEHICLE NUMBER <span className="vsh-required">*</span></label>
+              <input
+                className={`vsh-input ${errors.vehicleNumber ? "vsh-input--error" : ""}`}
+                type="text"
+                placeholder="e.g. TN09AB1234"
+                value={form.vehicleNumber}
+                onChange={handleChange("vehicleNumber")}
+              />
+              {errors.vehicleNumber && <p className="vsh-error">{errors.vehicleNumber}</p>}
+            </div>
+
+            <div className="vsh-field">
+              <label className="vsh-label">VEHICLE MODEL <span className="vsh-required">*</span></label>
+              <input
+                className={`vsh-input ${errors.vehicleModel ? "vsh-input--error" : ""}`}
+                type="text"
+                placeholder="e.g. Maruti Swift 2020"
+                value={form.vehicleModel}
+                onChange={handleChange("vehicleModel")}
+              />
+              {errors.vehicleModel && <p className="vsh-error">{errors.vehicleModel}</p>}
+            </div>
+
+            {submitError && <p className="vsh-submit-error">{submitError}</p>}
 
             <button
-              className="vsh-book-btn"
-              onClick={() => (window.location.href = "/contact")}
+              className="vsh-book-now-btn"
+              onClick={handleBookNow}
+              disabled={loading}
             >
-              Request Report
+              {loading ? "Submitting..." : isAuthenticated ? "Book Now" : "Login to Book"}
             </button>
           </div>
 
@@ -92,7 +209,7 @@ export default function VSH() {
 
       </section>
 
-      {/* -------------------- FAQ SECTION -------------------- */}
+      {/* FAQ */}
       <section className="vsh-faq">
         <h2>Frequently Asked Questions</h2>
 
@@ -100,26 +217,35 @@ export default function VSH() {
           <summary>Where do you get the service history from?</summary>
           <p>From authorized dealerships, OEM databases, and verified owner records.</p>
         </details>
-
         <details>
           <summary>Do you need the car physically?</summary>
           <p>No physical inspection is required for this service.</p>
         </details>
-
         <details>
           <summary>Is the report guaranteed to be accurate?</summary>
           <p>We only use verified data sources; however, some older records may not be fully available.</p>
         </details>
-
         <details>
           <summary>How will I receive the final report?</summary>
-          <p>Via Email, WhatsApp, or both — as per your preference.</p>
+          <p>Your report will be delivered via email once it's ready.</p>
         </details>
       </section>
 
       <footer className="footer">
         © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
       </footer>
+
+      {showPaymentModal && requestId && (
+        <PaymentModal
+          requestId={requestId}
+          paymentType="FULL"
+          customerName={form.fullName}
+          customerEmail={user?.email}
+          customerPhone={user?.phone}
+          onSuccess={handlePaymentSuccess}
+          onClose={() => setShowPaymentModal(false)}
+        />
+      )}
     </div>
   );
 }

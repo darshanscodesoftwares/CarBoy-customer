@@ -34,7 +34,7 @@ const slides = [
     description:
       "Access real past service records, mileage verification, and background checks.",
     image: img3,
-    serviceType: null,
+    serviceType: "VSH",
   },
 ];
 

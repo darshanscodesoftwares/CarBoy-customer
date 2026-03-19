@@ -87,7 +87,7 @@ export default function Services() {
               A verified report of a vehicle’s past services, maintenance records, mileage accuracy, and background checks to ensure the car is legally clean and properly maintained.
             </p>
             <button
-              className="service-readmore-vsh"
+              className="service-readmore"
               onClick={() => (window.location.href = "/services/vsh")}
             >
               Read More →
