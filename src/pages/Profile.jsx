@@ -109,8 +109,12 @@ export default function Profile() {
     }
   };
 
-  const canCancel = (status) => ["FORWARDED", "RESCHEDULED", "RESCHEDULE_REQUESTED", "PAID", "PARTIALLY_PAID"].includes(status);
-  const canReschedule = (status) => ["FORWARDED", "PAID", "PARTIALLY_PAID"].includes(status);
+  const canCancel = (status, serviceType) =>
+    serviceType === "VSH"
+      ? status === "PAID"
+      : ["FORWARDED", "RESCHEDULED", "RESCHEDULE_REQUESTED", "PAID", "PARTIALLY_PAID"].includes(status);
+  const canReschedule = (status, serviceType) =>
+    serviceType !== "VSH" && ["FORWARDED", "PAID", "PARTIALLY_PAID"].includes(status);
 
   return (
     <div className="profile-page">
@@ -222,6 +226,19 @@ export default function Profile() {
                 badgeClass = config.badgeClass || "";
                 statusMsg = config.message;
                 statusMsgClass = config.messageClass || "";
+
+                // VSH-specific badge overrides
+                if (b.serviceType === "VSH") {
+                  if (b.status === "PAID") {
+                    badge = "Pending — Report Being Prepared";
+                    badgeClass = "badge--pending-report";
+                    statusMsg = null;
+                  } else if (b.status === "CONVERTED") {
+                    badge = "Report Ready";
+                    badgeClass = "badge--report-ready";
+                    statusMsg = null;
+                  }
+                }
               }
 
               return (
@@ -243,20 +260,30 @@ export default function Profile() {
                   <div className="booking-card__details">
                     <div className="booking-card__detail">
                       <FaCar className="booking-card__detail-icon" />
-                      <span>
-                        {b.vehicleSnapshot?.year} {b.vehicleSnapshot?.brand} {b.vehicleSnapshot?.model}
-                      </span>
+                      {b.serviceType === "VSH" ? (
+                        <span>
+                          {[b.vehicleSnapshot?.registrationNumber, b.vehicleSnapshot?.model].filter(Boolean).join(" — ") || "-"}
+                        </span>
+                      ) : (
+                        <span>
+                          {[b.vehicleSnapshot?.year, b.vehicleSnapshot?.brand, b.vehicleSnapshot?.model].filter(Boolean).join(" ") || "-"}
+                        </span>
+                      )}
                     </div>
-                    <div className="booking-card__detail">
-                      <FaMapMarkerAlt className="booking-card__detail-icon" />
-                      <span>{b.location?.address || "-"}</span>
-                    </div>
-                    <div className="booking-card__detail">
-                      <FaCalendarAlt className="booking-card__detail-icon" />
-                      <span>
-                        {formatDate(b.schedule?.date || b.scheduledDate)} at {b.schedule?.slot || "-"}
-                      </span>
-                    </div>
+                    {b.serviceType !== "VSH" && (
+                      <div className="booking-card__detail">
+                        <FaMapMarkerAlt className="booking-card__detail-icon" />
+                        <span>{b.location?.address || "-"}</span>
+                      </div>
+                    )}
+                    {b.serviceType !== "VSH" && (
+                      <div className="booking-card__detail">
+                        <FaCalendarAlt className="booking-card__detail-icon" />
+                        <span>
+                          {formatDate(b.schedule?.date || b.scheduledDate)} at {b.schedule?.slot || "-"}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Payment info */}
@@ -287,6 +314,19 @@ export default function Profile() {
                   {b.appliedCoupon?.code && (
                     <div className="booking-card__coupon-info">
                       🏷️ Coupon <strong>{b.appliedCoupon.code}</strong> applied — ₹{b.appliedCoupon.discount?.toLocaleString("en-IN")} off
+                    </div>
+                  )}
+
+                  {b.serviceType === "VSH" && b.status === "CONVERTED" && b.vshFile?.url && (
+                    <div className="booking-card__report">
+                      <a
+                        href={b.vshFile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn--outline-primary btn--sm booking-card__report-btn"
+                      >
+                        ↓ Download Report
+                      </a>
                     </div>
                   )}
 
@@ -321,9 +361,9 @@ export default function Profile() {
                     </div>
                   )}
 
-                  {(canCancel(effectiveStatus) || canReschedule(effectiveStatus)) && (
+                  {(canCancel(effectiveStatus, b.serviceType) || canReschedule(effectiveStatus, b.serviceType)) && (
                     <div className="booking-card__actions">
-                      {canCancel(effectiveStatus) && (
+                      {canCancel(effectiveStatus, b.serviceType) && (
                         <button
                           className="btn btn--outline btn--sm"
                           onClick={() => setCancelTarget(b)}
@@ -331,7 +371,7 @@ export default function Profile() {
                           Cancel
                         </button>
                       )}
-                      {canReschedule(effectiveStatus) && (
+                      {canReschedule(effectiveStatus, b.serviceType) && (
                         <button
                           className="btn btn--outline-primary btn--sm"
                           onClick={() => setRescheduleTarget(b)}

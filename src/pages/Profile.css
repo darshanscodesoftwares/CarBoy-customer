@@ -444,6 +444,29 @@
   }
 }
 
+/* VSH status badges */
+.badge--pending-report {
+  background: #fff3e0;
+  color: #c05621;
+}
+
+.badge--report-ready {
+  background: #e6f4ed;
+  color: #1a6b4a;
+}
+
+/* VSH report download */
+.booking-card__report {
+  padding: 0.5rem 0 0.25rem;
+}
+
+.booking-card__report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+
 /* Coupon info on booking card */
 .booking-card__coupon-info {
   font-size: 0.82rem;
