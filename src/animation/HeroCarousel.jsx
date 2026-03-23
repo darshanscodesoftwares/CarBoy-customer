@@ -48,7 +48,7 @@ export default function HeroCarousel({ slides }) {
               Book Inspection Now →
             </button>
           ) : (
-            <button className="primary-btn" disabled style={{ opacity: 0.5, cursor: "not-allowed" }}>
+            <button className="primary-btn" disabled>
               Coming Soon
             </button>
           )}
