@@ -5,7 +5,6 @@ import "./Home.css";
 import TiltedCard from "../animation/TiltedCard"
 import HeroCarousel from "../animation/HeroCarousel";
 
-import people from "../assets/people.png"
 import img1 from "../assets/4309.jpg"
 import img2 from "../assets/20980.jpg"
 import img3 from "../assets/6496.jpg"
@@ -349,11 +348,6 @@ export default function Home() {
           </p>
 
           <div className="testimonial-person">
-            {currentT.avatar ? (
-              <img src={currentT.avatar} alt={currentT.name} className="testimonial-img" />
-            ) : (
-              <img src={people} alt={currentT.name} className="testimonial-img" />
-            )}
             <div>
               <h4>{currentT.name}</h4>
               <span>{currentT.location}</span>
