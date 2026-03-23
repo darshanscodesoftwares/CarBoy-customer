@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import api from "../../services/api";
 import { useAuth } from "../../contexts/AuthContext";
 import { useVehicleMaster } from "../../hooks/useVehicleMaster";
+import { isValidIndianPhone } from "../../utils/phoneValidation";
 import StepProgressBar from "./StepProgressBar";
 import StepLocation from "./StepLocation";
 import StepCarDetails from "./StepCarDetails";
@@ -191,6 +192,8 @@ export default function BookingFlowPage() {
       }
       if (!bookingState.customerPhone.trim()) {
         nextErrors.customerPhone = "Phone number is required.";
+      } else if (!isValidIndianPhone(bookingState.customerPhone)) {
+        nextErrors.customerPhone = "Enter a valid 10-digit Indian phone number.";
       }
       if (!bookingState.customerEmail.trim()) {
         nextErrors.customerEmail = "Email is required.";

@@ -5,6 +5,7 @@ import AppleSignin from "react-apple-signin-auth";
 import { useAuth } from "../contexts/AuthContext";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
+import { sanitizePhone, phoneError } from "../utils/phoneValidation";
 import "./Auth.css";
 
 export default function Signup() {
@@ -43,6 +44,10 @@ export default function Signup() {
     }
     if (form.password !== form.confirmPassword) {
       nextErrors.confirmPassword = "Passwords do not match.";
+    }
+    if (form.phone.trim()) {
+      const pErr = phoneError(form.phone);
+      if (pErr) nextErrors.phone = pErr;
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -192,8 +197,10 @@ export default function Signup() {
               type="tel"
               placeholder="Enter your phone number"
               value={form.phone}
-              onChange={(e) => handleChange("phone", e.target.value)}
+              onChange={(e) => handleChange("phone", sanitizePhone(e.target.value))}
+              maxLength={10}
             />
+            {errors.phone && <span className="auth-card__field-error">{errors.phone}</span>}
           </div>
 
           <div className="auth-card__field">

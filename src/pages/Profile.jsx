@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { getMe } from "../services/auth.service";
 import api from "../services/api";
+import { sanitizePhone, phoneError } from "../utils/phoneValidation";
 import CancelModal from "../components/CancelModal";
 import RescheduleModal from "../components/RescheduleModal";
 import { FaUserCircle, FaCar, FaMapMarkerAlt, FaCalendarAlt } from "react-icons/fa";
@@ -86,12 +87,16 @@ export default function Profile() {
   }, []);
 
   const handleProfileChange = (field, value) => {
-    setProfile((prev) => ({ ...prev, [field]: value }));
+    setProfile((prev) => ({ ...prev, [field]: field === "phone" ? sanitizePhone(value) : value }));
     setProfileMsg("");
     setProfileErr("");
   };
 
   const handleSave = async () => {
+    if (profile.phone) {
+      const pErr = phoneError(profile.phone);
+      if (pErr) { setProfileErr(pErr); return; }
+    }
     try {
       setSaving(true);
       setProfileErr("");
@@ -157,6 +162,7 @@ export default function Profile() {
                 type="tel"
                 value={profile.phone}
                 onChange={(e) => handleProfileChange("phone", e.target.value)}
+                maxLength={10}
               />
             ) : (
               <span className="profile-info-value">{profile.phone ? `+91 ${profile.phone}` : "-"}</span>

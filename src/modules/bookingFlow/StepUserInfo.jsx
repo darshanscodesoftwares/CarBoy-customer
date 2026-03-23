@@ -1,3 +1,4 @@
+import { sanitizePhone } from "../../utils/phoneValidation";
 import InputWithClear from "./InputWithClear";
 
 export default function StepUserInfo({
@@ -11,7 +12,7 @@ export default function StepUserInfo({
   errors,
 }) {
   const handleChange = (field) => (e) => {
-    const { value } = e.target;
+    const value = field === "customerPhone" ? sanitizePhone(e.target.value) : e.target.value;
     onCustomerChange(field, value);
   };
 
@@ -51,6 +52,7 @@ export default function StepUserInfo({
           onChange={handleChange("customerPhone")}
           onClear={() => handleClear("customerPhone")}
           placeholder="Enter your phone number"
+          maxLength={10}
           required
         />
         {errors.customerPhone && (

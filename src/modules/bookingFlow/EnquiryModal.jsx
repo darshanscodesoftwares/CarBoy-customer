@@ -1,6 +1,7 @@
 import { useState } from "react";
 import api from "../../services/api";
 import { FiX } from "react-icons/fi";
+import { sanitizePhone, isValidIndianPhone } from "../../utils/phoneValidation";
 import InputWithClear from "./InputWithClear";
 
 export default function EnquiryModal({ isOpen, onClose }) {
@@ -15,7 +16,7 @@ export default function EnquiryModal({ isOpen, onClose }) {
   const [error, setError] = useState("");
 
   const handleChange = (field) => (e) => {
-    const { value } = e.target;
+    const value = field === "phone" ? sanitizePhone(e.target.value) : e.target.value;
     setFormData((prev) => ({ ...prev, [field]: value }));
     setError("");
   };
@@ -28,6 +29,10 @@ export default function EnquiryModal({ isOpen, onClose }) {
     e.preventDefault();
     if (!formData.name.trim() || !formData.phone.trim() || !formData.address.trim()) {
       setError("Please fill in all required fields.");
+      return;
+    }
+    if (!isValidIndianPhone(formData.phone)) {
+      setError("Enter a valid 10-digit Indian phone number.");
       return;
     }
 
@@ -94,6 +99,7 @@ export default function EnquiryModal({ isOpen, onClose }) {
                 onChange={handleChange("phone")}
                 onClear={() => handleClear("phone")}
                 placeholder="Enter your phone number"
+                maxLength={10}
                 required
               />
             </div>

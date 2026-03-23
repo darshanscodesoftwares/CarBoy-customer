@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
+import { sanitizePhone, isValidIndianPhone } from "../utils/phoneValidation";
 import AdvancedMarker from "./AdvancedMarker";
 import { useVehicleMaster } from "../hooks/useVehicleMaster";
 import "./BookInspection.css";
@@ -77,7 +78,7 @@ export default function BookInspection() {
   }, [urlServiceType]);
 
   const handleChange = (field) => (event) => {
-    const { value } = event.target;
+    const value = field === "customerPhone" ? sanitizePhone(event.target.value) : event.target.value;
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: "" }));
   };
@@ -93,6 +94,8 @@ export default function BookInspection() {
 
     if (!form.customerPhone.trim()) {
       nextErrors.customerPhone = "Phone number is required.";
+    } else if (!isValidIndianPhone(form.customerPhone)) {
+      nextErrors.customerPhone = "Enter a valid 10-digit Indian phone number.";
     }
 
     if (!form.customerEmail.trim()) {
@@ -275,6 +278,7 @@ export default function BookInspection() {
               value={form.customerPhone}
               onChange={handleChange("customerPhone")}
               placeholder="Enter your phone number"
+              maxLength={10}
               required
             />
             {errors.customerPhone && (

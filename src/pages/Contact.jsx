@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./Contact.css";
 import { FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import api from "../services/api";
+import { sanitizePhone, isValidIndianPhone } from "../utils/phoneValidation";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
@@ -10,7 +11,8 @@ export default function Contact() {
   const [error, setError] = useState("");
 
   const handleChange = (field) => (e) => {
-    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    const val = field === "phone" ? sanitizePhone(e.target.value) : e.target.value;
+    setForm((prev) => ({ ...prev, [field]: val }));
     setError("");
   };
 
@@ -18,6 +20,10 @@ export default function Contact() {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim() || !form.email.trim() || !form.message.trim()) {
       setError("Please fill in all required fields.");
+      return;
+    }
+    if (!isValidIndianPhone(form.phone)) {
+      setError("Enter a valid 10-digit Indian phone number.");
       return;
     }
     try {
@@ -102,6 +108,7 @@ export default function Contact() {
                   placeholder="Phone Number"
                   value={form.phone}
                   onChange={handleChange("phone")}
+                  maxLength={10}
                 />
               </label>
 
