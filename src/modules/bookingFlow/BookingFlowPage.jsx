@@ -373,6 +373,9 @@ export default function BookingFlowPage() {
   return (
     <div className="booking-flow">
       <header className="booking-flow__header">
+        <span className="booking-flow__service-badge">
+          {serviceType === "PDI" ? "Pre-Delivery Inspection (PDI)" : "Used-Car Inspection (UCI)"}
+        </span>
         <h1>Book Your Inspection</h1>
         <p>Fill in the details to schedule your inspection.</p>
       </header>

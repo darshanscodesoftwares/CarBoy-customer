@@ -34,6 +34,18 @@
   text-align: center;
 }
 
+.booking-flow__service-badge {
+  display: inline-block;
+  background: #e8f5f0;
+  color: #0d745e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
 .booking-flow__header h1 {
   font-size: 2.2rem;
   margin: 0 0 12px 0;
