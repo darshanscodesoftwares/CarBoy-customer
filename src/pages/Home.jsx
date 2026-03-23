@@ -1,3 +1,5 @@
+import { useState, useEffect, useRef } from "react";
+import axios from "axios";
 import "./Home.css";
 
 import TiltedCard from "../animation/TiltedCard"
@@ -11,7 +13,11 @@ import img4 from "../assets/1309.jpg"
 import img5 from "../assets/16351.jpg"
 import img6 from "../assets/21186.jpg"
 
-const slides = [
+const ADMIN_BASE =
+  import.meta.env.VITE_ADMIN_API_BASE_URL ||
+  `http://${window.location.hostname}:5000/api/admin`;
+
+const fallbackSlides = [
   {
     title: "Get A Complete",
     highlight: "Pre-Delivery Inspection",
@@ -38,7 +44,59 @@ const slides = [
   },
 ];
 
+const fallbackTestimonials = [
+  {
+    name: "Kabilan",
+    location: "Chennai",
+    quote: "I recently used MYCARBOY for a used-car inspection, and I couldn't be happier. Extremely professional team, detailed report, and complete peace of mind. Highly recommended!",
+    rating: 5,
+  },
+];
+
+function fullUrl(url) {
+  if (!url) return "";
+  if (url.startsWith("http")) return url;
+  const base = ADMIN_BASE.replace("/api/admin", "");
+  return `${base}${url}`;
+}
+
 export default function Home() {
+  const [slides, setSlides] = useState(fallbackSlides);
+  const [testimonials, setTestimonials] = useState(fallbackTestimonials);
+  const [tIndex, setTIndex] = useState(0);
+  const tInterval = useRef(null);
+
+  useEffect(() => {
+    axios.get(`${ADMIN_BASE}/cms/banners/active`).then((res) => {
+      const data = res.data?.data;
+      if (Array.isArray(data) && data.length > 0) {
+        setSlides(data.map((b) => ({
+          title: b.title,
+          highlight: b.highlight,
+          description: b.description,
+          image: fullUrl(b.image),
+          serviceType: b.serviceType || "",
+        })));
+      }
+    }).catch(() => {});
+
+    axios.get(`${ADMIN_BASE}/cms/testimonials/active`).then((res) => {
+      const data = res.data?.data;
+      if (Array.isArray(data) && data.length > 0) setTestimonials(data);
+    }).catch(() => {});
+  }, []);
+
+  // Testimonial auto-rotate
+  useEffect(() => {
+    if (testimonials.length <= 1) return;
+    tInterval.current = setInterval(() => {
+      setTIndex((prev) => (prev + 1) % testimonials.length);
+    }, 4000);
+    return () => clearInterval(tInterval.current);
+  }, [testimonials]);
+
+  const currentT = testimonials[tIndex] || testimonials[0];
+
   return (
     <>
 
@@ -282,35 +340,38 @@ export default function Home() {
       {/* ------------------------------
           TESTIMONIALS
       ------------------------------ */}
-      <section className="testimonials">
-        <h3 className="testimonial-title">What Our Customers Say</h3>
+      <section className=”testimonials”>
+        <h3 className=”testimonial-title”>What Our Customers Say</h3>
 
-        <div className="testimonial-box">
-          <p className="testimonial-text">
-            “I recently used MYCARBOY for a used-car inspection, and I couldn't be
-            happier. Extremely professional team, detailed report, and complete
-            peace of mind. Highly recommended!”
+        <div className=”testimonial-box”>
+          <p className=”testimonial-text”>
+            &ldquo;{currentT.quote}&rdquo;
           </p>
 
-          <div className="testimonial-person">
-            <img
-              src={people}
-              alt="Customer"
-              className="testimonial-img"
-            />
+          <div className=”testimonial-person”>
+            {currentT.avatar ? (
+              <img src={currentT.avatar} alt={currentT.name} className=”testimonial-img” />
+            ) : (
+              <img src={people} alt={currentT.name} className=”testimonial-img” />
+            )}
             <div>
-              <h4>Kabilan</h4>
-              <span>Chennai</span>
+              <h4>{currentT.name}</h4>
+              <span>{currentT.location}</span>
             </div>
           </div>
         </div>
 
-        {/* Dots — static placeholder */}
-        <div className="testimonial-dots">
-          <span className="t-dot active"></span>
-          <span className="t-dot"></span>
-          <span className="t-dot"></span>
-        </div>
+        {testimonials.length > 1 && (
+          <div className=”testimonial-dots”>
+            {testimonials.map((_, i) => (
+              <span
+                key={i}
+                className={`t-dot ${i === tIndex ? “active” : “”}`}
+                onClick={() => setTIndex(i)}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
 
@@ -322,7 +383,12 @@ export default function Home() {
         <p>
           Book your comprehensive car inspection today and drive with confidence.
         </p>
-        <button className="cta-banner-btn">Book Your Inspection Now →</button>
+        <button
+          className="cta-banner-btn"
+          onClick={() => (window.location.href = "/services")}
+        >
+          Book Your Inspection Now →
+        </button>
       </section>
 
 
