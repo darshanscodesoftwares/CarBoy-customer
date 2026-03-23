@@ -110,7 +110,7 @@ export default function Home() {
 
         <p className="about-short">
           MYCARBOY is where trust meets the road. We eliminate the fear of buying a used car and the guesswork of purchasing a new one by delivering smart, expert inspections that dig deep-from engine health and electronics to hidden accident damage.
-          {/* You receive a 100% unbiased, detailed report you can rely on, personally reviewed with the founder’s meticulous attention.  */}
+          {/* You receive a 100% unbiased, detailed report you can rely on, personally reviewed with the founder's meticulous attention.  */}
           Stop worrying about unexpected repairs, mitigate your risks, and drive away with complete confidence.
           <br /><br />
           Our goal is simple: to ensure no one gets scammed or misled when buying a vehicle.
@@ -206,7 +206,7 @@ export default function Home() {
 
               <h4>Vehicle Service History (VSH)</h4>
               <p>
-                A verified report of a vehicle’s past services, mileage accuracy, background
+                A verified report of a vehicle's past services, mileage accuracy, background
                 checks & more.
               </p>
 
@@ -285,7 +285,7 @@ export default function Home() {
           <h4 className="vm-title">Our Vision</h4>
           <p>
             To eliminate fraud in the used car market by ensuring every buyer knows
-            exactly what they’re purchasing.
+            exactly what they're purchasing.
           </p>
         </div>
 
@@ -309,7 +309,7 @@ export default function Home() {
           <div className="why-box">
             <span className="why-icon">🔍</span>
             <h4>ON-SITE INSPECTION</h4>
-            <p>We inspect every car on-site so you know exactly what you’re buying.</p>
+            <p>We inspect every car on-site so you know exactly what you're buying.</p>
           </div>
 
           <div className="why-box">
@@ -340,19 +340,19 @@ export default function Home() {
       {/* ------------------------------
           TESTIMONIALS
       ------------------------------ */}
-      <section className=”testimonials”>
-        <h3 className=”testimonial-title”>What Our Customers Say</h3>
+      <section className="testimonials">
+        <h3 className="testimonial-title">What Our Customers Say</h3>
 
-        <div className=”testimonial-box”>
-          <p className=”testimonial-text”>
+        <div className="testimonial-box">
+          <p className="testimonial-text">
             &ldquo;{currentT.quote}&rdquo;
           </p>
 
-          <div className=”testimonial-person”>
+          <div className="testimonial-person">
             {currentT.avatar ? (
-              <img src={currentT.avatar} alt={currentT.name} className=”testimonial-img” />
+              <img src={currentT.avatar} alt={currentT.name} className="testimonial-img" />
             ) : (
-              <img src={people} alt={currentT.name} className=”testimonial-img” />
+              <img src={people} alt={currentT.name} className="testimonial-img" />
             )}
             <div>
               <h4>{currentT.name}</h4>
@@ -362,11 +362,11 @@ export default function Home() {
         </div>
 
         {testimonials.length > 1 && (
-          <div className=”testimonial-dots”>
+          <div className="testimonial-dots">
             {testimonials.map((_, i) => (
               <span
                 key={i}
-                className={`t-dot ${i === tIndex ? “active” : “”}`}
+                className={`t-dot ${i === tIndex ? "active" : ""}`}
                 onClick={() => setTIndex(i)}
               />
             ))}
