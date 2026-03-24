@@ -13,8 +13,9 @@ import img5 from "../assets/16351.jpg"
 import img6 from "../assets/21186.jpg"
 
 const ADMIN_BASE =
-  import.meta.env.VITE_ADMIN_API_BASE_URL ||
-  `http://${window.location.hostname}:5000/api/admin`;
+  import.meta.env.MODE === "development"
+    ? `http://${window.location.hostname}:5000/api/admin`
+    : import.meta.env.VITE_ADMIN_API_BASE_URL || "https://api.mycarboy.in/api/admin";
 
 const fallbackSlides = [
   {
