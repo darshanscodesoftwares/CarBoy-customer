@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { GoogleLogin } from "@react-oauth/google";
+import { useGoogleLogin } from "@react-oauth/google";
 import AppleSignin from "react-apple-signin-auth";
 import { useAuth } from "../contexts/AuthContext";
 import { FcGoogle } from "react-icons/fc";
@@ -13,7 +13,6 @@ export default function Signup() {
   const navigate = useNavigate();
   const location = useLocation();
   const returnUrl = new URLSearchParams(location.search).get("return") || "/";
-  const googleBtnRef = useRef(null);
 
   const [form, setForm] = useState({
     name: "",
@@ -76,23 +75,21 @@ export default function Signup() {
     }
   };
 
-  const handleGoogleSuccess = async (credentialResponse) => {
-    try {
-      setLoading(true);
-      setApiError("");
-      await googleLogin(credentialResponse.credential);
-      navigate(returnUrl);
-    } catch (err) {
-      setApiError(err.response?.data?.message || "Google sign-in failed.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const triggerGoogleLogin = () => {
-    const btn = googleBtnRef.current?.querySelector('[role="button"]');
-    if (btn) btn.click();
-  };
+  const googleLogin_ = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      try {
+        setLoading(true);
+        setApiError("");
+        await googleLogin(tokenResponse.access_token, "token");
+        navigate(returnUrl);
+      } catch (err) {
+        setApiError(err.response?.data?.message || "Google sign-in failed.");
+      } finally {
+        setLoading(false);
+      }
+    },
+    onError: () => setApiError("Google sign-in failed."),
+  });
 
   const handleAppleSuccess = async (response) => {
     try {
@@ -117,19 +114,11 @@ export default function Signup() {
         <h1 className="auth-card__title">Create Account</h1>
         <p className="auth-card__subtitle">Sign up to get started with MYCARBOY</p>
 
-        {/* Hidden Google button for credential flow */}
-        <div ref={googleBtnRef} className="auth-card__google-hidden">
-          <GoogleLogin
-            onSuccess={handleGoogleSuccess}
-            onError={() => setApiError("Google sign-in failed.")}
-          />
-        </div>
-
         <div className="auth-card__oauth-buttons">
           <button
             type="button"
             className="auth-card__oauth-btn"
-            onClick={triggerGoogleLogin}
+            onClick={() => googleLogin_()}
             disabled={loading}
           >
             <FcGoogle size={22} />

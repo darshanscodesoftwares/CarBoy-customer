@@ -74,8 +74,8 @@ export function AuthProvider({ children }) {
     return data;
   };
 
-  const googleLogin = async (idToken) => {
-    const data = await googleAuth(idToken);
+  const googleLogin = async (tokenValue, tokenType = "credential") => {
+    const data = await googleAuth(tokenValue, tokenType);
     saveAuth(data);
     return data;
   };

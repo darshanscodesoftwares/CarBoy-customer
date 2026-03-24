@@ -15,8 +15,12 @@ export async function loginLocal({ email, password }) {
   return res.data.data;
 }
 
-export async function googleAuth(idToken) {
-  const res = await api.post("/api/customer/auth/google", { idToken });
+export async function googleAuth(tokenValue, tokenType = "credential") {
+  const body =
+    tokenType === "token"
+      ? { access_token: tokenValue }
+      : { idToken: tokenValue };
+  const res = await api.post("/api/customer/auth/google", body);
   return res.data.data;
 }
 
