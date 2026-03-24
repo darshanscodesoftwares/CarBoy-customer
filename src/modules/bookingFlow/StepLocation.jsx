@@ -35,6 +35,13 @@ export default function StepLocation({
   const [markerPosition, setMarkerPosition] = useState(null);
   const [mapInstance, setMapInstance] = useState(null);
   const [mapError, setMapError] = useState("");
+  const [addressMismatch, setAddressMismatch] = useState(false);
+
+  const validateAddressForDistrict = (address, selectedDistrict) => {
+    if (!address.trim() || !selectedDistrict) return false;
+    const normalised = address.toLowerCase();
+    return normalised.includes(selectedDistrict.toLowerCase());
+  };
 
   const { isLoaded: mapsLoaded } = useJsApiLoader({
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
@@ -59,6 +66,11 @@ export default function StepLocation({
   const handleAddressChange = (e) => {
     const { value } = e.target;
     onAddressChange(value);
+    if (value.trim() && district) {
+      setAddressMismatch(!validateAddressForDistrict(value, district));
+    } else {
+      setAddressMismatch(false);
+    }
   };
 
   const handlePickOnMap = async () => {
@@ -133,6 +145,11 @@ export default function StepLocation({
                 {errors.locationAddress}
               </span>
             )}
+            {addressMismatch && !errors.locationAddress && (
+              <span className="book-inspection__error">
+                Address must be within {district}. If your location is elsewhere, select "Other" from the district dropdown to submit an enquiry.
+              </span>
+            )}
           </div>
 
           <div className="book-inspection__map-actions">
@@ -193,9 +210,11 @@ export default function StepLocation({
             )}
           </div>
 
-          <div className="booking-flow__info-box">
-            <p>✓ Your location is serviceable. Address and coordinates confirmed.</p>
-          </div>
+          {!addressMismatch && locationAddress.trim() && coordinates.lat !== null && (
+            <div className="booking-flow__info-box">
+              <p>✓ Your location is serviceable. Address and coordinates confirmed.</p>
+            </div>
+          )}
         </>
       )}
     </div>

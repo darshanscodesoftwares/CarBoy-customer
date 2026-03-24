@@ -156,6 +156,12 @@ export default function BookingFlowPage() {
       ) {
         if (!bookingState.locationAddress.trim()) {
           nextErrors.locationAddress = "Address is required.";
+        } else if (
+          !bookingState.locationAddress
+            .toLowerCase()
+            .includes(bookingState.district.toLowerCase())
+        ) {
+          nextErrors.locationAddress = `Address must be within ${bookingState.district}. If your location is elsewhere, select "Other" to submit an enquiry.`;
         }
         if (
           bookingState.coordinates.lat === null ||
