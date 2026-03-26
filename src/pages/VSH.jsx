@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
+import axios from "axios";
 import { useAuth } from "../contexts/AuthContext";
 import api from "../services/api";
 import PaymentModal from "../modules/bookingFlow/PaymentModal";
@@ -10,6 +11,14 @@ import heroImg from "../assets/1309.jpg";
 import img1 from "../assets/16351.jpg";
 import img2 from "../assets/21186.jpg";
 
+const ADMIN_BASE =
+  import.meta.env.MODE === "development"
+    ? `http://${window.location.hostname}:5000/api/admin`
+    : import.meta.env.VITE_ADMIN_API_BASE_URL || "https://api.mycarboy.in/api/admin";
+
+const currentYear = new Date().getFullYear();
+const YEARS = Array.from({ length: 30 }, (_, i) => currentYear - i);
+
 export default function VSH() {
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
@@ -18,13 +27,34 @@ export default function VSH() {
     fullName: user?.name || "",
     phone: user?.phone || "",
     vehicleNumber: "",
-    vehicleModel: "",
   });
+  const [brand, setBrand] = useState("");
+  const [model, setModel] = useState("");
+  const [year, setYear] = useState("");
+  const [brands, setBrands] = useState([]);
+  const [models, setModels] = useState([]);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [requestId, setRequestId] = useState(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+
+  useEffect(() => {
+    axios.get(`${ADMIN_BASE}/vehicle-master/public/brands`).then((res) => {
+      const data = res.data?.data || [];
+      setBrands(data.filter((b) => b.isActive).sort((a, b) => a.name.localeCompare(b.name)));
+    }).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!brand) { setModels([]); setModel(""); return; }
+    const selected = brands.find((b) => b.name === brand);
+    if (!selected) return;
+    axios.get(`${ADMIN_BASE}/vehicle-master/public/brands/${selected.id}/models`).then((res) => {
+      const data = res.data?.data || [];
+      setModels(data.filter((m) => m.isActive).sort((a, b) => a.name.localeCompare(b.name)));
+    }).catch(() => {});
+  }, [brand]);
 
   const handleChange = (field) => (e) => {
     let val = e.target.value;
@@ -35,16 +65,38 @@ export default function VSH() {
     setSubmitError("");
   };
 
+  const handleBrandChange = (e) => {
+    setBrand(e.target.value);
+    setModel("");
+    setYear("");
+    setErrors((prev) => ({ ...prev, brand: "", model: "", year: "" }));
+  };
+
+  const handleModelChange = (e) => {
+    setModel(e.target.value);
+    setYear("");
+    setErrors((prev) => ({ ...prev, model: "", year: "" }));
+  };
+
+  const handleYearChange = (e) => {
+    setYear(e.target.value);
+    setErrors((prev) => ({ ...prev, year: "" }));
+  };
+
   const validate = () => {
     const errs = {};
     if (!form.fullName.trim()) errs.fullName = "Full name is required.";
     const phone = form.phone.trim();
     if (!phone || !/^[6-9]\d{9}$/.test(phone)) errs.phone = "Enter a valid 10-digit Indian phone number.";
     if (!form.vehicleNumber.trim()) errs.vehicleNumber = "Vehicle number is required.";
-    if (!form.vehicleModel.trim()) errs.vehicleModel = "Vehicle model is required.";
+    if (!brand) errs.brand = "Select a car brand.";
+    if (!model) errs.model = "Select a car model.";
+    if (!year) errs.year = "Select the manufacturing year.";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
+
+  const vehicleModelStr = `${brand} ${model} ${year}`.trim();
 
   const handleBookNow = async () => {
     if (!isAuthenticated) {
@@ -64,7 +116,9 @@ export default function VSH() {
         },
         vehicleSnapshot: {
           registrationNumber: form.vehicleNumber.trim(),
-          model: form.vehicleModel.trim(),
+          brand: brand,
+          model: `${model} ${year}`.trim(),
+          year: parseInt(year, 10),
         },
       });
       const id = res.data.data.requestId || res.data.data._id;
@@ -199,16 +253,60 @@ export default function VSH() {
             </div>
 
             <div className="vsh-field">
-              <label className="vsh-label">VEHICLE MODEL <span className="vsh-required">*</span></label>
-              <input
-                className={`vsh-input ${errors.vehicleModel ? "vsh-input--error" : ""}`}
-                type="text"
-                placeholder="e.g. Maruti Swift 2020"
-                value={form.vehicleModel}
-                onChange={handleChange("vehicleModel")}
-              />
-              {errors.vehicleModel && <p className="vsh-error">{errors.vehicleModel}</p>}
+              <label className="vsh-label">CAR BRAND <span className="vsh-required">*</span></label>
+              <select
+                className={`vsh-input vsh-select ${errors.brand ? "vsh-input--error" : ""}`}
+                value={brand}
+                onChange={handleBrandChange}
+              >
+                <option value="">Select brand</option>
+                {brands.map((b) => (
+                  <option key={b.id} value={b.name}>{b.name}</option>
+                ))}
+              </select>
+              {errors.brand && <p className="vsh-error">{errors.brand}</p>}
+              {!brand && !errors.brand && <p className="vsh-hint">Start by selecting your car brand</p>}
             </div>
+
+            <div className="vsh-field">
+              <label className="vsh-label">CAR MODEL <span className="vsh-required">*</span></label>
+              <select
+                className={`vsh-input vsh-select ${errors.model ? "vsh-input--error" : ""}`}
+                value={model}
+                onChange={handleModelChange}
+                disabled={!brand}
+              >
+                <option value="">{brand ? "Select model" : "Select brand first"}</option>
+                {models.map((m) => (
+                  <option key={m.id} value={m.name}>{m.name}</option>
+                ))}
+              </select>
+              {errors.model && <p className="vsh-error">{errors.model}</p>}
+              {brand && !model && !errors.model && <p className="vsh-hint">Now select your car model</p>}
+            </div>
+
+            <div className="vsh-field">
+              <label className="vsh-label">MANUFACTURING YEAR <span className="vsh-required">*</span></label>
+              <select
+                className={`vsh-input vsh-select ${errors.year ? "vsh-input--error" : ""}`}
+                value={year}
+                onChange={handleYearChange}
+                disabled={!model}
+              >
+                <option value="">{model ? "Select year" : "Select model first"}</option>
+                {YEARS.map((y) => (
+                  <option key={y} value={y}>{y}</option>
+                ))}
+              </select>
+              {errors.year && <p className="vsh-error">{errors.year}</p>}
+              {model && !year && !errors.year && <p className="vsh-hint">Finally, select the year</p>}
+            </div>
+
+            {vehicleModelStr && (
+              <div className="vsh-vehicle-preview">
+                <span className="vsh-vehicle-preview__label">Vehicle:</span> {vehicleModelStr}
+              </div>
+            )}
 
             {submitError && <p className="vsh-submit-error">{submitError}</p>}
 
