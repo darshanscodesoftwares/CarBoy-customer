@@ -25,6 +25,7 @@ const STATUS_CONFIG = {
   PENDING_PAYMENT: { badge: "Pending Payment", badgeClass: "badge--pending" },
   PAID: { badge: "Paid", badgeClass: "badge--paid" },
   PARTIALLY_PAID: { badge: "Partial Payment", badgeClass: "badge--partial" },
+  EXPERT_ASSIGNED: { badge: "Expert Assigned", badgeClass: "badge--expert-assigned" },
 };
 
 function formatDate(dateStr) {

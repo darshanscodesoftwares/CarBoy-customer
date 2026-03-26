@@ -204,6 +204,11 @@
   color: #1a6b4a;
 }
 
+.badge--expert-assigned {
+  background: #E3F2FD;
+  color: #1565C0;
+}
+
 .badge--failed {
   background: #fff5f5;
   color: #e53e3e;
