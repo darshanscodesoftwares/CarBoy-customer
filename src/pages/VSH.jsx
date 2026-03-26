@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
-import axios from "axios";
 import { useAuth } from "../contexts/AuthContext";
+import { useVehicleMaster } from "../hooks/useVehicleMaster";
 import api from "../services/api";
 import PaymentModal from "../modules/bookingFlow/PaymentModal";
 import "./VSH.css";
@@ -10,14 +10,6 @@ import "./VSH.css";
 import heroImg from "../assets/1309.jpg";
 import img1 from "../assets/16351.jpg";
 import img2 from "../assets/21186.jpg";
-
-const ADMIN_BASE =
-  import.meta.env.MODE === "development"
-    ? `http://${window.location.hostname}:5000/api/admin`
-    : import.meta.env.VITE_ADMIN_API_BASE_URL || "https://api.mycarboy.in/api/admin";
-
-const currentYear = new Date().getFullYear();
-const YEARS = Array.from({ length: 30 }, (_, i) => currentYear - i);
 
 export default function VSH() {
   const navigate = useNavigate();
@@ -28,33 +20,20 @@ export default function VSH() {
     phone: user?.phone || "",
     vehicleNumber: "",
   });
+  const {
+    brands, models, loadingBrands, loadingModels, fetchModels, getYearOptions,
+  } = useVehicleMaster();
+
+  const [brandId, setBrandId] = useState("");
   const [brand, setBrand] = useState("");
+  const [modelId, setModelId] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
-  const [brands, setBrands] = useState([]);
-  const [models, setModels] = useState([]);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [requestId, setRequestId] = useState(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
-
-  useEffect(() => {
-    axios.get(`${ADMIN_BASE}/vehicle-master/public/brands`).then((res) => {
-      const data = res.data?.data || [];
-      setBrands(data.filter((b) => b.isActive).sort((a, b) => a.name.localeCompare(b.name)));
-    }).catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    if (!brand) { setModels([]); setModel(""); return; }
-    const selected = brands.find((b) => b.name.toLowerCase() === brand.trim().toLowerCase());
-    if (!selected) { setModels([]); return; }
-    axios.get(`${ADMIN_BASE}/vehicle-master/public/brands/${selected.id}/models`).then((res) => {
-      const data = res.data?.data || [];
-      setModels(data.filter((m) => m.isActive).sort((a, b) => a.name.localeCompare(b.name)));
-    }).catch(() => {});
-  }, [brand]);
 
   const handleChange = (field) => (e) => {
     let val = e.target.value;
@@ -66,20 +45,28 @@ export default function VSH() {
   };
 
   const handleBrandChange = (e) => {
-    setBrand(e.target.value);
+    const id = e.target.value;
+    const selected = brands.find((b) => b.id === id);
+    setBrandId(id);
+    setBrand(selected?.name || "");
+    setModelId("");
     setModel("");
     setYear("");
+    if (id) fetchModels(id);
     setErrors((prev) => ({ ...prev, brand: "", model: "", year: "" }));
   };
 
   const handleModelChange = (e) => {
-    setModel(e.target.value);
+    const id = e.target.value;
+    const selected = models.find((m) => m.id === id);
+    setModelId(id);
+    setModel(selected?.name || "");
     setYear("");
     setErrors((prev) => ({ ...prev, model: "", year: "" }));
   };
 
   const handleYearChange = (e) => {
-    setYear(e.target.value.replace(/[^0-9]/g, "").slice(0, 4));
+    setYear(e.target.value);
     setErrors((prev) => ({ ...prev, year: "" }));
   };
 
@@ -89,10 +76,9 @@ export default function VSH() {
     const phone = form.phone.trim();
     if (!phone || !/^[6-9]\d{9}$/.test(phone)) errs.phone = "Enter a valid 10-digit Indian phone number.";
     if (!form.vehicleNumber.trim()) errs.vehicleNumber = "Vehicle number is required.";
-    if (!brand.trim()) errs.brand = "Enter or select a car brand.";
-    if (!model.trim()) errs.model = "Enter or select a car model.";
-    const y = parseInt(year, 10);
-    if (!year || isNaN(y) || y < 1980 || y > currentYear) errs.year = `Enter a year between 1980 and ${currentYear}.`;
+    if (!brand) errs.brand = "Select a car brand.";
+    if (!model) errs.model = "Select a car model.";
+    if (!year) errs.year = "Select the manufacturing year.";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -255,63 +241,50 @@ export default function VSH() {
 
             <div className="vsh-field">
               <label className="vsh-label">CAR BRAND <span className="vsh-required">*</span></label>
-              <input
-                className={`vsh-input ${errors.brand ? "vsh-input--error" : ""}`}
-                type="text"
-                list="brand-list"
-                placeholder="e.g. Maruti, Hyundai"
-                value={brand}
+              <select
+                className={`vsh-input vsh-select ${errors.brand ? "vsh-input--error" : ""}`}
+                value={brandId}
                 onChange={handleBrandChange}
-                autoComplete="off"
-              />
-              <datalist id="brand-list">
+                disabled={loadingBrands}
+              >
+                <option value="">{loadingBrands ? "Loading brands..." : "Select a brand"}</option>
                 {brands.map((b) => (
-                  <option key={b.id} value={b.name} />
+                  <option key={b.id} value={b.id}>{b.name}</option>
                 ))}
-              </datalist>
+              </select>
               {errors.brand && <p className="vsh-error">{errors.brand}</p>}
-              {!brand && !errors.brand && <p className="vsh-hint">Select or type your car brand</p>}
             </div>
 
             <div className="vsh-field">
               <label className="vsh-label">CAR MODEL <span className="vsh-required">*</span></label>
-              <input
-                className={`vsh-input ${errors.model ? "vsh-input--error" : ""}`}
-                type="text"
-                list="model-list"
-                placeholder={brand ? "e.g. Swift, Creta" : "Enter brand first"}
-                value={model}
+              <select
+                className={`vsh-input vsh-select ${errors.model ? "vsh-input--error" : ""}`}
+                value={modelId}
                 onChange={handleModelChange}
-                autoComplete="off"
-              />
-              <datalist id="model-list">
+                disabled={!brandId || loadingModels}
+              >
+                <option value="">{!brandId ? "Select brand first" : loadingModels ? "Loading models..." : "Select a model"}</option>
                 {models.map((m) => (
-                  <option key={m.id} value={m.name} />
+                  <option key={m.id} value={m.id}>{m.name}</option>
                 ))}
-              </datalist>
+              </select>
               {errors.model && <p className="vsh-error">{errors.model}</p>}
-              {brand && !model && !errors.model && <p className="vsh-hint">Select or type your car model</p>}
             </div>
 
             <div className="vsh-field">
               <label className="vsh-label">MANUFACTURING YEAR <span className="vsh-required">*</span></label>
-              <input
-                className={`vsh-input ${errors.year ? "vsh-input--error" : ""}`}
-                type="text"
-                list="year-list"
-                placeholder="e.g. 2022"
+              <select
+                className={`vsh-input vsh-select ${errors.year ? "vsh-input--error" : ""}`}
                 value={year}
                 onChange={handleYearChange}
-                maxLength={4}
-                autoComplete="off"
-              />
-              <datalist id="year-list">
-                {YEARS.map((y) => (
-                  <option key={y} value={y} />
+                disabled={!modelId}
+              >
+                <option value="">{!modelId ? "Select model first" : "Select a year"}</option>
+                {getYearOptions().map((y) => (
+                  <option key={y} value={y}>{y}</option>
                 ))}
-              </datalist>
+              </select>
               {errors.year && <p className="vsh-error">{errors.year}</p>}
-              {model && !year && !errors.year && <p className="vsh-hint">Select or type the year</p>}
             </div>
 
             {vehicleModelStr && (
