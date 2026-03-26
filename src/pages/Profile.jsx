@@ -239,7 +239,7 @@ export default function Profile() {
                     badge = "Pending — Report Being Prepared";
                     badgeClass = "badge--pending-report";
                     statusMsg = null;
-                  } else if (b.status === "CONVERTED") {
+                  } else if (b.status === "EXPERT_ASSIGNED") {
                     badge = "Report Ready";
                     badgeClass = "badge--report-ready";
                     statusMsg = null;
@@ -323,7 +323,7 @@ export default function Profile() {
                     </div>
                   )}
 
-                  {b.serviceType === "VSH" && b.status === "CONVERTED" && b.vshFile?.url && (
+                  {b.serviceType === "VSH" && b.status === "EXPERT_ASSIGNED" && b.vshFile?.url && (
                     <div className="booking-card__report">
                       <a
                         href={b.vshFile.url}
