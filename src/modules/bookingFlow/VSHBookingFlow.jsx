@@ -9,7 +9,7 @@ export default function VSHBookingFlow() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  const [form, setForm] = useState({ vehicleNumber: "", vehicleModel: "" });
+  const [form, setForm] = useState({ phone: user?.phone || "", vehicleNumber: "", vehicleModel: "" });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [requestId, setRequestId] = useState(null);
@@ -17,7 +17,9 @@ export default function VSHBookingFlow() {
   const [submitError, setSubmitError] = useState("");
 
   const handleChange = (field) => (e) => {
-    const val = field === "vehicleNumber" ? e.target.value.toUpperCase() : e.target.value;
+    let val = e.target.value;
+    if (field === "vehicleNumber") val = val.toUpperCase();
+    if (field === "phone") val = val.replace(/[^0-9]/g, "").slice(0, 10);
     setForm((prev) => ({ ...prev, [field]: val }));
     setErrors((prev) => ({ ...prev, [field]: "" }));
     setSubmitError("");
@@ -25,6 +27,8 @@ export default function VSHBookingFlow() {
 
   const validate = () => {
     const errs = {};
+    const rawPhone = form.phone.replace(/^(\+91|91|0)/, "");
+    if (!rawPhone || !/^[6-9]\d{9}$/.test(rawPhone)) errs.phone = "Enter a valid 10-digit Indian phone number.";
     if (!form.vehicleNumber.trim()) errs.vehicleNumber = "Vehicle registration number is required.";
     if (!form.vehicleModel.trim()) errs.vehicleModel = "Vehicle model is required.";
     setErrors(errs);
@@ -40,7 +44,7 @@ export default function VSHBookingFlow() {
         serviceType: "VSH",
         customerSnapshot: {
           name: user.name,
-          phone: user.phone,
+          phone: form.phone.trim(),
           email: user.email,
         },
         vehicleSnapshot: {
@@ -78,6 +82,21 @@ export default function VSHBookingFlow() {
           </p>
 
           <div className="vsh-form">
+            <div className="vsh-form__group">
+              <label className="vsh-form__label">
+                Phone Number <span className="vsh-form__required">*</span>
+              </label>
+              <input
+                className={`vsh-form__input ${errors.phone ? "vsh-form__input--error" : ""}`}
+                type="tel"
+                placeholder="e.g. 9876543210"
+                value={form.phone}
+                onChange={handleChange("phone")}
+                maxLength={10}
+              />
+              {errors.phone && <p className="vsh-form__error">{errors.phone}</p>}
+            </div>
+
             <div className="vsh-form__group">
               <label className="vsh-form__label">
                 Vehicle Registration Number <span className="vsh-form__required">*</span>
@@ -133,7 +152,7 @@ export default function VSHBookingFlow() {
           paymentType="FULL"
           customerName={user?.name}
           customerEmail={user?.email}
-          customerPhone={user?.phone}
+          customerPhone={form.phone || user?.phone}
           onSuccess={handlePaymentSuccess}
           onClose={() => setShowPaymentModal(false)}
         />
