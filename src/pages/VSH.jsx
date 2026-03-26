@@ -79,7 +79,7 @@ export default function VSH() {
   };
 
   const handleYearChange = (e) => {
-    setYear(e.target.value);
+    setYear(e.target.value.replace(/[^0-9]/g, "").slice(0, 4));
     setErrors((prev) => ({ ...prev, year: "" }));
   };
 
@@ -89,9 +89,10 @@ export default function VSH() {
     const phone = form.phone.trim();
     if (!phone || !/^[6-9]\d{9}$/.test(phone)) errs.phone = "Enter a valid 10-digit Indian phone number.";
     if (!form.vehicleNumber.trim()) errs.vehicleNumber = "Vehicle number is required.";
-    if (!brand) errs.brand = "Select a car brand.";
-    if (!model) errs.model = "Select a car model.";
-    if (!year) errs.year = "Select the manufacturing year.";
+    if (!brand.trim()) errs.brand = "Enter or select a car brand.";
+    if (!model.trim()) errs.model = "Enter or select a car model.";
+    const y = parseInt(year, 10);
+    if (!year || isNaN(y) || y < 1980 || y > currentYear) errs.year = `Enter a year between 1980 and ${currentYear}.`;
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -254,52 +255,63 @@ export default function VSH() {
 
             <div className="vsh-field">
               <label className="vsh-label">CAR BRAND <span className="vsh-required">*</span></label>
-              <select
-                className={`vsh-input vsh-select ${errors.brand ? "vsh-input--error" : ""}`}
+              <input
+                className={`vsh-input ${errors.brand ? "vsh-input--error" : ""}`}
+                type="text"
+                list="brand-list"
+                placeholder="e.g. Maruti, Hyundai"
                 value={brand}
                 onChange={handleBrandChange}
-              >
-                <option value="">Select brand</option>
+                autoComplete="off"
+              />
+              <datalist id="brand-list">
                 {brands.map((b) => (
-                  <option key={b.id} value={b.name}>{b.name}</option>
+                  <option key={b.id} value={b.name} />
                 ))}
-              </select>
+              </datalist>
               {errors.brand && <p className="vsh-error">{errors.brand}</p>}
-              {!brand && !errors.brand && <p className="vsh-hint">Start by selecting your car brand</p>}
+              {!brand && !errors.brand && <p className="vsh-hint">Select or type your car brand</p>}
             </div>
 
             <div className="vsh-field">
               <label className="vsh-label">CAR MODEL <span className="vsh-required">*</span></label>
-              <select
-                className={`vsh-input vsh-select ${errors.model ? "vsh-input--error" : ""}`}
+              <input
+                className={`vsh-input ${errors.model ? "vsh-input--error" : ""}`}
+                type="text"
+                list="model-list"
+                placeholder={brand ? "e.g. Swift, Creta" : "Enter brand first"}
                 value={model}
                 onChange={handleModelChange}
-                disabled={!brand}
-              >
-                <option value="">{brand ? "Select model" : "Select brand first"}</option>
+                autoComplete="off"
+              />
+              <datalist id="model-list">
                 {models.map((m) => (
-                  <option key={m.id} value={m.name}>{m.name}</option>
+                  <option key={m.id} value={m.name} />
                 ))}
-              </select>
+              </datalist>
               {errors.model && <p className="vsh-error">{errors.model}</p>}
-              {brand && !model && !errors.model && <p className="vsh-hint">Now select your car model</p>}
+              {brand && !model && !errors.model && <p className="vsh-hint">Select or type your car model</p>}
             </div>
 
             <div className="vsh-field">
               <label className="vsh-label">MANUFACTURING YEAR <span className="vsh-required">*</span></label>
-              <select
-                className={`vsh-input vsh-select ${errors.year ? "vsh-input--error" : ""}`}
+              <input
+                className={`vsh-input ${errors.year ? "vsh-input--error" : ""}`}
+                type="text"
+                list="year-list"
+                placeholder="e.g. 2022"
                 value={year}
                 onChange={handleYearChange}
-                disabled={!model}
-              >
-                <option value="">{model ? "Select year" : "Select model first"}</option>
+                maxLength={4}
+                autoComplete="off"
+              />
+              <datalist id="year-list">
                 {YEARS.map((y) => (
-                  <option key={y} value={y}>{y}</option>
+                  <option key={y} value={y} />
                 ))}
-              </select>
+              </datalist>
               {errors.year && <p className="vsh-error">{errors.year}</p>}
-              {model && !year && !errors.year && <p className="vsh-hint">Finally, select the year</p>}
+              {model && !year && !errors.year && <p className="vsh-hint">Select or type the year</p>}
             </div>
 
             {vehicleModelStr && (
