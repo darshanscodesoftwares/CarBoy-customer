@@ -163,15 +163,39 @@
 .nav-auth__profile {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: #347b65;
+  gap: 10px;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
+  background: #f0faf7;
+  border: 1.5px solid #c8e6dc;
+  border-radius: 50px;
+  padding: 5px 16px 5px 5px;
+  transition: all 0.2s;
 }
 
 .nav-auth__profile:hover {
-  opacity: 0.8;
+  background: #e0f5ee;
+  border-color: #347b65;
+}
+
+.nav-auth__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #347b65, #2c6854);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.nav-auth__name {
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 14px;
 }
 
 /* Hamburger - hidden on desktop */
@@ -390,10 +414,7 @@
   }
 
   .nav-auth__profile {
-    padding: 4px 0;
-  }
-
-  .nav-auth__profile span {
-    display: inline;
+    padding: 5px 16px 5px 5px;
+    align-self: flex-start;
   }
 }

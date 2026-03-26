@@ -3,7 +3,6 @@ import "./App.css";
 
 import { Routes, Route, Link } from "react-router-dom";
 import { FaArrowRightLong } from "react-icons/fa6";
-import { FaUserCircle } from "react-icons/fa";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { IoChevronForward } from "react-icons/io5";
 
@@ -128,8 +127,10 @@ export default function App() {
           <li className="nav-auth">
             {isAuthenticated ? (
               <Link to="/profile" className="nav-auth__profile" onClick={closeMobileMenu}>
-                <FaUserCircle size={22} />
-                <span>{user?.name?.split(" ")[0]}</span>
+                <span className="nav-auth__avatar">
+                  {user?.name?.charAt(0)?.toUpperCase() || "U"}
+                </span>
+                <span className="nav-auth__name">{user?.name?.split(" ")[0]}</span>
               </Link>
             ) : (
               <Link to="/login" className="nav-auth__login-btn" onClick={closeMobileMenu}>
