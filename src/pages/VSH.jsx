@@ -38,8 +38,8 @@ export default function VSH() {
   const validate = () => {
     const errs = {};
     if (!form.fullName.trim()) errs.fullName = "Full name is required.";
-    const rawPhone = form.phone.replace(/^(\+91|91|0)/, "");
-    if (!rawPhone || !/^[6-9]\d{9}$/.test(rawPhone)) errs.phone = "Enter a valid 10-digit Indian phone number.";
+    const phone = form.phone.trim();
+    if (!phone || !/^[6-9]\d{9}$/.test(phone)) errs.phone = "Enter a valid 10-digit Indian phone number.";
     if (!form.vehicleNumber.trim()) errs.vehicleNumber = "Vehicle number is required.";
     if (!form.vehicleModel.trim()) errs.vehicleModel = "Vehicle model is required.";
     setErrors(errs);
