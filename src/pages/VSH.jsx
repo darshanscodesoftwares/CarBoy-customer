@@ -16,6 +16,7 @@ export default function VSH() {
 
   const [form, setForm] = useState({
     fullName: user?.name || "",
+    phone: user?.phone || "",
     vehicleNumber: "",
     vehicleModel: "",
   });
@@ -26,7 +27,9 @@ export default function VSH() {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const handleChange = (field) => (e) => {
-    const val = field === "vehicleNumber" ? e.target.value.toUpperCase() : e.target.value;
+    let val = e.target.value;
+    if (field === "vehicleNumber") val = val.toUpperCase();
+    if (field === "phone") val = val.replace(/[^0-9]/g, "").slice(0, 10);
     setForm((prev) => ({ ...prev, [field]: val }));
     setErrors((prev) => ({ ...prev, [field]: "" }));
     setSubmitError("");
@@ -35,6 +38,8 @@ export default function VSH() {
   const validate = () => {
     const errs = {};
     if (!form.fullName.trim()) errs.fullName = "Full name is required.";
+    const rawPhone = form.phone.replace(/^(\+91|91|0)/, "");
+    if (!rawPhone || !/^[6-9]\d{9}$/.test(rawPhone)) errs.phone = "Enter a valid 10-digit Indian phone number.";
     if (!form.vehicleNumber.trim()) errs.vehicleNumber = "Vehicle number is required.";
     if (!form.vehicleModel.trim()) errs.vehicleModel = "Vehicle model is required.";
     setErrors(errs);
@@ -54,7 +59,7 @@ export default function VSH() {
         serviceType: "VSH",
         customerSnapshot: {
           name: form.fullName.trim(),
-          phone: user.phone,
+          phone: form.phone.trim(),
           email: user.email,
         },
         vehicleSnapshot: {
@@ -169,6 +174,19 @@ export default function VSH() {
             </div>
 
             <div className="vsh-field">
+              <label className="vsh-label">PHONE NUMBER <span className="vsh-required">*</span></label>
+              <input
+                className={`vsh-input ${errors.phone ? "vsh-input--error" : ""}`}
+                type="tel"
+                placeholder="e.g. 9876543210"
+                value={form.phone}
+                onChange={handleChange("phone")}
+                maxLength={10}
+              />
+              {errors.phone && <p className="vsh-error">{errors.phone}</p>}
+            </div>
+
+            <div className="vsh-field">
               <label className="vsh-label">VEHICLE NUMBER <span className="vsh-required">*</span></label>
               <input
                 className={`vsh-input ${errors.vehicleNumber ? "vsh-input--error" : ""}`}
@@ -241,7 +259,7 @@ export default function VSH() {
           paymentType="FULL"
           customerName={form.fullName}
           customerEmail={user?.email}
-          customerPhone={user?.phone}
+          customerPhone={form.phone || user?.phone}
           onSuccess={handlePaymentSuccess}
           onClose={() => setShowPaymentModal(false)}
         />
