@@ -259,60 +259,58 @@ export default function VSH() {
               {errors.vehicleNumber && <p className="vsh-error">{errors.vehicleNumber}</p>}
             </div>
 
-            <div className="vsh-grid-2">
-              <div className="vsh-field">
-                <label className="vsh-label">CAR BRAND <span className="vsh-required">*</span></label>
-                <select
-                  className={`vsh-input vsh-select ${errors.brand ? "vsh-input--error" : ""}`}
-                  value={brandId}
-                  onChange={handleBrandChange}
-                  disabled={loadingBrands}
-                >
-                  <option value="">{loadingBrands ? "Loading..." : "Select brand"}</option>
-                  <option value="__other__">Other (type manually)</option>
-                  {brands.map((b) => (
-                    <option key={b.id} value={b.id}>{b.name}</option>
-                  ))}
-                </select>
-                {brandId === "__other__" && (
-                  <input
-                    className={`vsh-input ${errors.brand ? "vsh-input--error" : ""}`}
-                    type="text"
-                    placeholder="Type brand name"
-                    value={customBrand}
-                    onChange={(e) => { setCustomBrand(e.target.value); setErrors((p) => ({ ...p, brand: "" })); }}
-                    style={{ marginTop: 6 }}
-                  />
-                )}
-                {errors.brand && <p className="vsh-error">{errors.brand}</p>}
-              </div>
+            <div className="vsh-field">
+              <label className="vsh-label">CAR BRAND <span className="vsh-required">*</span></label>
+              <select
+                className={`vsh-input vsh-select ${errors.brand ? "vsh-input--error" : ""}`}
+                value={brandId}
+                onChange={handleBrandChange}
+                disabled={loadingBrands}
+              >
+                <option value="">{loadingBrands ? "Loading brands..." : "Select a brand"}</option>
+                <option value="__other__">Other (type manually)</option>
+                {brands.map((b) => (
+                  <option key={b.id} value={b.id}>{b.name}</option>
+                ))}
+              </select>
+              {brandId === "__other__" && (
+                <input
+                  className={`vsh-input ${errors.brand ? "vsh-input--error" : ""}`}
+                  type="text"
+                  placeholder="Type brand name"
+                  value={customBrand}
+                  onChange={(e) => { setCustomBrand(e.target.value); setErrors((p) => ({ ...p, brand: "" })); }}
+                  style={{ marginTop: 6 }}
+                />
+              )}
+              {errors.brand && <p className="vsh-error">{errors.brand}</p>}
+            </div>
 
-              <div className="vsh-field">
-                <label className="vsh-label">CAR MODEL <span className="vsh-required">*</span></label>
-                <select
-                  className={`vsh-input vsh-select ${errors.model ? "vsh-input--error" : ""}`}
-                  value={modelId}
-                  onChange={handleModelChange}
-                  disabled={brandId === "__other__" ? false : (!brandId || loadingModels)}
-                >
-                  <option value="">{!brandId ? "Select brand first" : loadingModels ? "Loading..." : "Select model"}</option>
-                  <option value="__other__">Other (type manually)</option>
-                  {models.map((m) => (
-                    <option key={m.id} value={m.id}>{m.name}</option>
-                  ))}
-                </select>
-                {modelId === "__other__" && (
-                  <input
-                    className={`vsh-input ${errors.model ? "vsh-input--error" : ""}`}
-                    type="text"
-                    placeholder="Type model name"
-                    value={customModel}
-                    onChange={(e) => { setCustomModel(e.target.value); setErrors((p) => ({ ...p, model: "" })); }}
-                    style={{ marginTop: 6 }}
-                  />
-                )}
-                {errors.model && <p className="vsh-error">{errors.model}</p>}
-              </div>
+            <div className="vsh-field">
+              <label className="vsh-label">CAR MODEL <span className="vsh-required">*</span></label>
+              <select
+                className={`vsh-input vsh-select ${errors.model ? "vsh-input--error" : ""}`}
+                value={modelId}
+                onChange={handleModelChange}
+                disabled={brandId === "__other__" ? false : (!brandId || loadingModels)}
+              >
+                <option value="">{!brandId ? "Select brand first" : loadingModels ? "Loading models..." : "Select a model"}</option>
+                <option value="__other__">Other (type manually)</option>
+                {models.map((m) => (
+                  <option key={m.id} value={m.id}>{m.name}</option>
+                ))}
+              </select>
+              {modelId === "__other__" && (
+                <input
+                  className={`vsh-input ${errors.model ? "vsh-input--error" : ""}`}
+                  type="text"
+                  placeholder="Type model name"
+                  value={customModel}
+                  onChange={(e) => { setCustomModel(e.target.value); setErrors((p) => ({ ...p, model: "" })); }}
+                  style={{ marginTop: 6 }}
+                />
+              )}
+              {errors.model && <p className="vsh-error">{errors.model}</p>}
             </div>
 
             <div className="vsh-field">

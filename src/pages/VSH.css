@@ -137,7 +137,7 @@
 
 /* RIGHT */
 .vsh-right {
-  width: 480px;
+  width: 360px;
   flex-shrink: 0;
 }
 
@@ -147,8 +147,6 @@
   border: 1px solid #e5e5e5;
   border-radius: 14px;
   padding: 28px 24px 24px;
-  max-height: 80vh;
-  overflow-y: auto;
 }
 
 .vsh-booking-card__title {
@@ -156,13 +154,6 @@
   font-weight: 700;
   color: #1a1a1a;
   margin: 0 0 20px;
-}
-
-.vsh-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 0;
 }
 
 .vsh-field {
