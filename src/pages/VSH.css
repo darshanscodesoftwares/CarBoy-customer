@@ -158,6 +158,13 @@
   margin: 0 0 20px;
 }
 
+.vsh-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
 .vsh-field {
   display: flex;
   flex-direction: column;

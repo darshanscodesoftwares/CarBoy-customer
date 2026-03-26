@@ -26,8 +26,10 @@ export default function VSH() {
 
   const [brandId, setBrandId] = useState("");
   const [brand, setBrand] = useState("");
+  const [customBrand, setCustomBrand] = useState("");
   const [modelId, setModelId] = useState("");
   const [model, setModel] = useState("");
+  const [customModel, setCustomModel] = useState("");
   const [year, setYear] = useState("");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -46,21 +48,36 @@ export default function VSH() {
 
   const handleBrandChange = (e) => {
     const id = e.target.value;
-    const selected = brands.find((b) => b.id === id);
-    setBrandId(id);
-    setBrand(selected?.name || "");
+    if (id === "__other__") {
+      setBrandId("__other__");
+      setBrand("");
+      setCustomBrand("");
+    } else {
+      const selected = brands.find((b) => b.id === id);
+      setBrandId(id);
+      setBrand(selected?.name || "");
+      setCustomBrand("");
+      if (id) fetchModels(id);
+    }
     setModelId("");
     setModel("");
+    setCustomModel("");
     setYear("");
-    if (id) fetchModels(id);
     setErrors((prev) => ({ ...prev, brand: "", model: "", year: "" }));
   };
 
   const handleModelChange = (e) => {
     const id = e.target.value;
-    const selected = models.find((m) => m.id === id);
-    setModelId(id);
-    setModel(selected?.name || "");
+    if (id === "__other__") {
+      setModelId("__other__");
+      setModel("");
+      setCustomModel("");
+    } else {
+      const selected = models.find((m) => m.id === id);
+      setModelId(id);
+      setModel(selected?.name || "");
+      setCustomModel("");
+    }
     setYear("");
     setErrors((prev) => ({ ...prev, model: "", year: "" }));
   };
@@ -70,20 +87,23 @@ export default function VSH() {
     setErrors((prev) => ({ ...prev, year: "" }));
   };
 
+  const effectiveBrand = brandId === "__other__" ? customBrand.trim() : brand;
+  const effectiveModel = modelId === "__other__" ? customModel.trim() : model;
+
   const validate = () => {
     const errs = {};
     if (!form.fullName.trim()) errs.fullName = "Full name is required.";
     const phone = form.phone.trim();
     if (!phone || !/^[6-9]\d{9}$/.test(phone)) errs.phone = "Enter a valid 10-digit Indian phone number.";
     if (!form.vehicleNumber.trim()) errs.vehicleNumber = "Vehicle number is required.";
-    if (!brand) errs.brand = "Select a car brand.";
-    if (!model) errs.model = "Select a car model.";
+    if (!effectiveBrand) errs.brand = "Select or enter a car brand.";
+    if (!effectiveModel) errs.model = "Select or enter a car model.";
     if (!year) errs.year = "Select the manufacturing year.";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
-  const vehicleModelStr = `${brand} ${model} ${year}`.trim();
+  const vehicleModelStr = `${effectiveBrand} ${effectiveModel} ${year}`.trim();
 
   const handleBookNow = async () => {
     if (!isAuthenticated) {
@@ -103,8 +123,8 @@ export default function VSH() {
         },
         vehicleSnapshot: {
           registrationNumber: form.vehicleNumber.trim(),
-          brand: brand,
-          model: `${model} ${year}`.trim(),
+          brand: effectiveBrand,
+          model: `${effectiveModel} ${year}`.trim(),
           year: parseInt(year, 10),
         },
       });
@@ -239,36 +259,60 @@ export default function VSH() {
               {errors.vehicleNumber && <p className="vsh-error">{errors.vehicleNumber}</p>}
             </div>
 
-            <div className="vsh-field">
-              <label className="vsh-label">CAR BRAND <span className="vsh-required">*</span></label>
-              <select
-                className={`vsh-input vsh-select ${errors.brand ? "vsh-input--error" : ""}`}
-                value={brandId}
-                onChange={handleBrandChange}
-                disabled={loadingBrands}
-              >
-                <option value="">{loadingBrands ? "Loading brands..." : "Select a brand"}</option>
-                {brands.map((b) => (
-                  <option key={b.id} value={b.id}>{b.name}</option>
-                ))}
-              </select>
-              {errors.brand && <p className="vsh-error">{errors.brand}</p>}
-            </div>
+            <div className="vsh-grid-2">
+              <div className="vsh-field">
+                <label className="vsh-label">CAR BRAND <span className="vsh-required">*</span></label>
+                <select
+                  className={`vsh-input vsh-select ${errors.brand ? "vsh-input--error" : ""}`}
+                  value={brandId}
+                  onChange={handleBrandChange}
+                  disabled={loadingBrands}
+                >
+                  <option value="">{loadingBrands ? "Loading..." : "Select brand"}</option>
+                  <option value="__other__">Other (type manually)</option>
+                  {brands.map((b) => (
+                    <option key={b.id} value={b.id}>{b.name}</option>
+                  ))}
+                </select>
+                {brandId === "__other__" && (
+                  <input
+                    className={`vsh-input ${errors.brand ? "vsh-input--error" : ""}`}
+                    type="text"
+                    placeholder="Type brand name"
+                    value={customBrand}
+                    onChange={(e) => { setCustomBrand(e.target.value); setErrors((p) => ({ ...p, brand: "" })); }}
+                    style={{ marginTop: 6 }}
+                  />
+                )}
+                {errors.brand && <p className="vsh-error">{errors.brand}</p>}
+              </div>
 
-            <div className="vsh-field">
-              <label className="vsh-label">CAR MODEL <span className="vsh-required">*</span></label>
-              <select
-                className={`vsh-input vsh-select ${errors.model ? "vsh-input--error" : ""}`}
-                value={modelId}
-                onChange={handleModelChange}
-                disabled={!brandId || loadingModels}
-              >
-                <option value="">{!brandId ? "Select brand first" : loadingModels ? "Loading models..." : "Select a model"}</option>
-                {models.map((m) => (
-                  <option key={m.id} value={m.id}>{m.name}</option>
-                ))}
-              </select>
-              {errors.model && <p className="vsh-error">{errors.model}</p>}
+              <div className="vsh-field">
+                <label className="vsh-label">CAR MODEL <span className="vsh-required">*</span></label>
+                <select
+                  className={`vsh-input vsh-select ${errors.model ? "vsh-input--error" : ""}`}
+                  value={modelId}
+                  onChange={handleModelChange}
+                  disabled={brandId === "__other__" ? false : (!brandId || loadingModels)}
+                >
+                  <option value="">{!brandId ? "Select brand first" : loadingModels ? "Loading..." : "Select model"}</option>
+                  <option value="__other__">Other (type manually)</option>
+                  {models.map((m) => (
+                    <option key={m.id} value={m.id}>{m.name}</option>
+                  ))}
+                </select>
+                {modelId === "__other__" && (
+                  <input
+                    className={`vsh-input ${errors.model ? "vsh-input--error" : ""}`}
+                    type="text"
+                    placeholder="Type model name"
+                    value={customModel}
+                    onChange={(e) => { setCustomModel(e.target.value); setErrors((p) => ({ ...p, model: "" })); }}
+                    style={{ marginTop: 6 }}
+                  />
+                )}
+                {errors.model && <p className="vsh-error">{errors.model}</p>}
+              </div>
             </div>
 
             <div className="vsh-field">
@@ -277,9 +321,8 @@ export default function VSH() {
                 className={`vsh-input vsh-select ${errors.year ? "vsh-input--error" : ""}`}
                 value={year}
                 onChange={handleYearChange}
-                disabled={!modelId}
               >
-                <option value="">{!modelId ? "Select model first" : "Select a year"}</option>
+                <option value="">Select year</option>
                 {getYearOptions().map((y) => (
                   <option key={y} value={y}>{y}</option>
                 ))}
