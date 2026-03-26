@@ -1,7 +1,7 @@
 
 .navbar {
   width: 100%;
-  padding: 20px 40px;
+  padding: 14px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -23,6 +23,7 @@
 .nav-links {
   list-style: none;
   display: flex;
+  align-items: center;
   gap: 30px;
   font-size: 16px;
 }
@@ -163,12 +164,12 @@
 .nav-auth__profile {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   background: #f0faf7;
   border: 1.5px solid #c8e6dc;
   border-radius: 50px;
-  padding: 5px 16px 5px 5px;
+  padding: 4px 14px 4px 4px;
   transition: all 0.2s;
 }
 
@@ -178,8 +179,8 @@
 }
 
 .nav-auth__avatar {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: linear-gradient(135deg, #347b65, #2c6854);
   color: #fff;
