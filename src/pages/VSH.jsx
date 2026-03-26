@@ -48,8 +48,8 @@ export default function VSH() {
 
   useEffect(() => {
     if (!brand) { setModels([]); setModel(""); return; }
-    const selected = brands.find((b) => b.name === brand);
-    if (!selected) return;
+    const selected = brands.find((b) => b.name.toLowerCase() === brand.trim().toLowerCase());
+    if (!selected) { setModels([]); return; }
     axios.get(`${ADMIN_BASE}/vehicle-master/public/brands/${selected.id}/models`).then((res) => {
       const data = res.data?.data || [];
       setModels(data.filter((m) => m.isActive).sort((a, b) => a.name.localeCompare(b.name)));
