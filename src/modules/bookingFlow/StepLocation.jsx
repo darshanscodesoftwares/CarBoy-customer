@@ -61,6 +61,18 @@ export default function StepLocation({
     if (selectedDistrict === "Other") {
       onEnquiry(true);
     }
+
+    // Auto-fill district name into address if address is empty or only had previous district
+    if (SERVICEABLE_DISTRICTS.includes(selectedDistrict)) {
+      const trimmed = locationAddress.trim();
+      const prevDistrictOnly = SERVICEABLE_DISTRICTS.some(
+        (d) => trimmed.toLowerCase() === d.toLowerCase()
+      );
+      if (!trimmed || prevDistrictOnly) {
+        onAddressChange(selectedDistrict);
+        setAddressMismatch(false);
+      }
+    }
   };
 
   const handleAddressChange = (e) => {
@@ -146,8 +158,8 @@ export default function StepLocation({
               </span>
             )}
             {addressMismatch && !errors.locationAddress && (
-              <span className="book-inspection__error">
-                Address must be within {district}. If your location is elsewhere, select "Other" from the district dropdown to submit an enquiry.
+              <span className="book-inspection__hint">
+                Please include "{district}" in your address. Not in {district}? Choose "Other" above to send us an enquiry.
               </span>
             )}
           </div>
