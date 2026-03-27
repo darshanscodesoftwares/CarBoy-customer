@@ -35,13 +35,6 @@ export default function StepLocation({
   const [markerPosition, setMarkerPosition] = useState(null);
   const [mapInstance, setMapInstance] = useState(null);
   const [mapError, setMapError] = useState("");
-  const [addressMismatch, setAddressMismatch] = useState(false);
-
-  const validateAddressForDistrict = (address, selectedDistrict) => {
-    if (!address.trim() || !selectedDistrict) return false;
-    const normalised = address.toLowerCase();
-    return normalised.includes(selectedDistrict.toLowerCase());
-  };
 
   const { isLoaded: mapsLoaded } = useJsApiLoader({
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
@@ -62,27 +55,27 @@ export default function StepLocation({
       onEnquiry(true);
     }
 
-    // Auto-fill district name into address if address is empty or only had previous district
+    // Clear address when switching districts
     if (SERVICEABLE_DISTRICTS.includes(selectedDistrict)) {
-      const trimmed = locationAddress.trim();
-      const prevDistrictOnly = SERVICEABLE_DISTRICTS.some(
-        (d) => trimmed.toLowerCase() === d.toLowerCase()
-      );
-      if (!trimmed || prevDistrictOnly) {
-        onAddressChange(selectedDistrict);
-        setAddressMismatch(false);
+      if (locationAddress.trim()) {
+        const prevDistrictOnly = SERVICEABLE_DISTRICTS.some(
+          (d) => locationAddress.trim().toLowerCase() === d.toLowerCase()
+        );
+        if (prevDistrictOnly) onAddressChange("");
       }
     }
   };
 
   const handleAddressChange = (e) => {
-    const { value } = e.target;
-    onAddressChange(value);
-    if (value.trim() && district) {
-      setAddressMismatch(!validateAddressForDistrict(value, district));
-    } else {
-      setAddressMismatch(false);
-    }
+    onAddressChange(e.target.value);
+  };
+
+  // Build full address with district for geocoding
+  const getFullAddress = () => {
+    const trimmed = locationAddress.trim();
+    if (!trimmed || !district) return trimmed;
+    if (trimmed.toLowerCase().includes(district.toLowerCase())) return trimmed;
+    return `${trimmed}, ${district}`;
   };
 
   const handlePickOnMap = async () => {
@@ -93,7 +86,7 @@ export default function StepLocation({
     }
 
     try {
-      const { lat, lng } = await geocodeAddress(locationAddress);
+      const { lat, lng } = await geocodeAddress(getFullAddress());
       setMarkerPosition({ lat, lng });
       setMapOpen(true);
     } catch (error) {
@@ -149,17 +142,12 @@ export default function StepLocation({
               onClear={() => {
                 handleAddressChange({ target: { value: "" } });
               }}
-              placeholder="Enter the address for inspection"
+              placeholder={district ? `e.g., 12 Gandhi Nagar, ${district}` : "Enter the address for inspection"}
               required
             />
             {errors.locationAddress && (
               <span className="book-inspection__error">
                 {errors.locationAddress}
-              </span>
-            )}
-            {addressMismatch && !errors.locationAddress && (
-              <span className="book-inspection__hint">
-                Please include "{district}" in your address. Not in {district}? Choose "Other" above to send us an enquiry.
               </span>
             )}
           </div>
@@ -222,7 +210,7 @@ export default function StepLocation({
             )}
           </div>
 
-          {!addressMismatch && locationAddress.trim() && coordinates.lat !== null && (
+          {locationAddress.trim() && coordinates.lat !== null && (
             <div className="booking-flow__info-box">
               <p>✓ Your location is serviceable. Address and coordinates confirmed.</p>
             </div>
