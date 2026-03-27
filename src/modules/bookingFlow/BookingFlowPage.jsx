@@ -156,12 +156,6 @@ export default function BookingFlowPage() {
       ) {
         if (!bookingState.locationAddress.trim()) {
           nextErrors.locationAddress = "Address is required.";
-        } else if (
-          !bookingState.locationAddress
-            .toLowerCase()
-            .includes(bookingState.district.toLowerCase())
-        ) {
-          nextErrors.locationAddress = `Please include "${bookingState.district}" in your address. Not in ${bookingState.district}? Choose "Other" above to send us an enquiry.`;
         }
         if (
           bookingState.coordinates.lat === null ||
@@ -341,7 +335,9 @@ export default function BookingFlowPage() {
           slot: bookingState.scheduledSlot,
         },
         location: {
-          address: bookingState.locationAddress,
+          address: bookingState.locationAddress.toLowerCase().includes(bookingState.district.toLowerCase())
+            ? bookingState.locationAddress
+            : `${bookingState.locationAddress}, ${bookingState.district}`,
           coordinates: {
             lat: bookingState.coordinates.lat,
             lng: bookingState.coordinates.lng,
