@@ -156,6 +156,15 @@ export default function BookingFlowPage() {
       ) {
         if (!bookingState.locationAddress.trim()) {
           nextErrors.locationAddress = "Address is required.";
+        } else {
+          const wrongDistrict = SERVICEABLE_DISTRICTS.find(
+            (d) =>
+              d.toLowerCase() !== bookingState.district.toLowerCase() &&
+              bookingState.locationAddress.toLowerCase().includes(d.toLowerCase())
+          );
+          if (wrongDistrict) {
+            nextErrors.locationAddress = `Your address mentions "${wrongDistrict}" but you selected "${bookingState.district}". Please correct your district or address.`;
+          }
         }
         if (
           bookingState.coordinates.lat === null ||

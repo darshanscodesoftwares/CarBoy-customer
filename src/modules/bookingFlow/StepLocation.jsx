@@ -70,6 +70,13 @@ export default function StepLocation({
     onAddressChange(e.target.value);
   };
 
+  // Check if address contains a different district than the selected one
+  const otherDistrict = SERVICEABLE_DISTRICTS.find(
+    (d) =>
+      d.toLowerCase() !== district?.toLowerCase() &&
+      locationAddress.toLowerCase().includes(d.toLowerCase())
+  );
+
   // Build full address with district for geocoding
   const getFullAddress = () => {
     const trimmed = locationAddress.trim();
@@ -150,6 +157,11 @@ export default function StepLocation({
                 {errors.locationAddress}
               </span>
             )}
+            {otherDistrict && !errors.locationAddress && (
+              <span className="book-inspection__hint">
+                Your address mentions "{otherDistrict}" but you selected "{district}". Please check your district selection.
+              </span>
+            )}
           </div>
 
           <div className="book-inspection__map-actions">
@@ -210,7 +222,7 @@ export default function StepLocation({
             )}
           </div>
 
-          {locationAddress.trim() && coordinates.lat !== null && (
+          {locationAddress.trim() && coordinates.lat !== null && !otherDistrict && (
             <div className="booking-flow__info-box">
               <p>✓ Your location is serviceable. Address and coordinates confirmed.</p>
             </div>
