@@ -161,7 +161,7 @@ export default function BookingFlowPage() {
             .toLowerCase()
             .includes(bookingState.district.toLowerCase())
         ) {
-          nextErrors.locationAddress = `Address must be within ${bookingState.district}. If your location is elsewhere, select "Other" to submit an enquiry.`;
+          nextErrors.locationAddress = `Please include "${bookingState.district}" in your address. Not in ${bookingState.district}? Choose "Other" above to send us an enquiry.`;
         }
         if (
           bookingState.coordinates.lat === null ||

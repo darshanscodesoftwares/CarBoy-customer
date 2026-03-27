@@ -333,6 +333,14 @@
   margin-top: 4px;
 }
 
+.book-inspection__hint {
+  color: #e67e22;
+  font-size: 0.82rem;
+  font-weight: 400;
+  margin-top: 4px;
+  display: block;
+}
+
 /* ========================================
    INFO BOXES - SERVICEABLE/CONFIRMATION
    ======================================== */
