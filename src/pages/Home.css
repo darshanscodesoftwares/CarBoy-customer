@@ -422,64 +422,227 @@
    RESPONSIVE
 ------------------------------------- */
 @media (max-width: 768px) {
+  /* ── About ── */
   .about {
-    padding: 50px 16px 40px;
+    padding: 40px 20px 36px;
+    text-align: left;
   }
 
   .about-title {
-    font-size: 24px;
+    font-size: 22px;
+    text-align: center;
   }
 
   .about-short {
-    font-size: 15px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin: 0 0 16px;
   }
 
+  .about-readmore {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 15px;
+    text-align: center;
+    margin: 12px 0 0;
+  }
+
+  /* ── Services ── */
   .services {
-    padding: 50px 16px 60px;
+    padding: 40px 16px 44px;
   }
 
   .services-title {
-    font-size: 24px;
-    margin-bottom: 32px;
+    font-size: 22px;
+    margin-bottom: 24px;
   }
 
   .service-grid {
-    gap: 20px;
+    gap: 16px;
   }
 
+  .service-card {
+    padding: 20px;
+  }
+
+  .service-card h4 {
+    font-size: 16px;
+    margin: 14px 0 6px;
+  }
+
+  .service-card p {
+    font-size: 13.5px;
+  }
+
+  .service-readmore {
+    width: 100%;
+    padding: 14px 22px;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+
+  .service-card--coming-soon {
+    padding: 16px;
+    opacity: 0.7;
+  }
+
+  .service-card--coming-soon h4 {
+    font-size: 14px;
+    margin: 10px 0 4px;
+  }
+
+  .service-card--coming-soon p {
+    font-size: 12.5px;
+    font-style: italic;
+    color: #999;
+  }
+
+  /* ── Vision & Mission ── */
   .vm-section {
     grid-template-columns: 1fr;
-    margin: 40px auto;
+    margin: 32px auto;
     padding: 0 16px;
+    gap: 16px;
   }
 
+  .vm-card {
+    padding: 28px 24px;
+  }
+
+  .vm-title {
+    font-size: 19px;
+  }
+
+  .vm-card p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── Why Choose ── */
   .why-section {
-    padding: 50px 16px 60px;
+    padding: 40px 16px;
   }
 
   .why-title {
-    font-size: 24px;
+    font-size: 22px;
+    margin-bottom: 28px;
   }
 
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .why-box {
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  .why-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .why-box h4 {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .why-box p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* ── Testimonials ── */
   .testimonials {
-    padding: 50px 16px 40px;
+    padding: 40px 16px 36px;
   }
 
   .testimonial-title {
-    font-size: 24px;
+    font-size: 22px;
+    margin-bottom: 20px;
   }
 
   .testimonial-box {
-    padding: 28px 22px;
+    padding: 24px 20px;
   }
 
+  .testimonial-box::before {
+    font-size: 44px;
+    top: 12px;
+    left: 20px;
+  }
+
+  .testimonial-text {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .testimonial-person {
+    margin-top: 16px;
+  }
+
+  .testimonial-person h4 {
+    font-size: 14px;
+  }
+
+  .testimonial-dots {
+    margin-top: 16px;
+  }
+
+  .t-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* ── CTA Banner ── */
   .cta-banner {
-    margin: 40px 16px 30px;
-    padding: 40px 20px;
+    margin: 32px 16px 24px;
+    padding: 36px 20px;
     border-radius: 14px;
   }
 
   .cta-banner h2 {
-    font-size: 22px;
+    font-size: 21px;
+  }
+
+  .cta-banner p {
+    font-size: 14.5px;
+    margin-bottom: 18px;
+  }
+
+  .cta-banner-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 28px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 24px;
+    padding: 18px 16px;
+    font-size: 12px;
+  }
+}
+
+/* ── Tiny screens fallback ── */
+@media (max-width: 360px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-box {
+    padding: 24px 20px;
+  }
+
+  .why-box h4 {
+    font-size: 13px;
+  }
+
+  .why-box p {
+    font-size: 13.5px;
   }
 }
