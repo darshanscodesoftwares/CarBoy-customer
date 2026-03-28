@@ -3,73 +3,11 @@
    ===================================== */
 
 .home-page {
-  background: #f0f9f4;
-  position: relative;
-  overflow: hidden;
+  background: linear-gradient(180deg, #eaf6ef 0%, #f0f9f4 30%, #e8f5ee 60%, #f0f9f4 100%);
+  min-height: 100vh;
 }
 
-.home-page::before {
-  content: '';
-  position: fixed;
-  top: -200px;
-  right: -200px;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(13, 116, 94, 0.06) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.home-page::after {
-  content: '';
-  position: fixed;
-  bottom: -150px;
-  left: -150px;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(42, 165, 136, 0.05) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.home-page > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Decorative floating elements */
-.home-deco {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.home-deco--1 {
-  width: 300px;
-  height: 300px;
-  top: 400px;
-  right: -80px;
-  border: 1.5px solid rgba(13, 116, 94, 0.08);
-}
-
-.home-deco--2 {
-  width: 200px;
-  height: 200px;
-  top: 1200px;
-  left: -60px;
-  background: radial-gradient(circle, rgba(13, 116, 94, 0.04) 0%, transparent 70%);
-}
-
-.home-deco--3 {
-  width: 250px;
-  height: 250px;
-  top: 2400px;
-  right: -40px;
-  border: 1px solid rgba(42, 165, 136, 0.06);
-}
+.home-deco { display: none; }
 
 /* -------------------------------------
    HERO SECTION

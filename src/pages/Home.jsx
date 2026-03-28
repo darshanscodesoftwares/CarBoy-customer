@@ -111,9 +111,6 @@ export default function Home() {
 
   return (
     <div className="home-page">
-      <div className="home-deco home-deco--1" />
-      <div className="home-deco home-deco--2" />
-      <div className="home-deco home-deco--3" />
 
       <section className="hero">
         <HeroCarousel slides={slides} />
