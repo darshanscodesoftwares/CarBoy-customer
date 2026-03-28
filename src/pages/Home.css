@@ -463,6 +463,7 @@
   .service-grid {
     grid-template-columns: 1fr;
     gap: 0;
+    justify-items: stretch;
   }
 
   .service-card {
