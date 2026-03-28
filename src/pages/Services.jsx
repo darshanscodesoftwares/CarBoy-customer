@@ -95,7 +95,7 @@ export default function Services() {
           </div>
 
 
-          <div className="service-card1">
+          <div className="service-card1 service-card1--coming-soon">
             <TiltedCard
               imageSrc={img2}
               containerHeight="300px"
@@ -113,7 +113,7 @@ export default function Services() {
           </div>
 
 
-          <div className="service-card1">
+          <div className="service-card1 service-card1--coming-soon">
             <TiltedCard
               imageSrc={img5}
               containerHeight="300px"
@@ -131,7 +131,7 @@ export default function Services() {
           </div>
 
 
-          <div className="service-card1">
+          <div className="service-card1 service-card1--coming-soon">
             <TiltedCard
               imageSrc={img4}
               containerHeight="300px"
