@@ -17,6 +17,7 @@ import VSH from "./pages/VSH";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Terms from "./pages/Terms";
+import TermsVSH from "./pages/TermsVSH";
 import BookingFlowPage from "./modules/bookingFlow/BookingFlowPage";
 import BookingSuccess from "./pages/BookingSuccess";
 import Signup from "./pages/Signup";
@@ -152,6 +153,7 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/terms-vsh" element={<TermsVSH />} />
 
         {/* Auth Routes */}
         <Route path="/signup" element={<PublicRoute><Signup /></PublicRoute>} />

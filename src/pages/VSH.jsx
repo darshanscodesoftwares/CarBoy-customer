@@ -34,6 +34,7 @@ export default function VSH() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [requestId, setRequestId] = useState(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
@@ -336,10 +337,26 @@ export default function VSH() {
 
             {submitError && <p className="vsh-submit-error">{submitError}</p>}
 
+            {isAuthenticated && (
+              <label className="terms-checkbox" style={{ padding: "10px 0" }}>
+                <input
+                  type="checkbox"
+                  checked={termsAccepted}
+                  onChange={(e) => setTermsAccepted(e.target.checked)}
+                />
+                <span>
+                  I agree to the{" "}
+                  <a href="/terms-vsh" target="_blank" rel="noopener noreferrer">
+                    Terms & Conditions
+                  </a>
+                </span>
+              </label>
+            )}
+
             <button
               className="vsh-book-now-btn"
               onClick={handleBookNow}
-              disabled={loading}
+              disabled={loading || (isAuthenticated && !termsAccepted)}
             >
               {loading ? "Submitting..." : isAuthenticated ? "Book Now" : "Login to Book"}
             </button>

@@ -15,6 +15,7 @@ export default function VSHBookingFlow() {
   const [requestId, setRequestId] = useState(null);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   const handleChange = (field) => (e) => {
     let val = e.target.value;
@@ -134,11 +135,25 @@ export default function VSHBookingFlow() {
 
             {submitError && <p className="vsh-form__submit-error">{submitError}</p>}
 
+            <label className="terms-checkbox">
+              <input
+                type="checkbox"
+                checked={termsAccepted}
+                onChange={(e) => setTermsAccepted(e.target.checked)}
+              />
+              <span>
+                I agree to the{" "}
+                <a href="/terms-vsh" target="_blank" rel="noopener noreferrer">
+                  Terms & Conditions
+                </a>
+              </span>
+            </label>
+
             <button
               type="button"
               className="vsh-form__submit-btn"
               onClick={handleSubmit}
-              disabled={loading}
+              disabled={loading || !termsAccepted}
             >
               {loading ? "Submitting..." : "Confirm & Pay"}
             </button>
