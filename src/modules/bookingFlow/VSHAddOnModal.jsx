@@ -18,8 +18,8 @@ export default function VSHAddOnModal({ onAccept, onDecline }) {
           </div>
           <ul className="addon-modal__benefits">
             <li>Check your car's complete service and repair history in one place</li>
-            <li>Avoid hidden issues and buy with confidence</li>
-            <li>Verified from OEMs, dealerships &amp; government records</li>
+            <li>Service History Cost may differ based on brand, if cost increases we will notify before record purchase</li>
+            <li>It will take 15 hours to get</li>
             <li>Delivered via email along with your inspection report</li>
           </ul>
         </div>
