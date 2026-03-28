@@ -53,8 +53,16 @@
 
 .about-desc {
   margin-bottom: 16px;
-  line-height: 1.6;
+  line-height: 1.7;
   opacity: 0.85;
+  font-size: 15px;
+}
+
+.about-sub-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 24px 0 8px;
+  color: #1a1a1a;
 }
 
 /* RIGHT */
@@ -69,15 +77,55 @@
   object-fit: cover;
 }
 
+/* ================= CONTENT SECTIONS ================= */
+.about-section {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+
 /* ================= RESPONSIVE ================= */
 @media (max-width: 900px) {
+  .about-hero {
+    padding: 40px 16px;
+  }
+
+  .about-hero h1 {
+    font-size: 28px;
+  }
+
+  .about-hero p {
+    font-size: 15px;
+  }
+
   .about-container {
     flex-direction: column;
     text-align: left;
+    margin: 36px auto;
+    gap: 30px;
+    padding: 0 16px;
   }
 
   .about-left,
   .about-right {
     width: 100%;
+  }
+
+  .about-main-title {
+    font-size: 24px;
+  }
+
+  .about-sub-title {
+    font-size: 16px;
+    margin: 20px 0 6px;
+  }
+
+  .about-desc {
+    font-size: 14px;
+  }
+
+  .about-section {
+    padding: 0 16px;
+    margin: 0 auto 32px;
   }
 }
