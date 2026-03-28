@@ -1,4 +1,5 @@
 import TiltedCard from "../animation/TiltedCard";
+import Footer from "../components/Footer";
 import "./Services.css";
 
 import img1 from "../assets/4309.jpg";
@@ -148,9 +149,7 @@ export default function Services() {
         </div>
       </section>
 
-      <footer className="footer">
-        © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
-      </footer>
+      <Footer />
     </>
   );
 }

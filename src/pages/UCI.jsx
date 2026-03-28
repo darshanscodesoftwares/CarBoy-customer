@@ -1,4 +1,5 @@
 import "./UCI.css";
+import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 
@@ -155,9 +156,7 @@ export default function UCI() {
         </details>
       </section>
 
-      <footer className="footer">
-        © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
-      </footer>
+      <Footer />
     </>
   );
 }

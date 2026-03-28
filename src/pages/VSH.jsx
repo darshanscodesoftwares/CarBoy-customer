@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { useAuth } from "../contexts/AuthContext";
@@ -394,9 +395,7 @@ export default function VSH() {
         </details>
       </section>
 
-      <footer className="footer">
-        © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
-      </footer>
+      <Footer />
 
       {showPaymentModal && requestId && (
         <PaymentModal

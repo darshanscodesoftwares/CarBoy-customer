@@ -1,3 +1,4 @@
+import Footer from "../components/Footer";
 import "./Terms.css";
 
 export default function TermsVSH() {
@@ -56,9 +57,7 @@ export default function TermsVSH() {
         </section>
       </div>
 
-      <footer className="footer">
-        &copy; {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
-      </footer>
+      <Footer />
     </div>
   );
 }

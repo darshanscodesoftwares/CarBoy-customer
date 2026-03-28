@@ -1,3 +1,4 @@
+import Footer from "../components/Footer";
 import "./Terms.css";
 
 export default function Terms() {
@@ -132,9 +133,7 @@ export default function Terms() {
         </section>
       </div>
 
-      <footer className="footer">
-        &copy; {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
-      </footer>
+      <Footer />
     </div>
   );
 }

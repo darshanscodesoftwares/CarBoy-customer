@@ -1,0 +1,39 @@
+import { FaInstagram, FaFacebookF, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import "./Footer.css";
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="site-footer__inner">
+        <div className="site-footer__brand">
+          <h3 className="site-footer__logo">MYCARBOY</h3>
+          <p className="site-footer__tagline">South India's No.1 Growing Car Certification Company</p>
+        </div>
+
+        <div className="site-footer__contact">
+          <div className="site-footer__contact-item">
+            <FaPhoneAlt className="site-footer__icon" />
+            <a href="tel:+919384820218">93848-20218</a>
+          </div>
+          <div className="site-footer__contact-item">
+            <FaMapMarkerAlt className="site-footer__icon" />
+            <span>161, Big Bazaar Street, TownHall, Coimbatore-641001</span>
+          </div>
+        </div>
+
+        <div className="site-footer__social">
+          <a href="https://www.instagram.com/mycarboy" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
+            <FaInstagram />
+          </a>
+          <a href="https://www.facebook.com/mycarboy" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
+            <FaFacebookF />
+          </a>
+        </div>
+      </div>
+
+      <div className="site-footer__bottom">
+        © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
+      </div>
+    </footer>
+  );
+}

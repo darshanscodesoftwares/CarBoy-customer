@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
+import Footer from "../components/Footer";
 import "./Home.css";
 
 import TiltedCard from "../animation/TiltedCard"
@@ -347,9 +348,7 @@ export default function Home() {
       </section>
 
 
-      <footer className="footer">
-        © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
-      </footer>
+      <Footer />
     </div>
   );
 }
