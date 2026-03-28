@@ -84,7 +84,7 @@ export default function StepPricing({
         )}
 
         <p className="booking-flow__pricing-note">
-          * This is an estimated price. Final pricing may vary based on location and service requirements.
+          * Confirm car availability with seller and inform about our inspection, before scheduling inspection to avoid last minute confusions.
         </p>
       </div>
 
