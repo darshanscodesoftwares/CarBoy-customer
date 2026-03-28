@@ -110,7 +110,7 @@ export default function Home() {
   const currentT = testimonials[tIndex] || testimonials[0];
 
   return (
-    <>
+    <div className="home-page">
 
       <section className="hero">
         <HeroCarousel slides={slides} />
@@ -139,7 +139,7 @@ export default function Home() {
 
       <div className="services-bgc">
         <section className="services">
-          <h3 className="services-title">Our Inspection Services</h3>
+          <h3 className="services-title">Our Services</h3>
 
           <div className="service-grid">
             {SERVICES_DATA.map((svc) => (
@@ -350,6 +350,6 @@ export default function Home() {
       <footer className="footer">
         © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
       </footer>
-    </>
+    </div>
   );
 }
