@@ -3,9 +3,46 @@
    ===================================== */
 
 .home-page {
-  background: linear-gradient(180deg, #eaf6ef 0%, #f0f9f4 30%, #e8f5ee 60%, #f0f9f4 100%);
+  background: #e2f0e8;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
 }
+
+/* Decorative circles — same style as Vision/Mission rings */
+.home-page::before,
+.home-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-page::before {
+  width: 500px;
+  height: 500px;
+  top: 200px;
+  right: -180px;
+  border: 2px solid rgba(13, 116, 94, 0.1);
+  box-shadow: 0 0 0 40px rgba(13, 116, 94, 0.03), 0 0 0 80px rgba(13, 116, 94, 0.015);
+}
+
+.home-page::after {
+  width: 400px;
+  height: 400px;
+  top: 1400px;
+  left: -140px;
+  border: 2px solid rgba(42, 165, 136, 0.08);
+  box-shadow: 0 0 0 35px rgba(42, 165, 136, 0.025), 0 0 0 70px rgba(42, 165, 136, 0.012);
+}
+
+.home-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-deco { display: none; }
 
 .home-deco { display: none; }
 
