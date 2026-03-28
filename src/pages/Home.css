@@ -469,29 +469,37 @@
     flex-direction: column;
   }
 
+  .service-card {
+    cursor: pointer;
+  }
+
   .service-card h4 {
-    font-size: 16px;
-    margin: 14px 0 6px;
+    font-size: 13px;
+    margin: 10px 0 0;
+    text-align: center;
   }
 
-  .service-card p {
-    font-size: 13.5px;
+  /* Hide description and button on mobile — popup shows them */
+  .service-desc-desktop {
+    display: none;
   }
 
-  .service-readmore {
-    width: 100%;
-    padding: 14px 22px;
-    font-size: 14px;
-    margin-top: 12px;
+  .service-readmore-desktop {
+    display: none;
   }
 
   .service-card--coming-soon {
     opacity: 0.65;
+    cursor: default;
   }
 
   .service-card--coming-soon p {
+    display: block;
+    font-size: 11px;
     font-style: italic;
     color: #999;
+    text-align: center;
+    margin-top: 4px;
   }
 
   /* ── Vision & Mission ── */
@@ -640,5 +648,135 @@
 
   .why-box p {
     font-size: 13.5px;
+  }
+}
+
+/* ── Service Bottom Sheet (mobile only) ── */
+.service-sheet-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .service-sheet-overlay {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 500;
+    align-items: flex-end;
+    justify-content: center;
+    animation: sheetFadeIn 0.2s ease;
+  }
+
+  .service-sheet {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 20px 20px 0 0;
+    padding: 12px 24px 28px;
+    animation: sheetSlideUp 0.3s cubic-bezier(0.22, 0.9, 0.3, 1);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .service-sheet__handle {
+    width: 40px;
+    height: 4px;
+    background: #ddd;
+    border-radius: 4px;
+    margin: 0 auto 12px;
+  }
+
+  .service-sheet__header {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin-bottom: 14px;
+  }
+
+  .service-sheet__label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #999;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .service-sheet__title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 2px 0 0;
+  }
+
+  .service-sheet__x {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e5e5e5;
+    background: #f9f9f9;
+    font-size: 16px;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-sheet__img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+
+  .service-sheet__desc {
+    font-size: 14.5px;
+    color: #555;
+    line-height: 1.65;
+    margin: 0 0 20px;
+  }
+
+  .service-sheet__actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .service-sheet__btn {
+    flex: 1;
+    padding: 16px;
+    background: #0d745e;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .service-sheet__close {
+    flex: 1;
+    padding: 14px;
+    background: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+  }
+
+  @keyframes sheetSlideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  @keyframes sheetFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }

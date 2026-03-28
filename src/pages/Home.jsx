@@ -65,6 +65,16 @@ export default function Home() {
   const [testimonials, setTestimonials] = useState(fallbackTestimonials);
   const [tIndex, setTIndex] = useState(0);
   const tInterval = useRef(null);
+  const [servicePopup, setServicePopup] = useState(null);
+
+  const SERVICES_DATA = [
+    { key: "pdi", title: "Pre-Delivery Inspection (PDI)", desc: "A complete new-car inspection done before delivery to ensure everything is fit, safe, and working perfectly.", image: img6, link: "/services/pdi" },
+    { key: "uci", title: "Used-Car Inspection (UCI)", desc: "A detailed used-car inspection covering mechanical, electrical, and structural health including full OBD scan.", image: img1, link: "/services/uci" },
+    { key: "vsh", title: "Vehicle Service History (VSH)", desc: "A verified report of a vehicle's past services, mileage accuracy, background checks & more.", image: img3, link: "/services/vsh" },
+    { key: "buc", title: "Buy Used Car (BUC)", desc: "Service coming soon...", image: img2, comingSoon: true },
+    { key: "syc", title: "Sell Your Car (SYC)", desc: "Service coming soon...", image: img5, comingSoon: true },
+    { key: "b2b", title: "B2B Inspection (B2B)", desc: "Service coming soon...", image: img4, comingSoon: true },
+  ];
 
   useEffect(() => {
     axios.get(`${ADMIN_BASE}/cms/banners/active`).then((res) => {
@@ -130,151 +140,68 @@ export default function Home() {
           <h3 className="services-title">Our Inspection Services</h3>
 
           <div className="service-grid">
-
-            {/* -------- PDI -------- */}
-            <div className="service-card">
-              <TiltedCard
-                imageSrc={img6}
-                containerHeight="300px"
-                containerWidth="300px"
-                imageHeight="300px"
-                imageWidth="300px"
-                rotateAmplitude={3}
-                scaleOnHover={1.06}
-                showMobileWarning={false}
-                showTooltip={false}
-                displayOverlayContent={true}
-              />
-
-              <h4>Pre-Delivery Inspection (PDI)</h4>
-              <p>
-                A complete new-car inspection done before delivery to ensure everything is fit,
-                safe, and working perfectly.
-              </p>
-
-              <button
-                className="service-readmore"
-                onClick={() => (window.location.href = "/services/pdi")}
+            {SERVICES_DATA.map((svc) => (
+              <div
+                key={svc.key}
+                className={`service-card${svc.comingSoon ? " service-card--coming-soon" : ""}`}
+                onClick={() => !svc.comingSoon && setServicePopup(svc)}
               >
-                Read More →
-              </button>
-            </div>
-
-            {/* -------- UCI -------- */}
-            <div className="service-card">
-              <TiltedCard
-                imageSrc={img1}
-                containerHeight="300px"
-                containerWidth="300px"
-                imageHeight="300px"
-                imageWidth="300px"
-                rotateAmplitude={3}
-                scaleOnHover={1.06}
-                showMobileWarning={false}
-                showTooltip={false}
-                displayOverlayContent={true}
-              />
-
-              <h4>Used-Car Inspection (UCI)</h4>
-              <p>
-                A detailed used-car inspection covering mechanical, electrical, and structural
-                health including full OBD scan.
-              </p>
-
-              <button
-                className="service-readmore"
-                onClick={() => (window.location.href = "/services/uci")}
-              >
-                Read More →
-              </button>
-            </div>
-
-            {/* -------- VSH -------- */}
-            <div className="service-card">
-              <TiltedCard
-                imageSrc={img3}
-                containerHeight="300px"
-                containerWidth="300px"
-                imageHeight="300px"
-                imageWidth="300px"
-                rotateAmplitude={3}
-                scaleOnHover={1.06}
-                showMobileWarning={false}
-                showTooltip={false}
-                displayOverlayContent={true}
-              />
-
-              <h4>Vehicle Service History (VSH)</h4>
-              <p>
-                A verified report of a vehicle's past services, mileage accuracy, background
-                checks & more.
-              </p>
-
-              <button
-                className="service-readmore"
-                onClick={() => (window.location.href = "/services/vsh")}
-              >
-                Read More →
-              </button>
-            </div>
-
-            {/* -------- COMING SOON 1 -------- */}
-            <div className="service-card service-card--coming-soon">
-              <TiltedCard
-                imageSrc={img2}
-                containerHeight="300px"
-                containerWidth="300px"
-                imageHeight="300px"
-                imageWidth="300px"
-                rotateAmplitude={3}
-                scaleOnHover={1.06}
-                showMobileWarning={false}
-                showTooltip={false}
-                displayOverlayContent={true}
-              />
-              <h4>Buy Used Car (BUC)</h4>
-              <p>Service coming soon...</p>
-            </div>
-
-            {/* -------- COMING SOON 2 -------- */}
-            <div className="service-card service-card--coming-soon">
-              <TiltedCard
-                imageSrc={img5}
-                containerHeight="300px"
-                containerWidth="300px"
-                imageHeight="300px"
-                imageWidth="300px"
-                rotateAmplitude={3}
-                scaleOnHover={1.06}
-                showMobileWarning={false}
-                showTooltip={false}
-                displayOverlayContent={true}
-              />
-              <h4>Sell Your Car (SYC)</h4>
-              <p>Service coming soon...</p>
-            </div>
-
-            {/* -------- COMING SOON 3 -------- */}
-            <div className="service-card service-card--coming-soon">
-              <TiltedCard
-                imageSrc={img4}
-                containerHeight="300px"
-                containerWidth="300px"
-                imageHeight="300px"
-                imageWidth="300px"
-                rotateAmplitude={3}
-                scaleOnHover={1.06}
-                showMobileWarning={false}
-                showTooltip={false}
-                displayOverlayContent={true}
-              />
-              <h4>B2B Inspection (B2B)</h4>
-              <p>Service coming soon...</p>
-            </div>
-
+                <TiltedCard
+                  imageSrc={svc.image}
+                  containerHeight="300px"
+                  containerWidth="300px"
+                  imageHeight="300px"
+                  imageWidth="300px"
+                  rotateAmplitude={3}
+                  scaleOnHover={1.06}
+                  showMobileWarning={false}
+                  showTooltip={false}
+                  displayOverlayContent={true}
+                />
+                <h4>{svc.title}</h4>
+                <p className="service-desc-desktop">{svc.desc}</p>
+                {svc.link && (
+                  <button
+                    className="service-readmore service-readmore-desktop"
+                    onClick={(e) => { e.stopPropagation(); window.location.href = svc.link; }}
+                  >
+                    Read More →
+                  </button>
+                )}
+              </div>
+            ))}
           </div>
         </section>
       </div>
+
+      {/* ── Service Bottom Sheet (mobile only) ── */}
+      {servicePopup && (
+        <div className="service-sheet-overlay" onClick={() => setServicePopup(null)}>
+          <div className="service-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="service-sheet__handle" />
+            <div className="service-sheet__header">
+              <span className="service-sheet__label">PREVIEW</span>
+              <h3 className="service-sheet__title">{servicePopup.title}</h3>
+              <button className="service-sheet__x" onClick={() => setServicePopup(null)}>✕</button>
+            </div>
+            <img src={servicePopup.image} alt={servicePopup.title} className="service-sheet__img" />
+            <p className="service-sheet__desc">{servicePopup.desc}</p>
+            <div className="service-sheet__actions">
+              {servicePopup.link && (
+                <button
+                  className="service-sheet__btn"
+                  onClick={() => (window.location.href = servicePopup.link)}
+                >
+                  View Service →
+                </button>
+              )}
+              <button className="service-sheet__close" onClick={() => setServicePopup(null)}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
 
       {/* ------------------------------
