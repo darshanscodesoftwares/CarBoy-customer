@@ -226,23 +226,35 @@ export default function Home() {
       ------------------------------ */}
       <section className="vm-section">
         <div className="vm-card vm-card--vision">
-          <div className="vm-icon"><HiOutlineEye /></div>
-          <h4 className="vm-title">Our Vision</h4>
-          <p>
-            To eliminate fraud in the used car market by ensuring every buyer knows
-            exactly what they're purchasing.
-          </p>
-          <div className="vm-glow" />
+          <div className="vm-card__inner">
+            <div className="vm-icon"><HiOutlineEye /></div>
+            <div className="vm-card__content">
+              <span className="vm-label">Our Vision</span>
+              <h4 className="vm-title">Transparency in Every Transaction</h4>
+              <p>
+                To eliminate fraud in the used car market by ensuring every buyer knows
+                exactly what they're purchasing.
+              </p>
+            </div>
+          </div>
+          <div className="vm-ring vm-ring--1" />
+          <div className="vm-ring vm-ring--2" />
         </div>
 
         <div className="vm-card vm-card--mission">
-          <div className="vm-icon"><HiOutlineLightBulb /></div>
-          <h4 className="vm-title">Our Mission</h4>
-          <p>
-            To safeguard used-car buyers with accurate, transparent inspections that
-            build trust and enable confident decisions.
-          </p>
-          <div className="vm-glow" />
+          <div className="vm-card__inner">
+            <div className="vm-icon"><HiOutlineLightBulb /></div>
+            <div className="vm-card__content">
+              <span className="vm-label">Our Mission</span>
+              <h4 className="vm-title">Inspections You Can Trust</h4>
+              <p>
+                To safeguard used-car buyers with accurate, transparent inspections that
+                build trust and enable confident decisions.
+              </p>
+            </div>
+          </div>
+          <div className="vm-ring vm-ring--1" />
+          <div className="vm-ring vm-ring--2" />
         </div>
       </section>
 
