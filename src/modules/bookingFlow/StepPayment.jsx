@@ -24,6 +24,7 @@ export default function StepPayment({
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponError, setCouponError] = useState(null);
   const [couponLoading, setCouponLoading] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   const basePrice = selectedModel?.price || 0;
   const fullPrice = basePrice + (addOnVSH ? addOnVSHPrice : 0);
@@ -316,12 +317,28 @@ export default function StepPayment({
         </p>
       </div>
 
+      {fullPrice > 0 && paymentStatus !== "PAID" && (
+        <label className="terms-checkbox">
+          <input
+            type="checkbox"
+            checked={termsAccepted}
+            onChange={(e) => setTermsAccepted(e.target.checked)}
+          />
+          <span>
+            I agree to the{" "}
+            <a href="/terms" target="_blank" rel="noopener noreferrer">
+              Terms & Conditions
+            </a>
+          </span>
+        </label>
+      )}
+
       {fullPrice > 0 ? (
         <button
           type="button"
           className="book-inspection__primary-btn booking-flow__confirm-button"
           onClick={handleProceedToPayment}
-          disabled={loading || paymentStatus === "PAID"}
+          disabled={loading || paymentStatus === "PAID" || !termsAccepted}
         >
           {paymentStatus === "PAID"
             ? "Payment Confirmed ✓"

@@ -16,6 +16,7 @@ import UCI from "./pages/UCI";
 import VSH from "./pages/VSH";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
+import Terms from "./pages/Terms";
 import BookingFlowPage from "./modules/bookingFlow/BookingFlowPage";
 import BookingSuccess from "./pages/BookingSuccess";
 import Signup from "./pages/Signup";
@@ -150,6 +151,7 @@ export default function App() {
         <Route path="/services/vsh" element={<VSH />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
+        <Route path="/terms" element={<Terms />} />
 
         {/* Auth Routes */}
         <Route path="/signup" element={<PublicRoute><Signup /></PublicRoute>} />

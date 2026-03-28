@@ -1,0 +1,85 @@
+.terms-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.terms-container h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.terms-subtitle {
+  font-size: 15px;
+  color: #888;
+  margin-bottom: 36px;
+}
+
+.terms-container section {
+  margin-bottom: 32px;
+}
+
+.terms-container h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0d745e;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e0f2ec;
+}
+
+.terms-container h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 18px 0 8px;
+}
+
+.terms-container p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.terms-container ul {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+.terms-container li {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.terms-container a {
+  color: #0d745e;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .terms-page {
+    padding: 24px 16px;
+  }
+
+  .terms-container h1 {
+    font-size: 22px;
+  }
+
+  .terms-container h2 {
+    font-size: 18px;
+  }
+
+  .terms-container h3 {
+    font-size: 15px;
+  }
+
+  .terms-container p,
+  .terms-container li {
+    font-size: 14px;
+  }
+}
