@@ -373,20 +373,24 @@ export default function VSH() {
         <h2>Frequently Asked Questions</h2>
 
         <details>
-          <summary>Where do you get the service history from?</summary>
-          <p>From authorized dealerships, OEM databases, and verified owner records.</p>
+          <summary>What is a Service History check?</summary>
+          <p>It is a verification process that tracks a vehicle's past maintenance, repairs, and insurance claims through authorized service center databases.</p>
         </details>
         <details>
-          <summary>Do you need the car physically?</summary>
-          <p>No physical inspection is required for this service.</p>
+          <summary>Why is verified service history important?</summary>
+          <p>It proves that the car has been maintained according to manufacturer standards, which directly impacts the engine's longevity and the car's resale value.</p>
         </details>
         <details>
-          <summary>Is the report guaranteed to be accurate?</summary>
-          <p>We only use verified data sources; however, some older records may not be fully available.</p>
+          <summary>Can service history verify the actual mileage?</summary>
+          <p>Yes. By looking at the date and mileage of the last recorded service, we can confirm if the current odometer reading is logical and consistent.</p>
         </details>
         <details>
-          <summary>How will I receive the final report?</summary>
-          <p>Your report will be delivered via email once it's ready.</p>
+          <summary>Does it show if the car has had major engine work?</summary>
+          <p>The records will list significant repairs, such as engine overhauls or transmission replacements, giving you a clear picture of the car's mechanical past.</p>
+        </details>
+        <details>
+          <summary>What if a car has no official service history?</summary>
+          <p>A lack of records is a major risk. It suggests the car was maintained at "roadside" garages with unknown part quality, making a professional physical inspection even more critical.</p>
         </details>
       </section>
 

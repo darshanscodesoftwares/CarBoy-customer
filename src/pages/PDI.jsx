@@ -113,23 +113,48 @@ export default function PDI() {
         <h2>Frequently Asked Questions</h2>
 
         <details>
-          <summary>Is PDI necessary for a new car?</summary>
-          <p>Yes. Many new vehicles arrive with transit damage or hidden issues.</p>
+          <summary>Why do I need a PDI for a brand-new car?</summary>
+          <p>New cars can suffer from transit damage, manufacturing defects, or paint touch-ups at the dealership. A PDI ensures you aren't paying full price for a "repaired" car.</p>
         </details>
 
         <details>
-          <summary>Do you inspect at showroom or customer location?</summary>
-          <p>Yes, PDI is done at any showroom or delivery point.</p>
+          <summary>When is the best time to perform a PDI?</summary>
+          <p>The ideal time is after the vehicle has been assigned to you (once you have the VIN/Chassis number) but before you sign the registration documents.</p>
         </details>
 
         <details>
-          <summary>Will you join during car delivery?</summary>
-          <p>Yes, our expert joins you and verifies the car before signing delivery papers.</p>
+          <summary>What happens if the PDI reveals a defect?</summary>
+          <p>You have the right to ask the dealer to rectify the issue, or in cases of major structural or paint defects, you can request a different vehicle allocation.</p>
         </details>
 
         <details>
-          <summary>Do you provide a report?</summary>
-          <p>A detailed PDF report with photos is provided.</p>
+          <summary>Does the PDI check the manufacturing date?</summary>
+          <p>Yes. We verify the VIN to ensure the car is a fresh unit and hasn't been sitting in a stockyard for several months or a year.</p>
+        </details>
+
+        <details>
+          <summary>Are the car's fluids checked during PDI?</summary>
+          <p>Yes. We verify that all fluid levels (engine oil, coolant, brake fluid, washers) are at the factory-recommended levels.</p>
+        </details>
+
+        <details>
+          <summary>Do you check for "dealer-level" paint repairs?</summary>
+          <p>Yes. We use high-precision tools to ensure the factory paint is consistent across all panels, catching any accidental damage fixed by the dealer.</p>
+        </details>
+
+        <details>
+          <summary>Is the interior plastic/upholstery inspected?</summary>
+          <p>We check for stains, tears, or scratches in the cabin that may have occurred during transit or while the car was on display.</p>
+        </details>
+
+        <details>
+          <summary>Are the tires and spare wheel checked?</summary>
+          <p>We verify the tire manufacturing dates to ensure they match the car's age and check the spare wheel and toolkit for completeness.</p>
+        </details>
+
+        <details>
+          <summary>Does the PDI include an electronics test?</summary>
+          <p>Yes. We ensure that the battery health is optimal and that all sensors (parking sensors, cameras, etc.) are calibrated and working. We don't do OBD scan &amp; Road Test for new cars due to dealer restrictions.</p>
         </details>
       </section>
 

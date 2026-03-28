@@ -105,23 +105,53 @@ export default function UCI() {
         <h2>Frequently Asked Questions</h2>
 
         <details>
-          <summary>What is included in the Used Car Inspection?</summary>
-          <p>Over 150+ checks including engine, suspension, electronics, OBD scan, body frame & more.</p>
+          <summary>What exactly is a Used Car Inspection?</summary>
+          <p>It is a comprehensive physical and digital evaluation of a pre-owned vehicle to identify hidden mechanical, structural, or electrical issues before a purchase.</p>
         </details>
 
         <details>
-          <summary>Do you provide a written report?</summary>
-          <p>Yes, a detailed PDF with photos & all findings will be delivered within 24 hours.</p>
+          <summary>Does the inspection cover the car's engine health?</summary>
+          <p>Yes. It includes a deep dive into the engine's performance, looking for oil leaks, unusual vibrations, coolant contamination, and scanning the ECU for fault codes.</p>
         </details>
 
         <details>
-          <summary>Is a test drive included?</summary>
-          <p>Yes, test-drive evaluation is included if permitted by the owner.</p>
+          <summary>Can an inspection detect if a car was in a major accident?</summary>
+          <p>Absolutely. Experts use paint thickness gauges and structural checks to find evidence of repainting, apron damage, or chassis realignment that sellers might hide.</p>
         </details>
 
         <details>
-          <summary>Can you inspect cars from dealerships?</summary>
-          <p>Yes, we perform unbiased inspections for dealers, individuals & marketplaces.</p>
+          <summary>Is a test drive included in the inspection?</summary>
+          <p>Yes, a professional test drive is vital to assess the suspension, braking efficiency, transmission shifts, and wheel alignment under real-world conditions.</p>
+        </details>
+
+        <details>
+          <summary>How long does the inspection process take?</summary>
+          <p>A standard thorough inspection typically takes between 60 to 90 minutes depending on the vehicle's condition and complexity.</p>
+        </details>
+
+        <details>
+          <summary>Will I get a digital report after the inspection?</summary>
+          <p>Yes. You will receive a detailed digital health report featuring photographs, diagnostic results, and a summary of all identified "red flags."</p>
+        </details>
+
+        <details>
+          <summary>Can you detect odometer tampering?</summary>
+          <p>While difficult to prove 100%, we look for "wear-and-tear" inconsistencies — such as worn steering wheels or pedals that don't match low mileage — to flag potential tampering. Our suggested way to find tampering is to verify the Service History.</p>
+        </details>
+
+        <details>
+          <summary>Do you check the car's electronics?</summary>
+          <p>Every electrical component, from the infotainment system and speakers to the power windows and air conditioning, is tested for functionality.</p>
+        </details>
+
+        <details>
+          <summary>Is the car checked for flood damage?</summary>
+          <p>Yes. We look for specific signs like silt in hidden crevices, rusted seat rails, or persistent musty odors that indicate the car has been submerged.</p>
+        </details>
+
+        <details>
+          <summary>Do I need to be present during the inspection?</summary>
+          <p>It is not mandatory. We can conduct the inspection at the seller's location and send the report directly to you, making it ideal for out-of-station buyers.</p>
         </details>
       </section>
 
