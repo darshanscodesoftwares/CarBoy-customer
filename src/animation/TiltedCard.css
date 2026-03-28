@@ -26,6 +26,38 @@
   }
 }
 
+@media (max-width: 768px) {
+  .tilted-card-figure {
+    height: 200px !important;
+    width: 100% !important;
+    perspective: none;
+  }
+
+  .tilted-card-inner {
+    width: 100% !important;
+    height: 200px !important;
+    transform-style: flat;
+  }
+
+  .tilted-card-img {
+    width: 100% !important;
+    height: 200px !important;
+    border-radius: 12px;
+  }
+
+  .service-card--coming-soon .tilted-card-figure {
+    height: 140px !important;
+  }
+
+  .service-card--coming-soon .tilted-card-inner {
+    height: 140px !important;
+  }
+
+  .service-card--coming-soon .tilted-card-img {
+    height: 140px !important;
+  }
+}
+
 .tilted-card-inner {
   position: relative;
   transform-style: preserve-3d;

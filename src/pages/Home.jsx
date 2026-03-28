@@ -219,7 +219,7 @@ export default function Home() {
             </div>
 
             {/* -------- COMING SOON 1 -------- */}
-            <div className="service-card">
+            <div className="service-card service-card--coming-soon">
               <TiltedCard
                 imageSrc={img2}
                 containerHeight="300px"
@@ -237,7 +237,7 @@ export default function Home() {
             </div>
 
             {/* -------- COMING SOON 2 -------- */}
-            <div className="service-card">
+            <div className="service-card service-card--coming-soon">
               <TiltedCard
                 imageSrc={img5}
                 containerHeight="300px"
@@ -255,7 +255,7 @@ export default function Home() {
             </div>
 
             {/* -------- COMING SOON 3 -------- */}
-            <div className="service-card">
+            <div className="service-card service-card--coming-soon">
               <TiltedCard
                 imageSrc={img4}
                 containerHeight="300px"
