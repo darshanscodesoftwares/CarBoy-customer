@@ -186,3 +186,107 @@
     margin-top: 12px;
     line-height: 1.5;
 }
+
+/* ── Mobile Responsive ── */
+@media (max-width: 768px) {
+    .uci-hero {
+        height: 280px;
+    }
+
+    .uci-hero-content {
+        top: 24px;
+        left: 20px;
+        right: 20px;
+        max-width: 100%;
+    }
+
+    .uci-back-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+
+    .uci-title {
+        font-size: 24px;
+    }
+
+    .uci-subtitle {
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .uci-book-btn {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 15px;
+        margin-top: 16px;
+        text-align: center;
+    }
+
+    .uci-body {
+        flex-direction: column;
+        padding: 28px 16px;
+        gap: 24px;
+    }
+
+    .uci-left {
+        width: 100%;
+    }
+
+    .uci-heading {
+        font-size: 20px;
+    }
+
+    .uci-tagline {
+        font-size: 14px;
+    }
+
+    .uci-text {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .uci-small-head {
+        font-size: 16px;
+        margin-top: 20px;
+    }
+
+    .uci-list li {
+        font-size: 14px;
+    }
+
+    .uci-right {
+        width: 100%;
+    }
+
+    .uci-card {
+        padding: 20px;
+    }
+
+    .uci-side-img {
+        height: 180px;
+        margin-top: 16px;
+    }
+
+    .uci-faq {
+        margin: 40px 16px;
+        padding: 0;
+    }
+
+    .uci-faq h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .uci-faq details {
+        padding: 14px 16px;
+    }
+
+    .uci-faq summary {
+        font-size: 14px;
+    }
+
+    .uci-faq p {
+        font-size: 13.5px;
+    }
+}

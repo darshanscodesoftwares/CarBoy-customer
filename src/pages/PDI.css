@@ -172,3 +172,106 @@
     margin-top: 12px;
     line-height: 1.5;
 }
+
+/* ── Mobile Responsive ── */
+@media (max-width: 768px) {
+    .pdi-hero {
+        height: 280px;
+    }
+
+    .pdi-hero-content {
+        top: 24px;
+        left: 20px;
+        right: 20px;
+        max-width: 100%;
+    }
+
+    .pdi-back-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+
+    .pdi-title {
+        font-size: 24px;
+    }
+
+    .pdi-subtitle {
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .pdi-book-btn {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 15px;
+        margin-top: 16px;
+        text-align: center;
+    }
+
+    .pdi-content {
+        flex-direction: column;
+        padding: 28px 16px;
+        gap: 24px;
+    }
+
+    .pdi-left {
+        width: 100%;
+    }
+
+    .pdi-left h2 {
+        font-size: 20px;
+    }
+
+    .pdi-sub {
+        font-size: 14px;
+    }
+
+    .pdi-desc {
+        font-size: 14px;
+    }
+
+    .pdi-left h3 {
+        font-size: 17px;
+        margin-top: 20px;
+    }
+
+    .pdi-left ul {
+        font-size: 14px;
+    }
+
+    .pdi-right {
+        width: 100%;
+    }
+
+    .pdi-card {
+        padding: 20px;
+    }
+
+    .pdi-side-img {
+        height: 180px;
+        margin-top: 16px;
+    }
+
+    .pdi-faq {
+        margin: 40px 16px;
+        padding: 0;
+    }
+
+    .pdi-faq h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .pdi-faq details {
+        padding: 14px 16px;
+    }
+
+    .pdi-faq summary {
+        font-size: 14px;
+    }
+
+    .pdi-faq p {
+        font-size: 13.5px;
+    }
+}
