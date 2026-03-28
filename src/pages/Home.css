@@ -459,11 +459,14 @@
   }
 
   .service-grid {
-    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
   }
 
   .service-card {
-    padding: 20px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
   }
 
   .service-card h4 {
