@@ -486,6 +486,13 @@
 
   .service-card__desktop { display: none; }
 
+  .service-card h4,
+  .service-card p {
+    display: block;
+    justify-content: unset;
+    text-align: left;
+  }
+
   .service-card__mobile {
     display: flex;
     align-items: center;
