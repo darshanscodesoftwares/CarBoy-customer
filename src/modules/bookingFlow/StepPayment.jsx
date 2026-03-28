@@ -326,7 +326,7 @@ export default function StepPayment({
           />
           <span>
             I agree to the{" "}
-            <a href="/terms" target="_blank" rel="noopener noreferrer">
+            <a href="/terms">
               Terms & Conditions
             </a>
           </span>

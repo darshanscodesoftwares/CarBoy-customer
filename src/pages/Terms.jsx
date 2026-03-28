@@ -4,6 +4,9 @@ export default function Terms() {
   return (
     <div className="terms-page">
       <div className="terms-container">
+        <button className="terms-back" onClick={() => window.history.back()}>
+          ← Back
+        </button>
         <h1>Terms and Conditions</h1>
         <p className="terms-subtitle">
           For Used Car Inspection (UCI) and Pre-Delivery Inspection (PDI) services

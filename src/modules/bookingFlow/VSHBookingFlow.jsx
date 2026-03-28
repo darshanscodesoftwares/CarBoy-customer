@@ -143,7 +143,7 @@ export default function VSHBookingFlow() {
               />
               <span>
                 I agree to the{" "}
-                <a href="/terms-vsh" target="_blank" rel="noopener noreferrer">
+                <a href="/terms-vsh">
                   Terms & Conditions
                 </a>
               </span>
