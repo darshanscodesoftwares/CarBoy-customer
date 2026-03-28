@@ -158,6 +158,8 @@
     .service-card1 {
         padding: 14px;
         border-radius: 12px;
+        display: flex;
+        flex-direction: column;
     }
 
     .service-card1 .tilted-card-figure {
@@ -196,31 +198,12 @@
         margin-top: 10px;
     }
 
-    /* Coming-soon cards dimmed */
+    /* Coming-soon cards dimmed but same size */
     .service-card1--coming-soon {
         opacity: 0.65;
-        padding: 12px;
-    }
-
-    .service-card1--coming-soon .tilted-card-figure {
-        height: 100px !important;
-    }
-
-    .service-card1--coming-soon .tilted-card-inner {
-        height: 100px !important;
-    }
-
-    .service-card1--coming-soon .tilted-card-img {
-        height: 100px !important;
-    }
-
-    .service-card1--coming-soon h4 {
-        font-size: 12px;
-        margin-top: 8px;
     }
 
     .service-card1--coming-soon p {
-        font-size: 11px;
         font-style: italic;
         color: #999;
     }
