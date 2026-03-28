@@ -550,10 +550,20 @@
   .service-card--coming-soon .service-card__mobile {
     opacity: 0.55;
     cursor: default;
+    width: 100%;
+  }
+
+  .service-card--coming-soon .service-card__text h4 {
+    text-align: left !important;
+    justify-content: unset !important;
+    display: block !important;
   }
 
   .service-card--coming-soon .service-card__text p {
     font-style: italic;
+    text-align: left !important;
+    justify-content: unset !important;
+    display: -webkit-box !important;
   }
 
   /* ── Vision & Mission ── */
