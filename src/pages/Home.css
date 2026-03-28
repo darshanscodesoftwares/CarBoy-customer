@@ -94,6 +94,8 @@
               border-color 0.35s ease;
 }
 
+.service-card__mobile { display: none; }
+
 .service-card:hover {
   transform: translateY(-6px);
   box-shadow:
@@ -459,47 +461,91 @@
   }
 
   .service-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .service-card {
-    padding: 14px;
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .service-card:last-child {
+    border-bottom: none;
+  }
+
+  .service-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: #f0f0f0;
+  }
+
+  .service-card__desktop { display: none; }
+
+  .service-card__mobile {
     display: flex;
-    flex-direction: column;
-  }
-
-  .service-card {
+    align-items: center;
+    gap: 14px;
+    padding: 16px 4px;
     cursor: pointer;
   }
 
-  .service-card h4 {
-    font-size: 13px;
-    margin: 10px 0 0;
-    text-align: center;
+  .service-card__icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
   }
 
-  /* Hide description and button on mobile — popup shows them */
-  .service-desc-desktop {
-    display: none;
+  .service-card__text {
+    flex: 1;
+    min-width: 0;
   }
 
-  .service-readmore-desktop {
-    display: none;
+  .service-card__text h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 3px;
+    color: #1a1a1a;
+    display: block;
+    justify-content: unset;
+    text-align: left;
   }
 
-  .service-card--coming-soon {
-    opacity: 0.65;
+  .service-card__text p {
+    font-size: 12.5px;
+    color: #888;
+    margin: 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-align: left;
+    justify-content: unset;
+  }
+
+  .service-card__arrow {
+    font-size: 20px;
+    color: #ccc;
+    min-width: 20px;
+  }
+
+  .service-card--coming-soon .service-card__mobile {
+    opacity: 0.55;
     cursor: default;
   }
 
-  .service-card--coming-soon p {
-    display: block;
-    font-size: 11px;
+  .service-card--coming-soon .service-card__text p {
     font-style: italic;
-    color: #999;
-    text-align: center;
-    margin-top: 4px;
   }
 
   /* ── Vision & Mission ── */

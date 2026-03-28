@@ -4,6 +4,8 @@ import "./Home.css";
 
 import TiltedCard from "../animation/TiltedCard"
 import HeroCarousel from "../animation/HeroCarousel";
+import { HiOutlineShieldCheck, HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase } from "react-icons/hi";
+import { HiChevronRight } from "react-icons/hi2";
 
 import img1 from "../assets/4309.jpg"
 import img2 from "../assets/20980.jpg"
@@ -68,12 +70,12 @@ export default function Home() {
   const [servicePopup, setServicePopup] = useState(null);
 
   const SERVICES_DATA = [
-    { key: "pdi", title: "Pre-Delivery Inspection (PDI)", desc: "A complete new-car inspection done before delivery to ensure everything is fit, safe, and working perfectly.", image: img6, link: "/services/pdi" },
-    { key: "uci", title: "Used-Car Inspection (UCI)", desc: "A detailed used-car inspection covering mechanical, electrical, and structural health including full OBD scan.", image: img1, link: "/services/uci" },
-    { key: "vsh", title: "Vehicle Service History (VSH)", desc: "A verified report of a vehicle's past services, mileage accuracy, background checks & more.", image: img3, link: "/services/vsh" },
-    { key: "buc", title: "Buy Used Car (BUC)", desc: "Service coming soon...", image: img2, comingSoon: true },
-    { key: "syc", title: "Sell Your Car (SYC)", desc: "Service coming soon...", image: img5, comingSoon: true },
-    { key: "b2b", title: "B2B Inspection (B2B)", desc: "Service coming soon...", image: img4, comingSoon: true },
+    { key: "pdi", title: "Pre-Delivery Inspection (PDI)", desc: "A complete new-car inspection done before delivery to ensure everything is fit, safe, and working perfectly.", image: img6, link: "/services/pdi", icon: <HiOutlineShieldCheck />, color: "#0d745e" },
+    { key: "uci", title: "Used-Car Inspection (UCI)", desc: "A detailed used-car inspection covering mechanical, electrical, and structural health including full OBD scan.", image: img1, link: "/services/uci", icon: <HiOutlineSearchCircle />, color: "#1565c0" },
+    { key: "vsh", title: "Vehicle Service History (VSH)", desc: "A verified report of a vehicle's past services, mileage accuracy, background checks & more.", image: img3, link: "/services/vsh", icon: <HiOutlineDocumentText />, color: "#7c3aed" },
+    { key: "buc", title: "Buy Used Car (BUC)", desc: "Service coming soon...", image: img2, comingSoon: true, icon: <HiOutlineShoppingCart />, color: "#e65100" },
+    { key: "syc", title: "Sell Your Car (SYC)", desc: "Service coming soon...", image: img5, comingSoon: true, icon: <HiOutlineTag />, color: "#c62828" },
+    { key: "b2b", title: "B2B Inspection (B2B)", desc: "Service coming soon...", image: img4, comingSoon: true, icon: <HiOutlineBriefcase />, color: "#37474f" },
   ];
 
   useEffect(() => {
@@ -146,28 +148,43 @@ export default function Home() {
                 className={`service-card${svc.comingSoon ? " service-card--coming-soon" : ""}`}
                 onClick={() => !svc.comingSoon && setServicePopup(svc)}
               >
-                <TiltedCard
-                  imageSrc={svc.image}
-                  containerHeight="300px"
-                  containerWidth="300px"
-                  imageHeight="300px"
-                  imageWidth="300px"
-                  rotateAmplitude={3}
-                  scaleOnHover={1.06}
-                  showMobileWarning={false}
-                  showTooltip={false}
-                  displayOverlayContent={true}
-                />
-                <h4>{svc.title}</h4>
-                <p className="service-desc-desktop">{svc.desc}</p>
-                {svc.link && (
-                  <button
-                    className="service-readmore service-readmore-desktop"
-                    onClick={(e) => { e.stopPropagation(); window.location.href = svc.link; }}
-                  >
-                    Read More →
-                  </button>
-                )}
+                {/* Desktop: image card */}
+                <div className="service-card__desktop">
+                  <TiltedCard
+                    imageSrc={svc.image}
+                    containerHeight="300px"
+                    containerWidth="300px"
+                    imageHeight="300px"
+                    imageWidth="300px"
+                    rotateAmplitude={3}
+                    scaleOnHover={1.06}
+                    showMobileWarning={false}
+                    showTooltip={false}
+                    displayOverlayContent={true}
+                  />
+                  <h4>{svc.title}</h4>
+                  <p>{svc.desc}</p>
+                  {svc.link && (
+                    <button
+                      className="service-readmore"
+                      onClick={(e) => { e.stopPropagation(); window.location.href = svc.link; }}
+                    >
+                      Read More →
+                    </button>
+                  )}
+                </div>
+
+                {/* Mobile: icon + text + arrow */}
+                <div className="service-card__mobile">
+                  <div className="service-card__icon" style={{ background: `${svc.color}15`, color: svc.color }}>
+                    {svc.icon}
+                  </div>
+                  <div className="service-card__text">
+                    <h4>{svc.title}</h4>
+                    <p>{svc.desc}</p>
+                  </div>
+                  {!svc.comingSoon && <HiChevronRight className="service-card__arrow" />}
+                </div>
               </div>
             ))}
           </div>
