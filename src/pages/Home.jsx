@@ -4,7 +4,7 @@ import "./Home.css";
 
 import TiltedCard from "../animation/TiltedCard"
 import HeroCarousel from "../animation/HeroCarousel";
-import { HiOutlineShieldCheck, HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase } from "react-icons/hi";
+import { HiOutlineShieldCheck, HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase, HiOutlineEye, HiOutlineLightBulb } from "react-icons/hi";
 import { HiChevronRight } from "react-icons/hi2";
 
 import img1 from "../assets/4309.jpg"
@@ -225,20 +225,24 @@ export default function Home() {
           VISION + MISSION
       ------------------------------ */}
       <section className="vm-section">
-        <div className="vm-card">
+        <div className="vm-card vm-card--vision">
+          <div className="vm-icon"><HiOutlineEye /></div>
           <h4 className="vm-title">Our Vision</h4>
           <p>
             To eliminate fraud in the used car market by ensuring every buyer knows
             exactly what they're purchasing.
           </p>
+          <div className="vm-glow" />
         </div>
 
-        <div className="vm-card">
+        <div className="vm-card vm-card--mission">
+          <div className="vm-icon"><HiOutlineLightBulb /></div>
           <h4 className="vm-title">Our Mission</h4>
           <p>
             To safeguard used-car buyers with accurate, transparent inspections that
             build trust and enable confident decisions.
           </p>
+          <div className="vm-glow" />
         </div>
       </section>
 
