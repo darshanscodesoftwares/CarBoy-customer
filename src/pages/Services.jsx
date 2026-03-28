@@ -12,10 +12,9 @@ export default function Services() {
   return (
     <>
       <section className="services1">
-        <h3 className="services-title1">Our Inspection Services</h3>
+        <h3 className="services-title1">Our Services</h3>
 
         <div className="service-grid1">
-
           <div className="service-card1">
             <TiltedCard
               imageSrc={img6}
@@ -28,20 +27,19 @@ export default function Services() {
               showMobileWarning={false}
               showTooltip={false}
               displayOverlayContent={true}
-
             />
             <h4>Pre-Delivery Inspection (PDI)</h4>
             <p>
-              A complete new-car inspection done before delivery to ensure everything is fit, safe, and working perfectly. Includes checks on exterior, interior, electronics, and a full OBD scan to detect hidden system issues.
+              Is your brand-new car actually brand-new? Let's confirm the truth
+              together with a professional factory-standard check.
             </p>
             <button
               className="service-readmore"
               onClick={() => (window.location.href = "/services/pdi")}
             >
-              Read More →
+              view details →
             </button>
           </div>
-
 
           <div className="service-card1">
             <TiltedCard
@@ -58,16 +56,17 @@ export default function Services() {
             />
             <h4>Used-Car Inspection (UCI)</h4>
             <p>
-              A detailed used-car inspection covering mechanical, electrical, and structural health. Includes a full OBD scan to reveal engine faults or hidden problems so you can buy confidently and avoid costly surprises.
+              Know the Car's Condition Before You Pay. Get a 360° deep-dive
+              inspection to avoid costly post-purchase surprises and hidden
+              repairs.
             </p>
             <button
               className="service-readmore"
               onClick={() => (window.location.href = "/services/uci")}
             >
-              Read More →
+              view details →
             </button>
           </div>
-
 
           <div className="service-card1">
             <TiltedCard
@@ -84,16 +83,17 @@ export default function Services() {
             />
             <h4>Vehicle Service History (VSH)</h4>
             <p>
-              A verified report of a vehicle’s past services, maintenance records, mileage accuracy, and background checks to ensure the car is legally clean and properly maintained.
+              The Record Gives confidence. Uncover the car's true past with a
+              verified history of maintenance, mileage, Odometer tampering and
+              official service records
             </p>
             <button
               className="service-readmore"
               onClick={() => (window.location.href = "/services/vsh")}
             >
-              Read More →
+              view details →
             </button>
           </div>
-
 
           <div className="service-card1 service-card1--coming-soon">
             <TiltedCard
@@ -112,7 +112,6 @@ export default function Services() {
             <p>Service coming soon...</p>
           </div>
 
-
           <div className="service-card1 service-card1--coming-soon">
             <TiltedCard
               imageSrc={img5}
@@ -130,7 +129,6 @@ export default function Services() {
             <p>Service coming soon...</p>
           </div>
 
-
           <div className="service-card1 service-card1--coming-soon">
             <TiltedCard
               imageSrc={img4}
@@ -147,14 +145,12 @@ export default function Services() {
             <h4>B2B Inspection (B2B)</h4>
             <p>Service coming soon...</p>
           </div>
-
         </div>
       </section>
 
       <footer className="footer">
         © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
       </footer>
-
     </>
   );
 }
