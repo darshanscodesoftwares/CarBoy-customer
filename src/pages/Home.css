@@ -483,17 +483,10 @@
   }
 
   .service-card--coming-soon {
-    padding: 16px;
-    opacity: 0.7;
-  }
-
-  .service-card--coming-soon h4 {
-    font-size: 14px;
-    margin: 10px 0 4px;
+    opacity: 0.65;
   }
 
   .service-card--coming-soon p {
-    font-size: 12.5px;
     font-style: italic;
     color: #999;
   }

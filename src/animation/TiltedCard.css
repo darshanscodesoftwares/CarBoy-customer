@@ -45,17 +45,6 @@
     border-radius: 12px;
   }
 
-  .service-card--coming-soon .tilted-card-figure {
-    height: 140px !important;
-  }
-
-  .service-card--coming-soon .tilted-card-inner {
-    height: 140px !important;
-  }
-
-  .service-card--coming-soon .tilted-card-img {
-    height: 140px !important;
-  }
 }
 
 .tilted-card-inner {
