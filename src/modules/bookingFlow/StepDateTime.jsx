@@ -9,7 +9,9 @@ const TIME_SLOTS = [
 
 const API_BASE =
   import.meta.env.VITE_ADMIN_API_BASE_URL ||
-  `http://${window.location.hostname}:5000/api/admin`;
+  (window.location.hostname === "localhost"
+    ? "http://localhost:5000/api/admin"
+    : "https://api.mycarboy.in/api/admin");
 
 export default function StepDateTime({
   scheduledDate,
