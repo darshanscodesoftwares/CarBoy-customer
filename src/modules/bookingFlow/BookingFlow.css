@@ -366,7 +366,7 @@
   gap: 4px;
 }
 
-.slot-card:hover:not(:disabled) {
+.slot-card:hover:not(:disabled):not(.slot-card--selected) {
   border-color: #2C7A7A;
   background: #f0fafa;
 }
