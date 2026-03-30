@@ -364,6 +364,7 @@ export default function BookingFlowPage() {
       const notesText = bookingState.customerNotes?.trim() || "";
       const payload = {
         serviceType,
+        district: bookingState.district,
         customerSnapshot: {
           name: bookingState.customerName,
           phone: bookingState.customerPhone,
