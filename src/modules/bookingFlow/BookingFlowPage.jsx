@@ -35,36 +35,64 @@ export default function BookingFlowPage() {
   } = useVehicleMaster();
 
   // Shared booking state
-  const [bookingState, setBookingState] = useState({
-    district: "",
-    isServiceable: false,
-    customerName: "",
-    customerPhone: "",
-    customerEmail: "",
-    customerNotes: "",
-    vehicleBrandId: "",
-    vehicleBrand: "",
-    vehicleModelId: "",
-    vehicleModel: "",
-    vehicleYear: "",
-    scheduledDate: "",
-    scheduledSlot: "",
-    locationAddress: "",
-    coordinates: { lat: null, lng: null },
-    addOnVSH: false,
-    addOnVSHPrice: 0,
+  const [bookingState, setBookingState] = useState(() => {
+    const defaults = {
+      district: "",
+      isServiceable: false,
+      customerName: "",
+      customerPhone: "",
+      customerEmail: "",
+      customerNotes: "",
+      vehicleBrandId: "",
+      vehicleBrand: "",
+      vehicleModelId: "",
+      vehicleModel: "",
+      vehicleYear: "",
+      scheduledDate: "",
+      scheduledSlot: "",
+      locationAddress: "",
+      coordinates: { lat: null, lng: null },
+      addOnVSH: false,
+      addOnVSHPrice: 0,
+    };
+    const saved = sessionStorage.getItem("booking_progress");
+    if (saved) {
+      try { return { ...defaults, ...JSON.parse(saved).bookingState }; } catch { return defaults; }
+    }
+    return defaults;
   });
 
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(() => {
+    const saved = sessionStorage.getItem("booking_progress");
+    if (saved) {
+      try { return JSON.parse(saved).currentStep || 1; } catch { return 1; }
+    }
+    return 1;
+  });
   const [errors, setErrors] = useState({});
   const [showEnquiry, setShowEnquiry] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [serviceType, setServiceType] = useState(urlServiceType);
+  const [serviceType, setServiceType] = useState(() => {
+    const saved = sessionStorage.getItem("booking_progress");
+    if (saved) {
+      try { return JSON.parse(saved).serviceType || urlServiceType; } catch { return urlServiceType; }
+    }
+    return urlServiceType;
+  });
   const [requestId, setRequestId] = useState(null);
   const [paymentStatus] = useState(null);
   const [paymentError, setPaymentError] = useState(null);
   const [showAddOnModal, setShowAddOnModal] = useState(false);
   const [addOnModalShown, setAddOnModalShown] = useState(false);
+
+  // Persist booking progress to sessionStorage on every change
+  useEffect(() => {
+    sessionStorage.setItem("booking_progress", JSON.stringify({
+      bookingState,
+      currentStep,
+      serviceType,
+    }));
+  }, [bookingState, currentStep, serviceType]);
 
   // Show VSH add-on modal when entering step 3 for UCI (once per session)
   useEffect(() => {
@@ -319,6 +347,7 @@ export default function BookingFlowPage() {
   const handleSubmit = async (paymentResult = null) => {
     // If payment just succeeded
     if (requestId && paymentResult?.status === 'PAID') {
+      sessionStorage.removeItem("booking_progress");
       navigate(`/booking-success?requestId=${requestId}`);
       return;
     }
@@ -368,6 +397,7 @@ export default function BookingFlowPage() {
         );
 
         setRequestId(res.data.data.requestId);
+        sessionStorage.removeItem("booking_progress");
 
         if (!selectedModel?.price) {
           navigate(`/booking-success?requestId=${res.data.data.requestId}`);
