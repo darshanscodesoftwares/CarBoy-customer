@@ -94,6 +94,13 @@ export default function BookingFlowPage() {
     }));
   }, [bookingState, currentStep, serviceType]);
 
+  // Re-fetch models if restoring from session with a brand selected
+  useEffect(() => {
+    if (bookingState.vehicleBrandId) {
+      fetchModels(bookingState.vehicleBrandId);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Show VSH add-on modal when entering step 3 for UCI (once per session)
   useEffect(() => {
     if (currentStep === 3 && serviceType === "UCI" && !addOnModalShown) {
