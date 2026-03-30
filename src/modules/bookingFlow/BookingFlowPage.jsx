@@ -497,7 +497,7 @@ export default function BookingFlowPage() {
             onDateChange={handleDateChange}
             onSlotChange={handleSlotChange}
             district={bookingState.district}
-            serviceType={bookingState.serviceType}
+            serviceType={serviceType}
             errors={errors}
           />
         )}
