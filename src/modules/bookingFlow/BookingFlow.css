@@ -371,14 +371,15 @@
   background: #f0fafa;
 }
 
-.slot-card--selected {
+.slot-card--selected,
+.slot-card--selected:hover {
   border-color: #2C7A7A;
   background: #2C7A7A;
   color: #fff;
 }
 
-.slot-card--selected:hover {
-  background: #1E5A5A;
+.slot-card--selected .slot-card__time {
+  color: #fff;
 }
 
 .slot-card--full {
