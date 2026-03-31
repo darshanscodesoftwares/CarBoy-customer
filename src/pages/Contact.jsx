@@ -75,7 +75,7 @@ export default function Contact() {
               <FaMapMarkerAlt />
             </div>
             <div>
-              <h4>Our Address</h4>
+              <h4>Head Office</h4>
               <p>161, Big Bazaar Street, TownHall, Coimbatore-641001</p>
             </div>
           </div>

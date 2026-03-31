@@ -17,7 +17,7 @@ export default function Footer() {
           </div>
           <div className="site-footer__contact-item">
             <FaMapMarkerAlt className="site-footer__icon" />
-            <span>161, Big Bazaar Street, TownHall, Coimbatore-641001</span>
+            <span>Head Office: 161, Big Bazaar Street, TownHall, Coimbatore-641001</span>
           </div>
         </div>
 
