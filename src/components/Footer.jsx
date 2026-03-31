@@ -25,13 +25,13 @@ export default function Footer() {
           <a href="https://www.instagram.com/mycarboy.in?igsh=cWkyNjhlMGVoMnQ1" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
             <FaInstagram />
           </a>
-          <a href="https://www.facebook.com/mycarboy" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
+          <a href="https://www.facebook.com/share/1K7Avc8TaP/" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
             <FaFacebookF />
           </a>
-          <a href="#" className="site-footer__social-link">
+          <a href="https://youtube.com/@mycarboy_in?si=Kz9XoRI13lXIk_TZ" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
             <FaYoutube />
           </a>
-          <a href="#" className="site-footer__social-link">
+          <a href="https://wa.me/917010682247" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
             <FaWhatsapp />
           </a>
         </div>
