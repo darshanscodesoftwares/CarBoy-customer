@@ -1,4 +1,4 @@
-import { FaInstagram, FaFacebookF, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaYoutube, FaWhatsapp, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import "./Footer.css";
 
 export default function Footer() {
@@ -27,6 +27,12 @@ export default function Footer() {
           </a>
           <a href="https://www.facebook.com/mycarboy" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
             <FaFacebookF />
+          </a>
+          <a href="#" className="site-footer__social-link">
+            <FaYoutube />
+          </a>
+          <a href="#" className="site-footer__social-link">
+            <FaWhatsapp />
           </a>
         </div>
       </div>
