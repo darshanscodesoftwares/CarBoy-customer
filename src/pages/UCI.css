@@ -219,8 +219,9 @@
         width: auto;
         padding: 12px 36px;
         font-size: 15px;
-        margin-top: 16px;
+        margin: 16px auto 0;
         text-align: center;
+        display: block;
     }
 
     .uci-body {

@@ -556,12 +556,12 @@
   }
 
   .about-readmore {
-    display: inline-block;
-    width: auto;
+    display: block;
+    width: fit-content;
     padding: 12px 32px;
     font-size: 14px;
     text-align: center;
-    margin: 12px 0 0;
+    margin: 16px auto 0;
   }
 
   /* ── Services ── */
