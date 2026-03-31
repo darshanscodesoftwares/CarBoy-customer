@@ -47,7 +47,6 @@ export default function EnquiryModal({ isOpen, onClose }) {
         setFormData({ name: "", phone: "", address: "", message: "" });
       }, 2000);
     } catch (err) {
-      console.error("Error submitting enquiry:", err);
       setError("Failed to submit enquiry. Please try again.");
     } finally {
       setLoading(false);

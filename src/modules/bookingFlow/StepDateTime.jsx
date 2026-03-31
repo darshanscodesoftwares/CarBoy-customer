@@ -49,7 +49,6 @@ export default function StepDateTime({
           setSlotData(null);
         }
       } catch (err) {
-        console.error("Error fetching slot availability:", err);
         setSlotData(null);
       } finally {
         setLoadingSlots(false);

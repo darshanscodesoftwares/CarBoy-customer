@@ -398,7 +398,6 @@ export default function BookingFlowPage() {
 
       try {
         setLoading(true);
-        console.log("📤 Payload being sent:", JSON.stringify(payload, null, 2));
         const res = await api.post(
           `/api/customer/inspection-request`,
           payload
@@ -412,7 +411,6 @@ export default function BookingFlowPage() {
         }
         // Otherwise, PaymentModal will show for Step 6
       } catch (err) {
-        console.error("Booking creation failed:", err);
         setPaymentError("Failed to create booking. Please try again.");
       } finally {
         setLoading(false);

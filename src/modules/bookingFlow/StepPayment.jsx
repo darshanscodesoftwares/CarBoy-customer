@@ -72,7 +72,6 @@ export default function StepPayment({
   };
 
   const handlePaymentError = (err) => {
-    console.error("Payment error:", err);
   };
 
   return (

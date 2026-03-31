@@ -99,7 +99,6 @@ export async function processPayment(paymentOptions) {
 
     return paymentResult;
   } catch (err) {
-    console.error("Payment error:", err);
     throw err;
   }
 }

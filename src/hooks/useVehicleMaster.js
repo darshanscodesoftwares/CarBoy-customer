@@ -21,7 +21,6 @@ export function useVehicleMaster() {
 
       setBrands(res.data.data || []);
     } catch (err) {
-      console.error("Error fetching brands:", err);
       setError("Failed to load vehicle brands");
     } finally {
       setLoadingBrands(false);
@@ -42,7 +41,6 @@ export function useVehicleMaster() {
 
       setModels(res.data.data || []);
     } catch (err) {
-      console.error("Error fetching models:", err);
       setError("Failed to load vehicle models");
       setModels([]);
     } finally {

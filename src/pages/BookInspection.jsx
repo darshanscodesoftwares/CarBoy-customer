@@ -161,7 +161,6 @@ export default function BookInspection() {
       setMarkerPosition({ lat, lng });
       setMapOpen(true);
     } catch (error) {
-      console.error(error);
       setMapError("Unable to find the address. Please refine it and try again.");
     }
   };
@@ -232,7 +231,6 @@ export default function BookInspection() {
 
       navigate(`/booking-success?requestId=${requestId}`);
     } catch (err) {
-      console.error(err);
       alert("Failed to submit booking. Please try again.");
     } finally {
       setLoading(false);

@@ -97,7 +97,6 @@ export default function StepLocation({
       setMarkerPosition({ lat, lng });
       setMapOpen(true);
     } catch (error) {
-      console.error(error);
       setMapError("Unable to find the address. Please refine it and try again.");
     }
   };

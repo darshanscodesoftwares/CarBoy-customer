@@ -38,7 +38,6 @@ export default function Contact() {
       setSubmitted(true);
       setForm({ name: "", phone: "", email: "", message: "" });
     } catch (err) {
-      console.error("Enquiry error:", err);
       setError("Failed to send message. Please try again.");
     } finally {
       setLoading(false);
