@@ -53,7 +53,7 @@ export default function App() {
     <div className="app-container">
       {/* NAVBAR */}
       <nav className="navbar">
-        <h1 className="logo">MYCARBOY</h1>
+        <Link to="/" className="logo-link"><h1 className="logo">MYCARBOY</h1></Link>
 
         {/* Hamburger button - mobile only */}
         <button

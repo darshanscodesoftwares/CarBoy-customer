@@ -12,6 +12,10 @@
   z-index: 100;
 }
 
+.logo-link {
+  text-decoration: none;
+}
+
 .logo {
   font-size: 32px;
   font-weight: 900;
