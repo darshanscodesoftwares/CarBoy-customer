@@ -362,9 +362,16 @@
 }
 
 .why-icon {
-  font-size: 32px;
-  display: block;
-  margin-bottom: 12px;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  background: #e8f5f0;
+  border-radius: 14px;
+  color: #0d745e;
 }
 
 .why-box h4 {
@@ -755,8 +762,11 @@
   }
 
   .why-icon {
-    font-size: 28px;
-    margin-bottom: 8px;
+    font-size: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    margin: 0 auto 8px;
   }
 
   .why-box h4 {

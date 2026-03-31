@@ -5,7 +5,7 @@ import "./Home.css";
 
 import TiltedCard from "../animation/TiltedCard"
 import HeroCarousel from "../animation/HeroCarousel";
-import { HiOutlineShieldCheck, HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase, HiOutlineEye, HiOutlineLightBulb } from "react-icons/hi";
+import { HiOutlineShieldCheck, HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase, HiOutlineEye, HiOutlineLightBulb, HiOutlineLocationMarker, HiOutlineClock, HiOutlineDocumentReport } from "react-icons/hi";
 import { HiChevronRight } from "react-icons/hi2";
 
 import img1 from "../assets/4309.jpg"
@@ -268,19 +268,19 @@ export default function Home() {
 
         <div className="why-grid">
           <div className="why-box">
-            <span className="why-icon">🔍</span>
+            <span className="why-icon"><HiOutlineLocationMarker /></span>
             <h4>ON-SITE INSPECTION</h4>
             <p>We inspect every car on-site so you know exactly what you're buying.</p>
           </div>
 
           <div className="why-box">
-            <span className="why-icon">⏱</span>
+            <span className="why-icon"><HiOutlineClock /></span>
             <h4>30–45 MINUTES</h4>
             <p>Complete inspection done efficiently without compromising quality.</p>
           </div>
 
           <div className="why-box">
-            <span className="why-icon">📄</span>
+            <span className="why-icon"><HiOutlineDocumentReport /></span>
             <h4>DETAILED PDF REPORT</h4>
             <p>
               Includes photos, a detailed checklist, and expert findings — right on your phone.
@@ -288,7 +288,7 @@ export default function Home() {
           </div>
 
           <div className="why-box">
-            <span className="why-icon">🤝</span>
+            <span className="why-icon"><HiOutlineShieldCheck /></span>
             <h4>NO TIE-UP WITH DEALERS</h4>
             <p>
               100% honest, unbiased inspection. No seller influence. Ever.
