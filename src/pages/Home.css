@@ -123,68 +123,66 @@
 .service-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 28px;
+  gap: 35px;
   justify-items: stretch;
 }
 
 .service-card {
-  background: #fff;
-  padding: 28px;
+  background: rgb(249, 249, 249);
+  padding: 30px;
   border-radius: 16px;
-  border: 1px solid #e8e8e8;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              border-color 0.35s ease;
+  border: 1px solid #e5e5e5;
   display: flex;
   flex-direction: column;
+  transition:
+    background 0.6s ease-in-out,
+    color 0.6s ease-in-out,
+    transform 0.6s ease-in-out,
+    box-shadow 0.6s ease;
 }
 
 .service-card__mobile { display: none; }
 
 .service-card:hover {
-  transform: translateY(-6px);
-  box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.08),
-    0 2px 8px rgba(13, 116, 94, 0.06);
-  border-color: #c8e0d8;
+  box-shadow: 0px 8px 20px rgba(72, 128, 64, 0.13);
+  background: rgba(73, 123, 61, 0.318);
 }
 
 .service-card h4 {
   display: flex;
   justify-content: center;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  margin: 22px 0 8px;
+  margin-bottom: 8px;
+  margin-top: 25px;
   color: #1a1a1a;
 }
 
 .service-card p {
   text-align: center;
-  font-size: 14.5px;
-  color: #666;
-  line-height: 1.55;
+  font-size: 16px;
+  opacity: 0.7;
   flex: 1;
 }
 
 /* ---- READ MORE BUTTON ---- */
 .service-readmore {
   margin: 20px auto 8px auto;
-    background: #000;
-    color: #fff;
-    font-size: 15px;
-    padding: 10px 22px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    transition: 200ms ease-in-out;
-    display: block;
+  background: #000;
+  color: #fff;
+  font-size: 15px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 200ms ease-in-out;
+  display: block;
 }
 
 .service-readmore:hover {
   background: #0d745e;
+  color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(13, 116, 94, 0.25);
 }
 
 .tilted-overlay {
