@@ -608,118 +608,99 @@
 
   /* ── Services ── */
   .services {
-    padding: 40px 16px 44px;
+    padding: 36px 16px 44px;
   }
 
   .services-title {
     font-size: 22px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .service-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-    justify-items: stretch;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
 
   .service-card {
-    padding: 0;
-    border-radius: 0;
-    border: none;
-    border-bottom: 1px solid #f0f0f0;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    background: rgb(249, 249, 249);
+    border: 1px solid #e5e5e5;
     box-shadow: none;
-    background: transparent;
-  }
-
-  .service-card:last-child {
-    border-bottom: none;
   }
 
   .service-card:hover {
     transform: none;
     box-shadow: none;
-    border-color: #f0f0f0;
   }
 
-  .service-card__desktop { display: none; }
+  .service-card__mobile { display: none; }
 
-  .service-card h4,
+  .service-card .tilted-card-figure {
+    height: 130px !important;
+    width: 100% !important;
+    perspective: none;
+  }
+
+  .service-card .tilted-card-inner {
+    width: 100% !important;
+    height: 130px !important;
+    transform-style: flat;
+  }
+
+  .service-card .tilted-card-img {
+    width: 100% !important;
+    height: 130px !important;
+    border-radius: 10px;
+  }
+
+  .service-card h4 {
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    display: block;
+    text-align: center;
+    justify-content: unset;
+  }
+
   .service-card p {
-    display: block;
-    justify-content: unset;
-    text-align: left;
-  }
-
-  .service-card__mobile {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 4px;
-    cursor: pointer;
-  }
-
-  .service-card__icon {
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-  }
-
-  .service-card__text {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .service-card__text h4 {
-    font-size: 14px;
-    font-weight: 700;
-    margin: 0 0 3px;
-    color: #1a1a1a;
-    display: block;
-    justify-content: unset;
-    text-align: left;
-  }
-
-  .service-card__text p {
-    font-size: 12.5px;
-    color: #888;
-    margin: 0;
+    font-size: 11px;
     line-height: 1.4;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-align: left;
-    justify-content: unset;
+    text-align: center;
   }
 
-  .service-card__arrow {
-    font-size: 20px;
-    color: #ccc;
-    min-width: 20px;
+  .service-readmore {
+    width: fit-content;
+    padding: 8px 24px;
+    font-size: 12px;
+    margin: 10px auto 8px;
   }
 
-  .service-card--coming-soon .service-card__mobile {
-    opacity: 0.55;
-    cursor: default;
-    width: 100%;
+  .service-card--coming-soon {
+    opacity: 0.5;
   }
 
-  .service-card--coming-soon .service-card__text h4 {
-    text-align: left !important;
-    justify-content: unset !important;
-    display: block !important;
+  .service-card--coming-soon .tilted-card-figure {
+    height: 100px !important;
   }
 
-  .service-card--coming-soon .service-card__text p {
+  .service-card--coming-soon .tilted-card-inner {
+    height: 100px !important;
+  }
+
+  .service-card--coming-soon .tilted-card-img {
+    height: 100px !important;
+  }
+
+  .service-card--coming-soon p {
     font-style: italic;
-    text-align: left !important;
-    justify-content: unset !important;
-    display: -webkit-box !important;
+    color: #999;
   }
 
   /* ── Vision & Mission ── */
