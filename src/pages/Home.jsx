@@ -5,7 +5,7 @@ import "./Home.css";
 
 import TiltedCard from "../animation/TiltedCard"
 import HeroCarousel from "../animation/HeroCarousel";
-import { HiOutlineShieldCheck, HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase, HiOutlineEye, HiOutlineLightBulb, HiOutlineLocationMarker, HiOutlineClock, HiOutlineDocumentReport } from "react-icons/hi";
+import { HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase, HiOutlineEye, HiOutlineLightBulb } from "react-icons/hi";
 import { HiChevronRight } from "react-icons/hi2";
 
 import img1 from "../assets/4309.jpg"
@@ -267,28 +267,28 @@ export default function Home() {
         <h3 className="why-title">Why Choose MYCARBOY?</h3>
 
         <div className="why-grid">
-          <div className="why-box">
-            <span className="why-icon"><HiOutlineLocationMarker /></span>
+          <div className="why-box why-box--blue">
+            <span className="why-icon">📍</span>
             <h4>ON-SITE INSPECTION</h4>
             <p>We inspect every car on-site so you know exactly what you're buying.</p>
           </div>
 
-          <div className="why-box">
-            <span className="why-icon"><HiOutlineClock /></span>
+          <div className="why-box why-box--amber">
+            <span className="why-icon">⚡</span>
             <h4>30–45 MINUTES</h4>
             <p>Complete inspection done efficiently without compromising quality.</p>
           </div>
 
-          <div className="why-box">
-            <span className="why-icon"><HiOutlineDocumentReport /></span>
+          <div className="why-box why-box--green">
+            <span className="why-icon">📋</span>
             <h4>DETAILED PDF REPORT</h4>
             <p>
               Includes photos, a detailed checklist, and expert findings — right on your phone.
             </p>
           </div>
 
-          <div className="why-box">
-            <span className="why-icon"><HiOutlineShieldCheck /></span>
+          <div className="why-box why-box--purple">
+            <span className="why-icon">🛡️</span>
             <h4>NO TIE-UP WITH DEALERS</h4>
             <p>
               100% honest, unbiased inspection. No seller influence. Ever.

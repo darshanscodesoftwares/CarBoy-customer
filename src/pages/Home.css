@@ -343,35 +343,72 @@
 }
 
 .why-box {
-  background: #fff;
   padding: 30px 22px;
-  border-radius: 16px;
-  border: 1px solid #eaeaea;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
   transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.35s ease,
-              border-color 0.35s ease;
+              box-shadow 0.35s ease;
 }
 
 .why-box:hover {
   transform: translateY(-5px);
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.07),
-    0 2px 6px rgba(13, 116, 94, 0.05);
-  border-color: #d0e8df;
+    0 12px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ── Color Variants ── */
+.why-box--blue {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.03) 100%);
+}
+.why-box--blue .why-icon {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.2);
+}
+
+.why-box--amber {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.03) 100%);
+}
+.why-box--amber .why-icon {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+}
+
+.why-box--green {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.03) 100%);
+}
+.why-box--green .why-icon {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+}
+
+.why-box--purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(139, 92, 246, 0.03) 100%);
+}
+.why-box--purple .why-icon {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.2);
 }
 
 .why-icon {
-  font-size: 30px;
+  font-size: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 12px;
-  background: #e8f5f0;
-  border-radius: 14px;
-  color: #0d745e;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 .why-box h4 {
@@ -762,9 +799,9 @@
   }
 
   .why-icon {
-    font-size: 24px;
-    width: 44px;
-    height: 44px;
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
     border-radius: 12px;
     margin: 0 auto 8px;
   }
