@@ -206,7 +206,7 @@ export default function VSH() {
           <div className="vsh-meta-cards">
             <div className="vsh-meta-item">
               <span className="vsh-meta-label">Report Preparation Time</span>
-              <span className="vsh-meta-value">4–12 hours</span>
+              <span className="vsh-meta-value">12-15 hours</span>
             </div>
             <div className="vsh-meta-item">
               <span className="vsh-meta-label">Data Sources</span>

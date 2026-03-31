@@ -80,7 +80,7 @@ export default function UCI() {
         <div className="uci-right">
           <div className="uci-card">
             <h4>Service Duration:</h4>
-            <p>2–3 hours</p>
+            <p>45-60 mins</p>
 
             <h4>Report Delivery:</h4>
             <p>Within 24 hours</p>
