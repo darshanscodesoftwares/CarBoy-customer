@@ -160,12 +160,11 @@
 }
 
 .service-card p {
-  display: flex;
-  justify-content: center;
   text-align: center;
   font-size: 14.5px;
   color: #666;
   line-height: 1.55;
+  flex: 1;
 }
 
 /* ---- READ MORE BUTTON ---- */
