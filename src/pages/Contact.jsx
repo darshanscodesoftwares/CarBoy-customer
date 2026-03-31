@@ -66,7 +66,7 @@ export default function Contact() {
             </div>
             <div>
               <h4>Our Workshop</h4>
-              <p>+91 70106 82247</p>
+              <p>+91 93848-20218</p>
             </div>
           </div>
 
@@ -76,7 +76,7 @@ export default function Contact() {
             </div>
             <div>
               <h4>Our Address</h4>
-              <p>Coimbatore, Tamil Nadu 641001</p>
+              <p>161, Big Bazaar Street, TownHall, Coimbatore-641001</p>
             </div>
           </div>
 
