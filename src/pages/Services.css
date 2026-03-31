@@ -70,7 +70,7 @@
 
 /* ---- READ MORE BUTTON ---- */
 .service-readmore {
-    margin-top: auto;
+    margin: auto auto 8px;
     background: #000;
     color: #fff;
     font-size: 15px;
@@ -80,12 +80,10 @@
     cursor: pointer;
     transition: 200ms ease-in-out;
     display: block;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .service-readmore-vsh {
-    margin-top: auto;
+    margin: auto auto 8px;
     background: #000;
     color: #fff;
     font-size: 15px;
