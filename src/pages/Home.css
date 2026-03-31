@@ -169,17 +169,16 @@
 
 /* ---- READ MORE BUTTON ---- */
 .service-readmore {
-  margin: auto auto 8px;
-  background: #1a1a1a;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 10px 22px;
-  border-radius: 9px;
-  border: none;
-  cursor: pointer;
-  display: block;
-  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 20px auto 8px auto;
+    background: #000;
+    color: #fff;
+    font-size: 15px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 200ms ease-in-out;
+    display: block;
 }
 
 .service-readmore:hover {
