@@ -11,6 +11,37 @@ export default function About() {
         <p>South India's No.1 Growing Car Certification Company</p>
       </section>
 
+      {/* ================= WHO WE ARE ================= */}
+      <section className="about-section">
+        <h3 className="about-section-label">Who We Are</h3>
+        <h2 className="about-section-heading">Your Partner in Confident Car Buying</h2>
+
+        <p className="about-desc">
+          At <strong>MYCARBOY</strong>, we believe that buying a car should be a journey defined by
+          excitement, not uncertainty. As a premier automotive consultancy, we are dedicated to
+          helping buyers make informed, data-driven decisions. Whether you are eyeing a pre-owned
+          gem or taking delivery of a brand-new vehicle, our mission is to ensure you drive away
+          with a car that meets the highest standards of safety, performance, and value.
+        </p>
+
+        <h3 className="about-sub-title">Driven by Trust and Transparency</h3>
+        <p className="about-desc">
+          The used car market can be a minefield of hidden histories and masked defects. We were
+          founded to bridge the gap between "looking good" and "being good." Our approach is rooted
+          in absolute transparency—providing you with an unbiased, expert perspective that de-risks
+          your purchase and protects your investment.
+        </p>
+
+        <h3 className="about-sub-title">Expert Evaluations, Advanced Technology</h3>
+        <p className="about-desc">
+          With deep-rooted expertise in mechanical and automobile engineering, our team doesn't just
+          "look" at a car; we make sure is it worth to buy it. We combine years of hands-on industry
+          experience with state-of-the-art diagnostic tools, including advanced OBD scanners, to
+          uncover what the naked eye might miss. From structural integrity and engine health to
+          complex electrical systems, we leave no detail unchecked.
+        </p>
+      </section>
+
       {/* ================= CORE PROMISE ================= */}
       <section className="about-section">
         <h2 className="about-section-heading">Our Core Promise: The Triple Safeguard</h2>
