@@ -152,3 +152,85 @@
   font-size: 0.85rem;
   margin: 0.25rem 0 0;
 }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .contact-hero {
+    padding: 36px 16px;
+  }
+
+  .contact-hero h1 {
+    font-size: 26px;
+  }
+
+  .contact-hero p {
+    font-size: 14px;
+  }
+
+  .contact-container {
+    flex-direction: column;
+    margin: 28px auto;
+    gap: 20px;
+    padding: 0 16px;
+  }
+
+  .contact-left {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+  }
+
+  .contact-box {
+    flex: 1;
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    padding: 16px 12px;
+    margin-bottom: 0;
+  }
+
+  .contact-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+  .contact-box h4 {
+    font-size: 14px;
+  }
+
+  .contact-box p {
+    font-size: 12.5px;
+  }
+
+  .contact-right {
+    width: 100%;
+    padding: 24px 18px;
+  }
+
+  .contact-right h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+  }
+
+  .contact-form label {
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .contact-form textarea {
+    height: 100px;
+  }
+
+  .contact-submit {
+    width: auto;
+    padding: 12px 36px;
+    font-size: 15px;
+  }
+}
