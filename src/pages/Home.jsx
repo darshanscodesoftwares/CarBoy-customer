@@ -122,12 +122,18 @@ export default function Home() {
         <h3 className="about-title">Why Choose MYCARBOY?</h3>
 
         <p className="about-short">
-          MYCARBOY is where trust meets the road. We eliminate the fear of buying a used car and the guesswork of purchasing a new one by delivering smart, expert inspections that dig deep-from engine health and electronics to hidden accident damage.
-          {/* You receive a 100% unbiased, detailed report you can rely on, personally reviewed with the founder's meticulous attention.  */}
-          Stop worrying about unexpected repairs, mitigate your risks, and drive away with complete confidence.
+          South India's no.1 Growing Car certification company
+Our Core Promise: The Triple Safeguard
+We don't just inspect cars; we protect your future. Our process is designed to deliver three specific
+results for our every client:
+Eliminate Risk: We identify hidden "deal-breakers"—like structural flood damage, engine & Gearbox
+flaws and Accident history—before you sign the papers.
+
           <br /><br />
-          Our goal is simple: to ensure no one gets scammed or misled when buying a vehicle.
-          By combining technical expertise with honest, transparent reporting, we empower customers to make smarter, safer, and more informed decisions.
+          Save Money: By uncovering hidden repairs and accurately valuing the vehicle, we prevent you from
+overpaying and save you from massive, unexpected garage bills later.
+Total Peace of Mind: Drive away knowing exactly what is under the hood. Our Inspection Expertbacked reports give you the confidence that your purchase is a safe investment for you and your
+family.
         </p>
 
         <button
@@ -233,8 +239,8 @@ export default function Home() {
               <span className="vm-label">Our Vision</span>
               <h4 className="vm-title">Transparency in Every Transaction</h4>
               <p>
-                To eliminate fraud in the used car market by ensuring every buyer knows
-                exactly what they're purchasing.
+                To become south India’s most trusted automotive ecosystem, where every car-buying decision is
+powered by transparency, engineering excellence, and independent data.
               </p>
             </div>
           </div>
@@ -249,8 +255,9 @@ export default function Home() {
               <span className="vm-label">Our Mission</span>
               <h4 className="vm-title">Inspections You Can Trust</h4>
               <p>
-                To safeguard used-car buyers with accurate, transparent inspections that
-                build trust and enable confident decisions.
+                To eliminate risk and uncertainty in the automotive market by providing expert-led inspections,
+verified history, and a secure marketplace. We empower buyers to purchase with peace of mind, help
+sellers showcase genuine quality, and set a gold standard of trust for the entire industry.
               </p>
             </div>
           </div>
