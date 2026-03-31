@@ -556,10 +556,10 @@
   }
 
   .about-readmore {
-    display: block;
-    width: 100%;
-    padding: 14px 24px;
-    font-size: 15px;
+    display: inline-block;
+    width: auto;
+    padding: 12px 32px;
+    font-size: 14px;
     text-align: center;
     margin: 12px 0 0;
   }
@@ -828,9 +828,9 @@
   }
 
   .cta-banner-btn {
-    display: block;
-    width: 100%;
-    padding: 16px 28px;
+    display: inline-block;
+    width: auto;
+    padding: 14px 36px;
     font-size: 15px;
     border-radius: 10px;
   }

@@ -202,8 +202,8 @@
     }
 
     .pdi-book-btn {
-        width: 100%;
-        padding: 14px 20px;
+        width: auto;
+        padding: 12px 36px;
         font-size: 15px;
         margin-top: 16px;
         text-align: center;
