@@ -20,7 +20,14 @@
   font-size: 32px;
   font-weight: 900;
   letter-spacing: -0.5px;
+}
+
+.logo-my {
   color: var(--color-accent);
+}
+
+.logo-carboy {
+  color: #1a1a1a;
 }
 
 /* NAV LINKS */

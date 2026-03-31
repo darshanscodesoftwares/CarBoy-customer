@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__brand">
-          <h3 className="site-footer__logo">MYCARBOY</h3>
+          <h3 className="site-footer__logo"><span className="logo-my">MY</span><span className="logo-carboy">CARBOY</span></h3>
           <p className="site-footer__tagline">South India's No.1 Growing Car Certification Company</p>
         </div>
 
