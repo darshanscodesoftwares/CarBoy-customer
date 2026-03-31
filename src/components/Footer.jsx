@@ -22,7 +22,7 @@ export default function Footer() {
         </div>
 
         <div className="site-footer__social">
-          <a href="https://www.instagram.com/mycarboy" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
+          <a href="https://www.instagram.com/mycarboy.in?igsh=cWkyNjhlMGVoMnQ1" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
             <FaInstagram />
           </a>
           <a href="https://www.facebook.com/mycarboy" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
