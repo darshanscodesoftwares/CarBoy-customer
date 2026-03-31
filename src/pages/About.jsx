@@ -1,5 +1,6 @@
 import "./About.css";
 import aboutImg from "../assets/gemini-carboy.png";
+import Footer from "../components/Footer";
 
 export default function About() {
   return (
@@ -94,6 +95,7 @@ export default function About() {
         </p>
       </section>
 
+      <Footer />
     </div>
   );
 }

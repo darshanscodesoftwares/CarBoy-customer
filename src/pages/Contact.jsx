@@ -3,6 +3,7 @@ import "./Contact.css";
 import { FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import api from "../services/api";
 import { sanitizePhone, isValidIndianPhone } from "../utils/phoneValidation";
+import Footer from "../components/Footer";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
@@ -141,6 +142,7 @@ export default function Contact() {
         </div>
       </section>
 
+      <Footer />
     </div>
   );
 }
