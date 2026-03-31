@@ -290,28 +290,32 @@ sellers showcase genuine quality, and set a gold standard of trust for the entir
           <div className="why-box why-box--blue">
             <span className="why-icon">📍</span>
             <h4>ON-SITE INSPECTION</h4>
-            <p>We inspect every car on-site so you know exactly what you're buying.</p>
+            <p>Professional inspections on-site and on-time. No need for expensive pick-up or drop-off—we bring the
+expertise to you.</p>
           </div>
 
           <div className="why-box why-box--amber">
             <span className="why-icon">⚡</span>
-            <h4>30–45 MINUTES</h4>
-            <p>Complete inspection done efficiently without compromising quality.</p>
+            <h4>60-MINUTE DEEP DIVE</h4>
+            <p>A complete, high-precision evaluation using professional-grade diagnostic equipment to uncover
+every hidden detail.</p>
           </div>
 
           <div className="why-box why-box--green">
             <span className="why-icon">📋</span>
-            <h4>DETAILED PDF REPORT</h4>
+            <h4>DETAILED SMART REPORT</h4>
             <p>
-              Includes photos, a detailed checklist, and expert findings — right on your phone.
+              Receive a comprehensive PDF featuring photos, a 150+ point checklist, a full OBD scan report, and
+expert findings—delivered instantly to your phone.
             </p>
           </div>
 
           <div className="why-box why-box--purple">
             <span className="why-icon">🛡️</span>
-            <h4>NO TIE-UP WITH DEALERS</h4>
+            <h4> 100% INDEPENDENT | 0% BIAS</h4>
             <p>
-              100% honest, unbiased inspection. No seller influence. Ever.
+              We never provide favorable reports. Our mission is simple: we report exactly what is in the car, with
+zero seller influence.
             </p>
           </div>
         </div>
