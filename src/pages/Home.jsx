@@ -5,7 +5,7 @@ import "./Home.css";
 
 import TiltedCard from "../animation/TiltedCard"
 import HeroCarousel from "../animation/HeroCarousel";
-import { HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase, HiOutlineEye, HiOutlineLightBulb } from "react-icons/hi";
+import { HiOutlineShieldCheck, HiOutlineSearchCircle, HiOutlineDocumentText, HiOutlineShoppingCart, HiOutlineTag, HiOutlineBriefcase, HiOutlineEye, HiOutlineLightBulb } from "react-icons/hi";
 import { HiChevronRight } from "react-icons/hi2";
 
 import img1 from "../assets/4309.jpg"
