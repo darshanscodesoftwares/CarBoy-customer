@@ -364,7 +364,7 @@
 
 /* ── Color Variants ── */
 .why-box--blue {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.03) 100%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(219,234,254,0.6) 100%);
 }
 .why-box--blue .why-icon {
   background: linear-gradient(135deg, #dbeafe, #bfdbfe);
@@ -372,7 +372,7 @@
 }
 
 .why-box--amber {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.03) 100%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(254,243,199,0.6) 100%);
 }
 .why-box--amber .why-icon {
   background: linear-gradient(135deg, #fef3c7, #fde68a);
@@ -380,7 +380,7 @@
 }
 
 .why-box--green {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.03) 100%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(209,250,229,0.6) 100%);
 }
 .why-box--green .why-icon {
   background: linear-gradient(135deg, #d1fae5, #a7f3d0);
@@ -388,7 +388,7 @@
 }
 
 .why-box--purple {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(139, 92, 246, 0.03) 100%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(237,233,254,0.6) 100%);
 }
 .why-box--purple .why-icon {
   background: linear-gradient(135deg, #ede9fe, #ddd6fe);
