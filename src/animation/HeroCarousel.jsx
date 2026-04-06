@@ -5,34 +5,40 @@ import "./HeroCarousel.css";
 export default function HeroCarousel({ slides }) {
   const navigate = useNavigate();
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const intervalRef = useRef(null);
 
   useEffect(() => {
-    startAutoPlay();
+    if (!paused) {
+      startAutoPlay();
+    }
     return stopAutoPlay;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index]); // you purposely wanted restart on index change
+  }, [index, paused]);
 
   const startAutoPlay = () => {
     stopAutoPlay();
     intervalRef.current = setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 2700); // slightly slower for nicer transitions
+    }, 2700);
   };
 
   const stopAutoPlay = () => {
     if (intervalRef.current) clearInterval(intervalRef.current);
   };
 
+  const handleTap = () => {
+    setPaused((prev) => !prev);
+  };
+
   return (
     <div
-      className="hero-carousel">
+      className={`hero-carousel${paused ? " hero-carousel--paused" : ""}`}>
 
       <div className="hero-content"
-        onMouseEnter={stopAutoPlay}
-        onMouseLeave={startAutoPlay}
-        onTouchStart={stopAutoPlay}
-        onTouchEnd={startAutoPlay}
+        onMouseEnter={() => { stopAutoPlay(); setPaused(true); }}
+        onMouseLeave={() => { setPaused(false); }}
+        onTouchStart={handleTap}
       >
         <h1 className="hero-heading">
           {slides[index].title}{" "}
