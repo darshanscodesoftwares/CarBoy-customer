@@ -23,7 +23,7 @@ export default function UCI() {
 
           <h1 className="uci-title">Used Car Inspection</h1>
           <p className="uci-subtitle">
-            Comprehensive 150+ point inspection for pre-owned vehicles
+            Comprehensive 200+ point inspection for pre-owned vehicles
           </p>
 
           <button
@@ -42,31 +42,39 @@ export default function UCI() {
         {/* LEFT: Inspection details */}
         <div className="uci-left">
           <h2 className="uci-heading">USED CAR INSPECTION</h2>
-          <p className="uci-tagline">
-            Never judge a car by its appearance
-          </p>
 
-          <p className="uci-text">
-            We offer comprehensive on-site used-car inspections.
-            Over 200+ checkpoints to give you a complete
-            understanding of the vehicle’s condition.
-          </p>
-
-          {/* ===== LISTS ===== */}
+          <h3 className="uci-small-head">Exterior</h3>
           <ul className="uci-list">
-            <li>Exterior & Interior</li>
-            <li>Engine & Transmission</li>
-            <li>Air Conditioning System & Test Drive</li>
-            <li>Brakes, Clutch & Suspension</li>
-            <li>Tyres & Battery</li>
-            <li>Accident, Flood & Structural Damage check</li>
+            <li>Accidental Checks</li>
+            <li>Repaint Checks</li>
+            <li>Rust Formation Checks</li>
+            <li>Under Chassis Checks</li>
+            <li>Flood Checks</li>
+            <li>Chassis condition checks</li>
           </ul>
 
-          <h3 className="uci-small-head">Onboard Diagnostics (OBD)</h3>
+          <h3 className="uci-small-head">Interior</h3>
           <ul className="uci-list">
-            <li>Engine & Electrical Systems</li>
-            <li>Sensors, Actuators & ECM checks</li>
-            <li>ABS, Airbags & More</li>
+            <li>All features &amp; Electricals</li>
+            <li>Ac system</li>
+            <li>Audio system</li>
+            <li>Seats &amp; Upholstery</li>
+            <li>Power windows &amp; Mirrors</li>
+          </ul>
+
+          <h3 className="uci-small-head">OBD/ECM Scanning</h3>
+          <ul className="uci-list">
+            <li>ECM, BCM, ABS, Airbag error detection</li>
+            <li>Hidden system faults</li>
+            <li>Scam detection</li>
+          </ul>
+
+          <h3 className="uci-small-head">Test Drive</h3>
+          <ul className="uci-list">
+            <li>Clutch, Brake &amp; Acceleration</li>
+            <li>Engine, Gearbox &amp; Turbo performance</li>
+            <li>Abnormal noise checking</li>
+            <li>Suspension, Steering &amp; Stability health</li>
           </ul>
 
           <h3 className="uci-small-head">Background Verification</h3>
