@@ -819,11 +819,13 @@
 
   .testimonial-box {
     padding: 24px 20px;
-    min-height: 200px;
+    height: 220px;
+    overflow: hidden;
   }
 
   .testimonial-text {
-    min-height: 96px;
+    height: 120px;
+    overflow: hidden;
   }
 
   .testimonial-box::before {
