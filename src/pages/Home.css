@@ -518,6 +518,16 @@
   transform: scale(1.3);
 }
 
+/* Paused state — pulse the active dot */
+.testimonial-box--paused ~ .testimonial-dots .t-dot.active {
+  animation: tDotPulse 1s ease-in-out infinite;
+}
+
+@keyframes tDotPulse {
+  0%, 100% { transform: scale(1.3); opacity: 1; }
+  50% { transform: scale(1); opacity: 0.5; }
+}
+
 /* -------------------------------------
    CTA BANNER
 ------------------------------------- */

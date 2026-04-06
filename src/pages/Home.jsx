@@ -68,6 +68,7 @@ export default function Home() {
   const [testimonials, setTestimonials] = useState(fallbackTestimonials);
   const [tIndex, setTIndex] = useState(0);
   const tInterval = useRef(null);
+  const [tPaused, setTPaused] = useState(false);
   const [servicePopup, setServicePopup] = useState(null);
 
   const SERVICES_DATA = [
@@ -109,6 +110,17 @@ export default function Home() {
   };
   const stopTRotate = () => {
     if (tInterval.current) clearInterval(tInterval.current);
+  };
+
+  const handleTTap = () => {
+    setTPaused((prev) => {
+      if (prev) {
+        startTRotate();
+      } else {
+        stopTRotate();
+      }
+      return !prev;
+    });
   };
 
   useEffect(() => {
@@ -315,11 +327,10 @@ zero seller influence.
         <h3 className="testimonial-title">What Our Customers Say</h3>
 
         <div
-          className="testimonial-box"
-          onMouseEnter={stopTRotate}
-          onMouseLeave={startTRotate}
-          onTouchStart={stopTRotate}
-          onTouchEnd={startTRotate}
+          className={`testimonial-box${tPaused ? " testimonial-box--paused" : ""}`}
+          onMouseEnter={() => { stopTRotate(); setTPaused(true); }}
+          onMouseLeave={() => { setTPaused(false); startTRotate(); }}
+          onTouchStart={handleTTap}
         >
           <p className="testimonial-text">
             &ldquo;{currentT.quote}&rdquo;
