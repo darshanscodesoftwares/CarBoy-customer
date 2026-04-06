@@ -69,6 +69,7 @@ export default function Home() {
   const [tIndex, setTIndex] = useState(0);
   const tInterval = useRef(null);
   const [tPaused, setTPaused] = useState(false);
+  const tTouchedRef = useRef(false);
   const [servicePopup, setServicePopup] = useState(null);
 
   const SERVICES_DATA = [
@@ -113,6 +114,7 @@ export default function Home() {
   };
 
   const handleTTap = () => {
+    tTouchedRef.current = true;
     setTPaused((prev) => {
       if (prev) {
         startTRotate();
@@ -121,6 +123,7 @@ export default function Home() {
       }
       return !prev;
     });
+    setTimeout(() => { tTouchedRef.current = false; }, 400);
   };
 
   useEffect(() => {
@@ -328,8 +331,8 @@ zero seller influence.
 
         <div
           className={`testimonial-box${tPaused ? " testimonial-box--paused" : ""}`}
-          onMouseEnter={() => { stopTRotate(); setTPaused(true); }}
-          onMouseLeave={() => { setTPaused(false); startTRotate(); }}
+          onMouseEnter={() => { if (!tTouchedRef.current) { stopTRotate(); setTPaused(true); } }}
+          onMouseLeave={() => { if (!tTouchedRef.current) { setTPaused(false); startTRotate(); } }}
           onTouchStart={handleTTap}
         >
           <p className="testimonial-text">
