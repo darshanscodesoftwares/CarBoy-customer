@@ -168,55 +168,27 @@ export default function VSH() {
         {/* LEFT */}
         <div className="vsh-left">
           <h2>VEHICLE SERVICE HISTORY CHECK</h2>
-          <p className="vsh-sub">
-            Know the vehicle's past before making a decision — avoid tampered odometers, hidden accidents, or unpaid loans.
-          </p>
           <p className="vsh-desc">
-            This service does not require physical inspection. Our expert admin team collects verified
-            service history directly from OEMs, dealerships, previous owners, insurance portals,
-            and government records to prepare a complete background report for you.
+            A Service History is a comprehensive record of a vehicle's past maintenance, repairs, and
+            inspections. It serves as a "medical record" for a car, documenting every time it has been
+            serviced by a mechanic or dealership.
           </p>
 
-          <h3>1. Previous Service Records</h3>
+          <h3>Key Components</h3>
           <ul>
-            <li>Last service date</li>
-            <li>Service center name</li>
-            <li>Air Conditioning System &amp; Test Drive</li>
-            <li>Brakes, Clutch &amp; Suspension</li>
-            <li>Tyres &amp; Battery</li>
-            <li>Detection of Major Accidents, Flood Damage &amp; Hidden Repairs</li>
+            <li><strong>Routine Maintenance:</strong> Records of oil changes, filter replacements, and fluid top-ups.</li>
+            <li><strong>Major Repairs:</strong> Details on significant work, such as timing belt changes, brake overhauls, or transmission repairs.</li>
+            <li><strong>Mileage Verification:</strong> Chronological odometer readings that help verify a vehicle's actual usage and prevent tampering.</li>
+            <li><strong>Frequency:</strong> Proof of whether the car was serviced according to the manufacturer's recommended intervals (e.g., every 10,000 km or once a year).</li>
           </ul>
 
-          <h3>2. Onboard Diagnostics (OBD) Scan</h3>
-          <p className="vsh-desc">Advanced diagnostic scan includes:</p>
+          <h3>Why It Matters</h3>
           <ul>
-            <li>Engine &amp; Electrical Systems</li>
-            <li>Sensors, Actuators &amp; ECM</li>
-            <li>ABS, Airbags &amp; More</li>
+            <li><strong>Resale Value:</strong> A "Full Service History" (FSH) significantly increases a car's market value, as it proves the vehicle was well-maintained.</li>
+            <li><strong>Safety &amp; Reliability:</strong> It provides peace of mind that critical safety components have been checked and replaced as needed.</li>
+            <li><strong>Warranty Compliance:</strong> Many manufacturer warranties require proof of regular servicing to remain valid.</li>
+            <li><strong>Transparency:</strong> For buyers, it eliminates guesswork regarding the mechanical health of a used vehicle.</li>
           </ul>
-
-          <h3>3. Background Verification</h3>
-          <ul>
-            <li>Challan / Fine verification</li>
-            <li>Blacklist verification</li>
-            <li>RC, loan, hypothecation status</li>
-            <li>Previous owner details (when available)</li>
-          </ul>
-
-          <div className="vsh-meta-cards">
-            <div className="vsh-meta-item">
-              <span className="vsh-meta-label">Report Preparation Time</span>
-              <span className="vsh-meta-value">12-15 hours</span>
-            </div>
-            <div className="vsh-meta-item">
-              <span className="vsh-meta-label">Data Sources</span>
-              <span className="vsh-meta-value">Dealerships, OEM, Insurance, Govt Portals</span>
-            </div>
-            <div className="vsh-meta-item">
-              <span className="vsh-meta-label">Delivery Method</span>
-              <span className="vsh-meta-value">Email Delivery</span>
-            </div>
-          </div>
         </div>
 
         {/* RIGHT — Booking Form */}
