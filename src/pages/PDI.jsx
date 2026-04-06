@@ -76,19 +76,19 @@ export default function PDI() {
             <li>All dashboard warnings & indicators</li>
           </ul>
 
-          <h3>4. OBD Diagnostic Scan</h3>
+          {/* <h3>4. OBD Diagnostic Scan</h3>
           <ul>
             <li>ECM, BCM, ABS, Airbag error detection</li>
             <li>Live data monitoring</li>
             <li>Hidden system faults</li>
-          </ul>
+          </ul> */}
         </div>
 
         {/* RIGHT: SERVICE DETAILS CARD */}
         <div className="pdi-right">
           <div className="pdi-card">
             <h4>Service Duration:</h4>
-            <p>45-60 mins</p>
+            <p>2hrs</p>
 
             <h4>Report Delivery:</h4>
             <p>Within 24 hours</p>
