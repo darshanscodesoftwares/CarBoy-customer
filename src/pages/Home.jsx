@@ -74,7 +74,7 @@ export default function Home() {
 
   const SERVICES_DATA = [
     { key: "pdi", title: "Pre-Delivery Inspection (PDI)", desc: "Is your brand-new car actually brand-new? Let's confirm the truth together with a true professional factory-standard check.", image: img6, link: "/services/pdi", icon: <HiOutlineShieldCheck />, color: "#0d745e" },
-    { key: "uci", title: "Used-Car Inspection (UCI)", desc: "Know the Car's Condition Before You Pay. Get a 360° deep-dive inspection to avoid costly post-purchase surprises and hidden repairs.", image: img1, link: "/services/uci", icon: <HiOutlineSearchCircle />, color: "#1565c0" },
+    { key: "uci", title: "Used-Car Inspection (UCI)       ", desc: "Know the Car's Condition Before You Pay. Get a 360° deep-dive inspection to avoid costly post-purchase surprises and hidden repairs.", image: img1, link: "/services/uci", icon: <HiOutlineSearchCircle />, color: "#1565c0" },
     { key: "vsh", title: "Vehicle Service History (VSH)", desc: "The Record Gives Confidence. Uncover the car's true past with a verified history of maintenance, mileage, odometer tampering and official service records.", image: img3, link: "/services/vsh", icon: <HiOutlineDocumentText />, color: "#7c3aed" },
     { key: "buc", title: "Buy Used Car (BUC)", desc: "Service coming soon...", image: img2, comingSoon: true, icon: <HiOutlineShoppingCart />, color: "#e65100" },
     { key: "syc", title: "Sell Your Car (SYC)", desc: "Service coming soon...", image: img5, comingSoon: true, icon: <HiOutlineTag />, color: "#c62828" },
