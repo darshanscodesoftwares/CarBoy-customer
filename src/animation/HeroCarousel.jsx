@@ -30,7 +30,9 @@ export default function HeroCarousel({ slides }) {
 
       <div className="hero-content"
         onMouseEnter={stopAutoPlay}
-      onMouseLeave={startAutoPlay}
+        onMouseLeave={startAutoPlay}
+        onTouchStart={stopAutoPlay}
+        onTouchEnd={startAutoPlay}
       >
         <h1 className="hero-heading">
           {slides[index].title}{" "}
