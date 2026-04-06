@@ -7,6 +7,7 @@ export default function HeroCarousel({ slides }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const intervalRef = useRef(null);
+  const touchedRef = useRef(false);
 
   useEffect(() => {
     if (!paused) {
@@ -28,17 +29,20 @@ export default function HeroCarousel({ slides }) {
   };
 
   const handleTap = () => {
+    touchedRef.current = true;
     setPaused((prev) => !prev);
+    setTimeout(() => { touchedRef.current = false; }, 400);
   };
 
   return (
     <div
-      className={`hero-carousel${paused ? " hero-carousel--paused" : ""}`}>
+      className={`hero-carousel${paused ? " hero-carousel--paused" : ""}`}
+      onTouchStart={handleTap}
+    >
 
       <div className="hero-content"
-        onMouseEnter={() => { stopAutoPlay(); setPaused(true); }}
-        onMouseLeave={() => { setPaused(false); }}
-        onTouchStart={handleTap}
+        onMouseEnter={() => { if (!touchedRef.current) { stopAutoPlay(); setPaused(true); } }}
+        onMouseLeave={() => { if (!touchedRef.current) setPaused(false); }}
       >
         <h1 className="hero-heading">
           {slides[index].title}{" "}
