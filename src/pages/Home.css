@@ -824,7 +824,11 @@
   }
 
   .testimonial-text {
-    height: 120px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
@@ -832,11 +836,6 @@
     font-size: 44px;
     top: 12px;
     left: 20px;
-  }
-
-  .testimonial-text {
-    font-size: 14.5px;
-    line-height: 1.65;
   }
 
   .testimonial-person {
