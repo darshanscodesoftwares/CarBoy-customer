@@ -100,12 +100,20 @@ export default function Home() {
   }, []);
 
   // Testimonial auto-rotate
-  useEffect(() => {
+  const startTRotate = () => {
     if (testimonials.length <= 1) return;
+    stopTRotate();
     tInterval.current = setInterval(() => {
       setTIndex((prev) => (prev + 1) % testimonials.length);
     }, 4000);
-    return () => clearInterval(tInterval.current);
+  };
+  const stopTRotate = () => {
+    if (tInterval.current) clearInterval(tInterval.current);
+  };
+
+  useEffect(() => {
+    startTRotate();
+    return stopTRotate;
   }, [testimonials]);
 
   const currentT = testimonials[tIndex] || testimonials[0];
@@ -306,7 +314,13 @@ zero seller influence.
       <section className="testimonials">
         <h3 className="testimonial-title">What Our Customers Say</h3>
 
-        <div className="testimonial-box">
+        <div
+          className="testimonial-box"
+          onMouseEnter={stopTRotate}
+          onMouseLeave={startTRotate}
+          onTouchStart={stopTRotate}
+          onTouchEnd={startTRotate}
+        >
           <p className="testimonial-text">
             &ldquo;{currentT.quote}&rdquo;
           </p>
