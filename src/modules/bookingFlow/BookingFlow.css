@@ -1301,10 +1301,13 @@
 .coupon-input-row {
   display: flex;
   gap: 0.5rem;
+  align-items: center;
+  max-width: 100%;
 }
 
 .coupon-input {
   flex: 1;
+  min-width: 0;
   padding: 0.6rem 0.85rem;
   border: 1.5px solid #e0e0e0;
   border-radius: 8px;
