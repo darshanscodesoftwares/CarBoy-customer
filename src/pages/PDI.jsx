@@ -88,10 +88,10 @@ export default function PDI() {
         <div className="pdi-right">
           <div className="pdi-card">
             <h4>Service Duration:</h4>
-            <p>2hrs</p>
+            <p>60min Approx</p>
 
             <h4>Report Delivery:</h4>
-            <p>Within 24 hours</p>
+            <p>2hrs</p>
 
             <h4>Location:</h4>
             <p>Chennai & Coimbatore</p>
