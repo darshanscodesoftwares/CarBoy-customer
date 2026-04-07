@@ -71,6 +71,8 @@ export default function Home() {
   const [tPaused, setTPaused] = useState(false);
   const tTouchedRef = useRef(false);
   const [servicePopup, setServicePopup] = useState(null);
+  const serviceGridRef = useRef(null);
+  const [showScrollHint, setShowScrollHint] = useState(true);
 
   const SERVICES_DATA = [
     { key: "pdi", title: "Pre-Delivery Inspection (PDI)", desc: "Is your brand-new car actually brand-new? Let's confirm the truth together with a true professional factory-standard check.", image: img6, link: "/services/pdi", icon: <HiOutlineShieldCheck />, color: "#0d745e" },
@@ -162,7 +164,12 @@ export default function Home() {
         <section className="services">
           <h3 className="services-title">Our Services</h3>
 
-          <div className="service-grid">
+          <div className="service-grid-wrap">
+          {showScrollHint && <span className="scroll-hint-arrow"><HiChevronRight /></span>}
+          <div className="service-grid" ref={serviceGridRef} onScroll={() => {
+            const el = serviceGridRef.current;
+            if (el) setShowScrollHint(el.scrollLeft + el.clientWidth < el.scrollWidth - 10);
+          }}>
             {SERVICES_DATA.map((svc) => (
               <div
                 key={svc.key}
@@ -209,6 +216,7 @@ export default function Home() {
               </div>
             ))}
           </div>
+          </div>
         </section>
       </div>
 
@@ -217,13 +225,15 @@ export default function Home() {
         <div className="service-sheet-overlay" onClick={() => setServicePopup(null)}>
           <div className="service-sheet" onClick={(e) => e.stopPropagation()}>
             <div className="service-sheet__handle" />
-            <div className="service-sheet__header">
-              <span className="service-sheet__label">PREVIEW</span>
-              <h3 className="service-sheet__title">{servicePopup.title}</h3>
-              <button className="service-sheet__x" onClick={() => setServicePopup(null)}>✕</button>
+            <div className="service-sheet__body">
+              <div className="service-sheet__header">
+                <span className="service-sheet__label">PREVIEW</span>
+                <h3 className="service-sheet__title">{servicePopup.title}</h3>
+                <button className="service-sheet__x" onClick={() => setServicePopup(null)}>✕</button>
+              </div>
+              <img src={servicePopup.image} alt={servicePopup.title} className="service-sheet__img" />
+              <p className="service-sheet__desc">{servicePopup.desc}</p>
             </div>
-            <img src={servicePopup.image} alt={servicePopup.title} className="service-sheet__img" />
-            <p className="service-sheet__desc">{servicePopup.desc}</p>
             <div className="service-sheet__actions">
               {servicePopup.link && (
                 <button
