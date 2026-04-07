@@ -179,6 +179,8 @@ export default function VSH() {
             <li><strong>Routine Maintenance:</strong> Records of oil changes, filter replacements, and fluid top-ups.</li>
             <li><strong>Major Repairs:</strong> Details on significant work, such as timing belt changes, brake overhauls, or transmission repairs.</li>
             <li><strong>Mileage Verification:</strong> Chronological odometer readings that help verify a vehicle's actual usage and prevent tampering.</li>
+            <li><strong>Accident Repair History:</strong>Gain full visibility into previous structural or body repairs</li>
+            <li><strong>Flooded Record Check:</strong>Do check water damage entries in OEM service records</li>
             <li><strong>Frequency:</strong> Proof of whether the car was serviced according to the manufacturer's recommended intervals (e.g., every 10,000 km or once a year).</li>
           </ul>
 
@@ -189,6 +191,21 @@ export default function VSH() {
             <li><strong>Warranty Compliance:</strong> Many manufacturer warranties require proof of regular servicing to remain valid.</li>
             <li><strong>Transparency:</strong> For buyers, it eliminates guesswork regarding the mechanical health of a used vehicle.</li>
           </ul>
+
+          <div className="vsh-meta-cards">
+            <div className="vsh-meta-item">
+              <span className="vsh-meta-label">Report Preparation Time</span>
+              <span className="vsh-meta-value">12-15 hours</span>
+            </div>
+            {/* <div className="vsh-meta-item">
+              <span className="vsh-meta-label">Data Sources</span>
+              <span className="vsh-meta-value">Dealerships, OEM, Insurance, Govt Portals</span>
+            </div> */}
+            <div className="vsh-meta-item">
+              <span className="vsh-meta-label">Delivery Method</span>
+              <span className="vsh-meta-value">Email Delivery</span>
+            </div>
+          </div>
         </div>
 
         {/* RIGHT — Booking Form */}
