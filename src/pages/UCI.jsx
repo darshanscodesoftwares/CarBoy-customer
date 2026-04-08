@@ -1,7 +1,7 @@
 import "./UCI.css";
 import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaFilePdf, FaDownload } from "react-icons/fa";
 
 import heroImg from "../assets/4309.jpg";
 import img1 from "../assets/1309.jpg";
@@ -9,6 +9,7 @@ import img2 from "../assets/20980.jpg";
 
 export default function UCI() {
   const navigate = useNavigate();
+  const sampleReportUrl = "/sample-reports/uci-sample-report.pdf";
 
   return (
     <>
@@ -107,6 +108,28 @@ export default function UCI() {
           <img src={img1} alt="UCI Side" className="uci-side-img" />
           <img src={img2} alt="UCI Side" className="uci-side-img" />
         </div>
+      </section>
+
+      {/* ===== SAMPLE REPORT ===== */}
+      <section className="uci-sample-report">
+        <div className="uci-sample-report__content">
+          <span className="uci-sample-report__eyebrow">Sample Report</span>
+          <h2>Preview a real UCI report before booking</h2>
+          <p>
+            Download the sample PDF to see the report layout, inspection
+            categories, and the kind of notes customers receive after the check.
+          </p>
+        </div>
+
+        <a
+          className="uci-sample-report__link"
+          href={sampleReportUrl}
+          download="MYCARBOY-UCI-Sample-Report.pdf"
+        >
+          <FaFilePdf size={18} />
+          <span>Download Sample PDF</span>
+          <FaDownload size={16} />
+        </a>
       </section>
 
       {/* ===== FAQ SECTION ===== */}

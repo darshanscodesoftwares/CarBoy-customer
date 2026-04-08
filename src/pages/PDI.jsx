@@ -1,7 +1,7 @@
 import "./PDI.css";
 import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaFilePdf, FaDownload } from "react-icons/fa";
 
 import heroImg from "../assets/16351.jpg";
 import img1 from "../assets/19596.jpg";
@@ -9,6 +9,7 @@ import img2 from "../assets/4309.jpg";
 
 export default function PDI() {
   const navigate = useNavigate();
+  const sampleReportUrl = "/sample-reports/pdi-sample-report.pdf";
 
   return (
     <>
@@ -107,6 +108,28 @@ export default function PDI() {
           <img src={img1} alt="PDI Side" className="pdi-side-img" />
           <img src={img2} alt="PDI Side" className="pdi-side-img" />
         </div>
+      </section>
+
+      {/* -------------------- SAMPLE REPORT -------------------- */}
+      <section className="pdi-sample-report">
+        <div className="pdi-sample-report__content">
+          <span className="pdi-sample-report__eyebrow">Sample Report</span>
+          <h2>See what a completed PDI report looks like</h2>
+          <p>
+            Download the sample PDF to preview the inspection format, checklist
+            details, and how we present findings to customers.
+          </p>
+        </div>
+
+        <a
+          className="pdi-sample-report__link"
+          href={sampleReportUrl}
+          download="MYCARBOY-PDI-Sample-Report.pdf"
+        >
+          <FaFilePdf size={18} />
+          <span>Download Sample PDF</span>
+          <FaDownload size={16} />
+        </a>
       </section>
 
       {/* -------------------- FAQ SECTION -------------------- */}
