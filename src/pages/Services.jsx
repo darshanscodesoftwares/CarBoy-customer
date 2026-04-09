@@ -2,12 +2,15 @@ import TiltedCard from "../animation/TiltedCard";
 import Footer from "../components/Footer";
 import "./Services.css";
 
-import img1 from "../assets/4309.jpg";
+// import img1 from "../assets/4309.jpg";
 import img2 from "../assets/20980.jpg";
-import img3 from "../assets/6496.jpg";
+// import img3 from "../assets/6496.jpg";
 import img4 from "../assets/1309.jpg";
 import img5 from "../assets/16351.jpg";
-import img6 from "../assets/21186.jpg";
+// import img6 from "../assets/21186.jpg";
+import img7 from "../assets/Forbrand-NewCar.jpeg";
+import img8 from "../assets/ForPre-OwnedUsed-Ca.jpeg";
+import img9 from "../assets/ServiceHistory.jpeg";
 
 export default function Services() {
   return (
@@ -18,7 +21,7 @@ export default function Services() {
         <div className="service-grid1">
           <div className="service-card1">
             <TiltedCard
-              imageSrc={img6}
+              imageSrc={img7}
               containerHeight="300px"
               containerWidth="300px"
               imageHeight="300px"
@@ -44,7 +47,7 @@ export default function Services() {
 
           <div className="service-card1">
             <TiltedCard
-              imageSrc={img1}
+              imageSrc={img8}
               containerHeight="300px"
               containerWidth="300px"
               imageHeight="300px"
@@ -71,7 +74,7 @@ export default function Services() {
 
           <div className="service-card1">
             <TiltedCard
-              imageSrc={img3}
+              imageSrc={img9}
               containerHeight="300px"
               containerWidth="300px"
               imageHeight="300px"
