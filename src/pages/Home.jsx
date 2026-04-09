@@ -299,7 +299,7 @@ sellers showcase genuine quality, and set a gold standard of trust for the entir
           WHY CHOOSE MYCARBOY?
       ------------------------------ */}
       <section className="why-section">
-        <h3 className="why-title">Why Choose MYCARBOY?</h3>
+        <h3 className="why-title">Why Choose MYCARBOY Services?</h3>
 
         <div className="why-grid">
           <div className="why-box why-box--blue">
