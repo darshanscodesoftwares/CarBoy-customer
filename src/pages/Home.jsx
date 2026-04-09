@@ -14,6 +14,10 @@ import img3 from "../assets/6496.jpg"
 import img4 from "../assets/1309.jpg"
 import img5 from "../assets/16351.jpg"
 import img6 from "../assets/21186.jpg"
+import img7 from "../assets/Forbrand-NewCar.jpeg"
+import img8 from "../assets/ForPre-OwnedUsed-Ca.jpeg"
+import img9 from "../assets/ServiceHistory.jpeg"
+
 
 const ADMIN_BASE =
   import.meta.env.MODE === "development"
@@ -26,7 +30,7 @@ const fallbackSlides = [
     highlight: "Pre-Delivery Inspection",
     description:
       "Get peace of mind knowing your new vehicle meets the highest standards before taking it home.",
-    image: img6,
+    image: img1,
     serviceType: "PDI",
   },
   {
@@ -34,7 +38,7 @@ const fallbackSlides = [
     highlight: "Used-Car Inspection",
     description:
       "Detect hidden mechanical or electrical issues before buying a used car. Includes full OBD scan and Service History as add-on.",
-    image: img1,
+    image: img3,
     serviceType: "UCI",
   },
   {
@@ -42,7 +46,7 @@ const fallbackSlides = [
     highlight: "Service History",
     description:
       "Access real past service records, mileage verification, and background checks.",
-    image: img3,
+    image: img6,
     serviceType: "VSH",
   },
 ];
@@ -75,9 +79,9 @@ export default function Home() {
   const [showScrollHint, setShowScrollHint] = useState(true);
 
   const SERVICES_DATA = [
-    { key: "pdi", title: "Pre-Delivery Inspection (PDI)", desc: "Is your brand-new car actually brand-new? Let's confirm the truth together with a true professional factory-standard check.", image: img6, link: "/services/pdi", icon: <HiOutlineShieldCheck />, color: "#0d745e" },
-    { key: "uci", title: "Used-Car Inspection (UCI)       ", desc: "Know the Car's Condition Before You Pay. Get a 360° deep-dive inspection to avoid costly post-purchase surprises and hidden repairs.", image: img1, link: "/services/uci", icon: <HiOutlineSearchCircle />, color: "#1565c0" },
-    { key: "vsh", title: "Vehicle Service History (VSH)", desc: "The Record Gives Confidence. Uncover the car's true past with a verified history of maintenance, mileage, odometer tampering and official service records.", image: img3, link: "/services/vsh", icon: <HiOutlineDocumentText />, color: "#7c3aed" },
+    { key: "pdi", title: "Pre-Delivery Inspection (PDI)", desc: "Is your brand-new car actually brand-new? Let's confirm the truth together with a true professional factory-standard check.", image: img7, link: "/services/pdi", icon: <HiOutlineShieldCheck />, color: "#0d745e" },
+    { key: "uci", title: "Used-Car Inspection (UCI)       ", desc: "Know the Car's Condition Before You Pay. Get a 360° deep-dive inspection to avoid costly post-purchase surprises and hidden repairs.", image: img8, link: "/services/uci", icon: <HiOutlineSearchCircle />, color: "#1565c0" },
+    { key: "vsh", title: "Vehicle Service History (VSH)", desc: "The Record Gives Confidence. Uncover the car's true past with a verified history of maintenance, mileage, odometer tampering and official service records.", image: img9, link: "/services/vsh", icon: <HiOutlineDocumentText />, color: "#7c3aed" },
     { key: "buc", title: "Buy Used Car (BUC)", desc: "Service coming soon...", image: img2, comingSoon: true, icon: <HiOutlineShoppingCart />, color: "#e65100" },
     { key: "syc", title: "Sell Your Car (SYC)", desc: "Service coming soon...", image: img5, comingSoon: true, icon: <HiOutlineTag />, color: "#c62828" },
     { key: "b2b", title: "B2B Inspection (B2B)", desc: "Service coming soon...", image: img4, comingSoon: true, icon: <HiOutlineBriefcase />, color: "#37474f" },
