@@ -1,4 +1,5 @@
 import { FaInstagram, FaFacebookF, FaYoutube, FaWhatsapp, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import scodeLogoImg from "../assets/scode_logo1.08c34b3ca986e78af1cd.png";
 import "./Footer.css";
 
 export default function Footer() {
@@ -38,7 +39,16 @@ export default function Footer() {
       </div>
 
       <div className="site-footer__bottom">
-        © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
+        <div className="site-footer__copyright">
+          © {new Date().getFullYear()} MYCARBOY — All Rights Reserved.
+        </div>
+        <div className="site-footer__powered-by">
+          <span>Powered by</span>
+          <a href="https://www.scodesoft.com/" target="_blank" rel="noopener noreferrer" className="site-footer__powered-link">
+            <img src={scodeLogoImg} alt="Scode Software Solutions" className="site-footer__powered-logo" />
+            <span className="powered_by_comp-name">Scode Software Solutions</span>
+          </a>
+        </div>
       </div>
     </footer>
   );
