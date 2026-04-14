@@ -13,6 +13,9 @@ const API_BASE =
     ? "http://localhost:5000/api/admin"
     : "https://api.mycarboy.in/api/admin");
 
+const normalizeSlot = (s) =>
+  (s || "").replace(/\s*[-–—]\s*/g, " – ").replace(/\b(am|pm)\b/gi, (m) => m.toUpperCase()).trim();
+
 export default function StepDateTime({
   scheduledDate,
   scheduledSlot,
@@ -39,9 +42,8 @@ export default function StepDateTime({
     const fetchSlots = async () => {
       setLoadingSlots(true);
       try {
-        const res = await fetch(
-          `${API_BASE}/availability?date=${scheduledDate}&district=${encodeURIComponent(district)}&serviceType=${serviceType}`
-        );
+        const url = `${API_BASE}/availability?date=${scheduledDate}&district=${encodeURIComponent(district)}&serviceType=${serviceType}`;
+        const res = await fetch(url);
         const json = await res.json();
         if (json.success) {
           setSlotData(json.data);
@@ -64,10 +66,20 @@ export default function StepDateTime({
 
   const getSlotStatus = (slotName) => {
     if (!slotData?.slots) return "available"; // fallback if API fails
-    const found = slotData.slots.find((s) => s.slot === slotName);
+    const normalized = normalizeSlot(slotName);
+    const found = slotData.slots.find((s) => normalizeSlot(s.slot) === normalized);
     if (!found) return "available";
     return found.available ? "available" : "full";
   };
+
+  // If the currently selected slot is now unavailable (e.g. restored from
+  // session or taken by another booking), clear it so the user must pick again.
+  useEffect(() => {
+    if (!slotData?.slots || !scheduledSlot) return;
+    if (getSlotStatus(scheduledSlot) === "full") {
+      onSlotChange("");
+    }
+  }, [slotData, scheduledSlot]);
 
   const allFull = slotData?.slots?.every((s) => !s.available);
 
