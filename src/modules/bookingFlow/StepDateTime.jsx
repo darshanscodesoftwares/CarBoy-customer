@@ -106,25 +106,6 @@ export default function StepDateTime({
       </div>
 
       {scheduledDate && (
-        <div style={{ padding: 10, background: "#fffae6", border: "1px solid #f0c674", borderRadius: 6, fontSize: 12, marginBottom: 12, fontFamily: "monospace" }}>
-          <div><strong>🔍 DEBUG</strong></div>
-          <div>District: <b>{district || "EMPTY"}</b></div>
-          <div>Service: <b>{serviceType || "EMPTY"}</b></div>
-          <div>Loading: <b>{loadingSlots ? "yes" : "no"}</b></div>
-          <div>slotData: <b>{slotData ? `loaded (${slotData.slots?.length} slots)` : "null"}</b></div>
-          {slotData?.slots && (
-            <div style={{ marginTop: 4 }}>
-              {slotData.slots.map((s) => (
-                <div key={s.slot}>
-                  {s.slot} → available: {String(s.available)} | remaining: {s.remaining}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {scheduledDate && (
         <div className="book-inspection__field">
           <label>Time Slot *</label>
 
