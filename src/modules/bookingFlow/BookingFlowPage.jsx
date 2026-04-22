@@ -394,13 +394,6 @@ export default function BookingFlowPage() {
         addOnVSHPrice: bookingState.addOnVSH === true ? (bookingState.addOnVSHPrice || 499) : 0,
       };
 
-      console.log("[Booking] Submitting inspection request", {
-        addOnVSH: payload.addOnVSH,
-        addOnVSHPrice: payload.addOnVSHPrice,
-        bookingStateAddOnVSH: bookingState.addOnVSH,
-        bookingStateAddOnVSHPrice: bookingState.addOnVSHPrice,
-      });
-
       try {
         setLoading(true);
         const res = await api.post(
