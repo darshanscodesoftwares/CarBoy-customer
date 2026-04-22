@@ -390,11 +390,16 @@ export default function BookingFlowPage() {
           },
         },
         customerNotes: notesText,
-        ...(bookingState.addOnVSH && {
-          addOnVSH: true,
-          addOnVSHPrice: bookingState.addOnVSHPrice,
-        }),
+        addOnVSH: bookingState.addOnVSH === true,
+        addOnVSHPrice: bookingState.addOnVSH === true ? (bookingState.addOnVSHPrice || 499) : 0,
       };
+
+      console.log("[Booking] Submitting inspection request", {
+        addOnVSH: payload.addOnVSH,
+        addOnVSHPrice: payload.addOnVSHPrice,
+        bookingStateAddOnVSH: bookingState.addOnVSH,
+        bookingStateAddOnVSHPrice: bookingState.addOnVSHPrice,
+      });
 
       try {
         setLoading(true);
