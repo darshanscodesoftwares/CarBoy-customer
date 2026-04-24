@@ -6,16 +6,41 @@ export default function HeroCarousel({ slides }) {
   const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [imagesReady, setImagesReady] = useState(false);
   const intervalRef = useRef(null);
   const touchedRef = useRef(false);
 
+  // Preload every slide image on mount so the carousel doesn't stutter
+  // through partial loads on first open. Auto-advance only starts once
+  // every slide's image is in the browser cache.
   useEffect(() => {
-    if (!paused) {
+    if (!slides?.length) return;
+    let loaded = 0;
+    let cancelled = false;
+    const finish = () => {
+      loaded += 1;
+      if (!cancelled && loaded === slides.length) setImagesReady(true);
+    };
+    slides.forEach((slide) => {
+      if (!slide?.image) {
+        finish();
+        return;
+      }
+      const img = new Image();
+      img.onload = finish;
+      img.onerror = finish; // advance even on error; don't block the UI
+      img.src = slide.image;
+    });
+    return () => { cancelled = true; };
+  }, [slides]);
+
+  useEffect(() => {
+    if (!paused && imagesReady) {
       startAutoPlay();
     }
     return stopAutoPlay;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, paused]);
+  }, [index, paused, imagesReady]);
 
   const startAutoPlay = () => {
     stopAutoPlay();
@@ -44,12 +69,17 @@ export default function HeroCarousel({ slides }) {
         onMouseEnter={() => { if (!touchedRef.current) { stopAutoPlay(); setPaused(true); } }}
         onMouseLeave={() => { if (!touchedRef.current) setPaused(false); }}
       >
-        <h1 className="hero-heading">
-          {slides[index].title}{" "}
-          <span className="hero-highlight">{slides[index].highlight}</span>
-        </h1>
+        {/* key remounts the text block on every slide change so the slide-in
+            animation re-fires — mirrors the image's slide-in-right but from
+            the opposite direction so the two halves feel coordinated. */}
+        <div key={index} className="hero-text slide-in-left">
+          <h1 className="hero-heading">
+            {slides[index].title}{" "}
+            <span className="hero-highlight">{slides[index].highlight}</span>
+          </h1>
 
-        <p className="hero-description">{slides[index].description}</p>
+          <p className="hero-description">{slides[index].description}</p>
+        </div>
 
         <div className="hero-buttons">
           {slides[index].serviceType ? (
