@@ -125,6 +125,10 @@ export default function Signup() {
             <span>Google</span>
           </button>
 
+          {/* Apple Sign-In temporarily hidden — waiting on the Apple
+              Developer account purchase. Uncomment once credentials are
+              set in VITE_APPLE_CLIENT_ID and the backend route is live. */}
+          {/*
           <AppleSignin
             authOptions={{
               clientId: import.meta.env.VITE_APPLE_CLIENT_ID || "com.mycarboy.web",
@@ -146,6 +150,7 @@ export default function Signup() {
               </button>
             )}
           />
+          */}
         </div>
 
         <div className="auth-card__divider">
