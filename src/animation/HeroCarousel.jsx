@@ -101,13 +101,18 @@ export default function HeroCarousel({ slides }) {
       </div>
 
       <div className="hero-image-wrapper" aria-hidden={false}>
-        {/* key changes on index so the img mounts fresh and animation runs */}
+        {/* key changes on index so the img mounts fresh and animation runs.
+            fetchpriority=high tells the browser to prioritize this image
+            above other requests — meaningful on first load when the page
+            has many competing asset downloads. */}
         <img
           key={index}
           src={slides[index].image}
           className="hero-image slide-in-right"
           alt="service"
           draggable={false}
+          fetchpriority={index === 0 ? "high" : "auto"}
+          decoding="async"
         />
       </div>
 
