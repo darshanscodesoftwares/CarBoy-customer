@@ -25,3 +25,5 @@ yarn-error.log*
 .env
 .env.production
 DEV_SUMMARY.md
+
+/dist
