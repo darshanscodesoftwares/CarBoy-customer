@@ -77,6 +77,16 @@
   cursor: not-allowed;
 }
 
+/* Small helper line telling Apple users the button is coming soon.
+   Remove along with this class once Apple Sign-In is re-enabled. */
+.auth-card__apple-note {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.8rem;
+  color: #7a7a7a;
+  text-align: center;
+  line-height: 1.4;
+}
+
 /* Divider */
 .auth-card__divider {
   display: flex;

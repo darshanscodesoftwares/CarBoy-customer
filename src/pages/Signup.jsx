@@ -127,7 +127,8 @@ export default function Signup() {
 
           {/* Apple Sign-In temporarily hidden — waiting on the Apple
               Developer account purchase. Uncomment once credentials are
-              set in VITE_APPLE_CLIENT_ID and the backend route is live. */}
+              set in VITE_APPLE_CLIENT_ID and the backend route is live.
+              Also remove the `auth-card__apple-note` below when re-enabling. */}
           {/*
           <AppleSignin
             authOptions={{
@@ -152,6 +153,10 @@ export default function Signup() {
           />
           */}
         </div>
+
+        <p className="auth-card__apple-note">
+          Apple Sign-In is coming soon — please use email or Google to continue.
+        </p>
 
         <div className="auth-card__divider">
           <span>or</span>
