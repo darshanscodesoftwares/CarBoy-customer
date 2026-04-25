@@ -12,6 +12,39 @@ const CUSTOMER_API_URL =
 
 const GOOGLE_MAPS_LIBRARIES = ["marker"];
 
+const TIME_SLOTS = [
+  "11:00 AM – 01:00 PM",
+  "01:00 PM – 03:00 PM",
+  "03:00 PM – 05:00 PM",
+];
+
+// Min lead time before a slot can be booked. Gives admin/tech time to coordinate.
+const SLOT_LEAD_MINUTES = 180; // 3 hours
+
+function parseSlotStartTime(slot) {
+  const startStr = (slot || "").split(/[–-]/)[0].trim();
+  const match = startStr.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return null;
+  let hh = parseInt(match[1], 10);
+  const mm = parseInt(match[2], 10);
+  const ampm = match[3].toUpperCase();
+  if (ampm === "PM" && hh !== 12) hh += 12;
+  if (ampm === "AM" && hh === 12) hh = 0;
+  return { hh, mm };
+}
+
+function isSlotBookable(slot, dateStr) {
+  if (!slot || !dateStr) return true;
+  const todayStr = new Date().toISOString().split("T")[0];
+  if (dateStr !== todayStr) return true;
+  const parsed = parseSlotStartTime(slot);
+  if (!parsed) return true;
+  const slotStart = new Date();
+  slotStart.setHours(parsed.hh, parsed.mm, 0, 0);
+  const cutoff = new Date(Date.now() + SLOT_LEAD_MINUTES * 60_000);
+  return slotStart > cutoff;
+}
+
 async function geocodeAddress(address) {
   const res = await fetch(
     `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
@@ -77,6 +110,14 @@ export default function BookInspection() {
     setServiceType(urlServiceType);
   }, [urlServiceType]);
 
+  // Clear selected slot if it becomes unbookable (e.g. user picks today and the
+  // previously-selected slot has now passed the lead-time cutoff).
+  useEffect(() => {
+    if (form.scheduledSlot && !isSlotBookable(form.scheduledSlot, form.scheduledDate)) {
+      setForm((prev) => ({ ...prev, scheduledSlot: "" }));
+    }
+  }, [form.scheduledDate, form.scheduledSlot]);
+
   const handleChange = (field) => (event) => {
     const value = field === "customerPhone" ? sanitizePhone(event.target.value) : event.target.value;
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -131,6 +172,9 @@ export default function BookInspection() {
 
     if (!form.scheduledSlot) {
       nextErrors.scheduledSlot = "Time slot is required.";
+    } else if (!isSlotBookable(form.scheduledSlot, form.scheduledDate)) {
+      nextErrors.scheduledSlot =
+        "Selected slot has already started or is too soon. Pick a later slot.";
     }
 
     if (!form.locationAddress.trim()) {
@@ -437,9 +481,14 @@ export default function BookInspection() {
               required
             >
               <option value="">Select a slot</option>
-              <option value="11:00 AM – 01:00 PM">11:00 AM – 01:00 PM</option>
-              <option value="01:00 PM – 03:00 PM">01:00 PM – 03:00 PM</option>
-              <option value="03:00 PM – 05:00 PM">03:00 PM – 05:00 PM</option>
+              {TIME_SLOTS.map((slot) => {
+                const bookable = isSlotBookable(slot, form.scheduledDate);
+                return (
+                  <option key={slot} value={slot} disabled={!bookable}>
+                    {bookable ? slot : `${slot} — Too soon`}
+                  </option>
+                );
+              })}
             </select>
             {errors.scheduledSlot && (
               <span className="book-inspection__error">{errors.scheduledSlot}</span>
