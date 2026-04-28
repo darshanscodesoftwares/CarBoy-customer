@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import api from "../services/api";
 import "./Modal.css";
 
@@ -24,6 +24,10 @@ export default function RescheduleModal({ booking, onClose, onSuccess }) {
     return d;
   }, []);
 
+  const district = booking?.district || booking?.location?.district || "";
+  const serviceType = booking?.serviceType || "";
+  const canCheckAvailability = Boolean(district && serviceType);
+
   const [viewYear, setViewYear] = useState(today.getFullYear());
   const [viewMonth, setViewMonth] = useState(today.getMonth());
   const [selectedDate, setSelectedDate] = useState(null);
@@ -32,6 +36,8 @@ export default function RescheduleModal({ booking, onClose, onSuccess }) {
   const [agreed, setAgreed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [availability, setAvailability] = useState(null);
+  const [loadingAvail, setLoadingAvail] = useState(false);
 
   const monthName = new Date(viewYear, viewMonth).toLocaleString("default", {
     month: "long",
@@ -83,6 +89,55 @@ export default function RescheduleModal({ booking, onClose, onSuccess }) {
     setError("");
   };
 
+  // Fetch availability when date changes (and district + serviceType available)
+  useEffect(() => {
+    if (!selectedDate || !canCheckAvailability) {
+      setAvailability(null);
+      return;
+    }
+
+    let cancelled = false;
+    const dateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, "0")}-${String(selectedDate.getDate()).padStart(2, "0")}`;
+
+    setLoadingAvail(true);
+    api
+      .get("/api/customer/availability", {
+        params: { date: dateStr, district, serviceType },
+      })
+      .then((res) => {
+        if (cancelled) return;
+        setAvailability(res.data?.data || res.data);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setAvailability(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingAvail(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedDate, district, serviceType, canCheckAvailability]);
+
+  // Clear selected slot if it became unavailable after a date change
+  useEffect(() => {
+    if (!availability || !selectedSlot) return;
+    const match = availability.slots?.find((s) => s.slot === selectedSlot);
+    if (match && !match.available) {
+      setSelectedSlot("");
+    }
+  }, [availability, selectedSlot]);
+
+  const slotInfoMap = useMemo(() => {
+    const map = {};
+    (availability?.slots || []).forEach((s) => {
+      map[s.slot] = s;
+    });
+    return map;
+  }, [availability]);
+
   const handleSubmit = async () => {
     if (!selectedDate) {
       setError("Please select a date.");
@@ -90,6 +145,11 @@ export default function RescheduleModal({ booking, onClose, onSuccess }) {
     }
     if (!selectedSlot) {
       setError("Please select a time slot.");
+      return;
+    }
+    const info = slotInfoMap[selectedSlot];
+    if (info && !info.available) {
+      setError("Selected slot is full. Please pick another.");
       return;
     }
     if (!agreed) {
@@ -184,17 +244,35 @@ export default function RescheduleModal({ booking, onClose, onSuccess }) {
 
         {/* Time Slots */}
         <div className="modal__field">
-          <label>Select Time Slot</label>
+          <label>
+            Select Time Slot
+            {loadingAvail && <span style={{ fontWeight: 400, color: "#888", marginLeft: 8 }}>checking availability...</span>}
+          </label>
           <div className="time-slots">
-            {TIME_SLOTS.map((slot) => (
-              <button
-                key={slot}
-                className={`time-slot ${selectedSlot === slot ? "time-slot--selected" : ""}`}
-                onClick={() => { setSelectedSlot(slot); setError(""); }}
-              >
-                {slot}
-              </button>
-            ))}
+            {TIME_SLOTS.map((slot) => {
+              const info = slotInfoMap[slot];
+              const isFull = info && !info.available;
+              const label = info
+                ? info.available
+                  ? `${slot} (${info.remaining} available)`
+                  : `${slot} — Full`
+                : slot;
+              return (
+                <button
+                  key={slot}
+                  type="button"
+                  className={`time-slot ${selectedSlot === slot ? "time-slot--selected" : ""} ${isFull ? "time-slot--full" : ""}`}
+                  onClick={() => {
+                    if (isFull) return;
+                    setSelectedSlot(slot);
+                    setError("");
+                  }}
+                  disabled={isFull}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
