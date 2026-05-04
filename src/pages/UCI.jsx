@@ -139,6 +139,30 @@ export default function UCI() {
         </a>
       </section>
 
+      {/* ===== LOCATIONS (SEO) ===== */}
+      <section
+        aria-label="Service areas"
+        style={{
+          maxWidth: "1100px",
+          margin: "0 auto",
+          padding: "20px 16px",
+          borderTop: "1px solid #eee",
+          fontSize: "12px",
+          lineHeight: 1.6,
+          color: "#888",
+        }}
+      >
+        <h3 style={{ fontSize: "13px", fontWeight: 600, color: "#777", margin: "0 0 8px" }}>
+          Used Car Inspection in Coimbatore &amp; Chennai
+        </h3>
+        <p style={{ margin: "0 0 8px" }}>
+          Mycarboy's used car inspection service in Coimbatore and Chennai uses OBD scanners, paint-thickness gauges, and a 200+ point checklist to expose what a test drive cannot. Buying privately or from a used car dealer in Tamil Nadu? A clean exterior often hides accident history, frame damage, flood damage, or odometer tampering — our car inspection services in Coimbatore and Chennai catch them before you pay.
+        </p>
+        <p style={{ margin: 0 }}>
+          Looking for car inspection in Coimbatore — Saravanampatti, Peelamedu, Avinashi Road, RS Puram, Vadavalli — or the best car inspection service in Chennai across T. Nagar, Anna Nagar, Velachery, OMR, ECR, Tambaram, Porur, or Adyar? Our certified inspector meets you at the seller's location anywhere in either city.
+        </p>
+      </section>
+
       {/* ===== FAQ SECTION ===== */}
       <section className="uci-faq">
         <h2>Frequently Asked Questions</h2>

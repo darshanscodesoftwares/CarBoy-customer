@@ -139,6 +139,30 @@ export default function PDI() {
         </a>
       </section>
 
+      {/* -------------------- LOCATIONS (SEO) -------------------- */}
+      <section
+        aria-label="Service areas"
+        style={{
+          maxWidth: "1100px",
+          margin: "0 auto",
+          padding: "20px 16px",
+          borderTop: "1px solid #eee",
+          fontSize: "12px",
+          lineHeight: 1.6,
+          color: "#888",
+        }}
+      >
+        <h3 style={{ fontSize: "13px", fontWeight: 600, color: "#777", margin: "0 0 8px" }}>
+          Car PDI Service in Coimbatore &amp; Chennai
+        </h3>
+        <p style={{ margin: "0 0 8px" }}>
+          Mycarboy offers a third-party car PDI service in Coimbatore and Chennai for every major brand and dealership. Whether you need a new car PDI service in Coimbatore — Saravanampatti, Peelamedu, Avinashi Road, Trichy Road, RS Puram — or a car PDI in Chennai across T. Nagar, Anna Nagar, Velachery, OMR, Tambaram, Porur, or Adyar, our certified inspector arrives at the dealer's PDI bay before you sign for delivery.
+        </p>
+        <p style={{ margin: 0 }}>
+          Searching for a car PDI service near me, the best car inspection service in Chennai, or a third party PDI inspection in Coimbatore? Mycarboy is independent — we work for the buyer, not the dealer — so every defect, transit damage, or missed feature gets caught when the dealer can still fix it.
+        </p>
+      </section>
+
       {/* -------------------- FAQ SECTION -------------------- */}
       <section className="pdi-faq">
         <h2>Frequently Asked Questions</h2>
