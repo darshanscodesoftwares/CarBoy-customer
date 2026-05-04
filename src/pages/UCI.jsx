@@ -1,5 +1,6 @@
 import "./UCI.css";
 import Footer from "../components/Footer";
+import Seo from "../components/Seo";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaFilePdf, FaDownload } from "react-icons/fa";
 
@@ -13,6 +14,12 @@ export default function UCI() {
 
   return (
     <>
+      <Seo
+        title="Used Car Inspection in Coimbatore & Chennai — 200+ Point Check | Mycarboy"
+        description="Used car inspection service in Coimbatore and Chennai. 200+ checkpoints, OBD scan, accident detection, and background verification before you buy a pre-owned car."
+        keywords="used car inspection service coimbatore, car inspection coimbatore, car inspection services coimbatore, car inspection chennai, usedcar inspection service in chennai, used car inspection service in chennai, best car inspection service in chennai, used cars, used car dealers tamilnadu, car evaluation service, vehicle inspection"
+        path="/services/uci"
+      />
       {/* ===== HERO SECTION ===== */}
       <section className="uci-hero">
         <img src={heroImg} className="uci-hero-img" alt="Used Car Inspection" />

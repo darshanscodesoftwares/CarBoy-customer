@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import Footer from "../components/Footer";
+import Seo from "../components/Seo";
 import "./Home.css";
 
 import TiltedCard from "../animation/TiltedCard"
@@ -141,6 +142,12 @@ export default function Home() {
 
   return (
     <div className="home-page">
+      <Seo
+        title="Mycarboy — Car Inspection & Evaluation Services in Coimbatore & Chennai"
+        description="Mycarboy offers expert car inspection, PDI, used-car evaluation, and vehicle service history checks across Coimbatore and Chennai. 150+ checkpoints, certified inspectors."
+        keywords="Mycarboy, carboy, carboys, carboy.in, mycarboy.in, vehicle inspection, car evaluation service, car inspection services"
+        path="/"
+      />
 
       <section className="hero">
         <HeroCarousel slides={slides} />

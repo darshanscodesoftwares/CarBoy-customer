@@ -1,5 +1,6 @@
 import TiltedCard from "../animation/TiltedCard";
 import Footer from "../components/Footer";
+import Seo from "../components/Seo";
 import "./Services.css";
 
 // import img1 from "../assets/4309.jpg";
@@ -15,6 +16,12 @@ import img9 from "../assets/ServiceHistory.jpeg";
 export default function Services() {
   return (
     <>
+      <Seo
+        title="Car Inspection Services | Mycarboy"
+        description="PDI, UCI, and Vehicle Service History — all the car inspection services Mycarboy offers across Coimbatore and Chennai."
+        keywords="car inspection services, vehicle inspection, car evaluation service, car inspection coimbatore, car inspection chennai"
+        path="/services"
+      />
       <section className="services1">
         <h3 className="services-title1">Our Services</h3>
 

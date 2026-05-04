@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Footer from "../components/Footer";
+import Seo from "../components/Seo";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { useAuth } from "../contexts/AuthContext";
@@ -147,6 +148,12 @@ export default function VSH() {
 
   return (
     <div className="vsh-page">
+      <Seo
+        title="Vehicle Service History Check | Mycarboy"
+        description="Verify a car's full service history before you buy. Mycarboy's VSH service surfaces past repairs, mileage records, and ownership data."
+        keywords="service history check, vehicle service history, vehicle inspection, used car evaluation"
+        path="/services/vsh"
+      />
 
       {/* HERO */}
       <section className="vsh-hero">

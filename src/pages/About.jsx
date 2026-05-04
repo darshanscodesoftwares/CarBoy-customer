@@ -1,9 +1,16 @@
 import "./About.css";
 import Footer from "../components/Footer";
+import Seo from "../components/Seo";
 
 export default function About() {
   return (
     <div className="about-page">
+      <Seo
+        title="About Mycarboy — South India's Trusted Car Inspection Company"
+        description="Mycarboy is South India's growing car certification company, helping buyers make confident decisions through transparent, expert inspections."
+        keywords="Mycarboy, carboy, car inspection company, South India car certification"
+        path="/about"
+      />
 
       {/* ================= HERO SECTION ================= */}
       <section className="about-hero">

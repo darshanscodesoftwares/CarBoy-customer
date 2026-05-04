@@ -1,5 +1,6 @@
 import "./PDI.css";
 import Footer from "../components/Footer";
+import Seo from "../components/Seo";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaFilePdf, FaDownload } from "react-icons/fa";
 
@@ -13,6 +14,12 @@ export default function PDI() {
 
   return (
     <>
+      <Seo
+        title="Car PDI Service in Coimbatore & Chennai — New Car Pre-Delivery Inspection | Mycarboy"
+        description="Third-party car PDI service in Coimbatore and Chennai. 150+ checkpoint new car pre-delivery inspection covering engine, exterior, electrical, and cosmetic — before you take delivery."
+        keywords="car pdi coimbatore, car pdi service in coimbatore, new car pdi service coimbatore, third party pdi inspection in coimbatore, car pdi service near me, new car pdi service near me, car pdi in chennai, new car pdi service in chennai, third party pdi inspection in chennai, best car inspection service in chennai, vehicle inspection"
+        path="/services/pdi"
+      />
       {/* ===== HERO SECTION ===== */}
       <section className="pdi-hero">
         <img src={heroImg} className="pdi-hero-img" alt="Used Car Inspection" />

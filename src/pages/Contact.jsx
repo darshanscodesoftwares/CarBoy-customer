@@ -4,6 +4,7 @@ import { FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import api from "../services/api";
 import { sanitizePhone, isValidIndianPhone } from "../utils/phoneValidation";
 import Footer from "../components/Footer";
+import Seo from "../components/Seo";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
@@ -46,6 +47,12 @@ export default function Contact() {
 
   return (
     <div className="contact-page">
+      <Seo
+        title="Contact Mycarboy — Book a Car Inspection"
+        description="Reach out to Mycarboy to book a car inspection in Coimbatore or Chennai. Phone, email, and online booking available."
+        keywords="Mycarboy contact, book car inspection, car inspection coimbatore, car inspection chennai"
+        path="/contact"
+      />
 
       {/* ================= HERO / HEADER ================= */}
       <section className="contact-hero">
