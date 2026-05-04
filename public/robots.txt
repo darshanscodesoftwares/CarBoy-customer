@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /profile
+Disallow: /booking-success
+Disallow: /verify-email
+Disallow: /signup
+Disallow: /login
+
+Sitemap: https://mycarboy.in/sitemap.xml
