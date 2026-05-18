@@ -115,13 +115,13 @@ export default function Profile() {
     }
   };
 
+  const CANCELLED_STATUSES = ["CANCELLED", "REFUNDED", "CANCELLATION_REQUESTED"];
   const canCancel = (status, serviceType) =>
-    serviceType === "VSH"
-      ? status === "PAID"
-      : ["FORWARDED", "RESCHEDULED", "RESCHEDULE_REQUESTED", "PAID", "PARTIALLY_PAID"].includes(status);
+    !CANCELLED_STATUSES.includes(status) &&
+    (serviceType === "VSH" ? status === "PAID" : true);
   const RESCHEDULE_LOCKED_JOB_STATUSES = ["reached", "in_inspection", "inspection_completed", "completed", "report_sent"];
   const canReschedule = (status, serviceType) =>
-    serviceType !== "VSH" && ["FORWARDED", "PAID", "PARTIALLY_PAID"].includes(status);
+    serviceType !== "VSH" && ["FORWARDED", "PAID", "PARTIALLY_PAID", "EXPERT_ASSIGNED", "RESCHEDULED", "RESCHEDULE_REQUESTED"].includes(status);
   const isRescheduleLocked = (jobStatus) =>
     !!jobStatus && RESCHEDULE_LOCKED_JOB_STATUSES.includes(jobStatus);
 
