@@ -119,8 +119,11 @@ export default function Profile() {
     serviceType === "VSH"
       ? status === "PAID"
       : ["FORWARDED", "RESCHEDULED", "RESCHEDULE_REQUESTED", "PAID", "PARTIALLY_PAID"].includes(status);
+  const RESCHEDULE_LOCKED_JOB_STATUSES = ["reached", "in_inspection", "inspection_completed", "completed", "report_sent"];
   const canReschedule = (status, serviceType) =>
     serviceType !== "VSH" && ["FORWARDED", "PAID", "PARTIALLY_PAID"].includes(status);
+  const isRescheduleLocked = (jobStatus) =>
+    !!jobStatus && RESCHEDULE_LOCKED_JOB_STATUSES.includes(jobStatus);
 
   return (
     <div className="profile-page">
@@ -381,7 +384,10 @@ export default function Profile() {
                       {canReschedule(effectiveStatus, b.serviceType) && (
                         <button
                           className="btn btn--outline-primary btn--sm"
-                          onClick={() => setRescheduleTarget(b)}
+                          disabled={isRescheduleLocked(b.jobStatus)}
+                          title={isRescheduleLocked(b.jobStatus) ? "Reschedule is not available after the inspection expert has arrived" : undefined}
+                          onClick={() => !isRescheduleLocked(b.jobStatus) && setRescheduleTarget(b)}
+                          style={isRescheduleLocked(b.jobStatus) ? { opacity: 0.45, cursor: "not-allowed" } : undefined}
                         >
                           Reschedule
                         </button>
