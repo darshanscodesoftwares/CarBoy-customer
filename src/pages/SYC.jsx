@@ -1,9 +1,9 @@
-import { useState, useEffect, useCallback, useContext } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { useJsApiLoader, GoogleMap, AdvancedMarker } from "@react-google-maps/api";
+import { useJsApiLoader, GoogleMap, Marker } from "@react-google-maps/api";
 import api from "../services/api";
-import useVehicleMaster from "../hooks/useVehicleMaster";
-import { AuthContext } from "../contexts/AuthContext";
+import { useVehicleMaster } from "../hooks/useVehicleMaster";
+import { useAuth } from "../contexts/AuthContext";
 import styles from "./SYC.module.css";
 
 const CITY_CENTERS = {
@@ -14,7 +14,7 @@ const CITY_CENTERS = {
 
 const SYC = () => {
   const navigate = useNavigate();
-  const { user } = useContext(AuthContext);
+  const { user } = useAuth();
   const { brands, models, getYearOptions, fetchModels } = useVehicleMaster();
 
   const [formData, setFormData] = useState({
@@ -148,12 +148,13 @@ const SYC = () => {
     try {
       const brandName = formData.brandId === "other"
         ? formData.customBrand.trim()
-        : brands.find((b) => b._id === formData.brandId)?.name || "";
+        : brands.find((b) => b.id === formData.brandId)?.name || "";
       const modelName = formData.modelId === "other"
         ? formData.customModel.trim()
-        : models.find((m) => m._id === formData.modelId)?.name || formData.customModel.trim();
+        : models.find((m) => m.id === formData.modelId)?.name || formData.customModel.trim();
 
       await api.post("/api/customer/enquiry", {
+        type: "SYC",
         fullName: formData.fullName.trim(),
         phone: formData.phone,
         email: formData.email.trim(),
@@ -268,7 +269,7 @@ const SYC = () => {
                 <select name="brandId" value={formData.brandId} onChange={handleBrandChange} required={!formData.customBrand}>
                   <option value="">Select a brand</option>
                   {brands.map((brand) => (
-                    <option key={brand._id} value={brand._id}>
+                    <option key={brand.id} value={brand.id}>
                       {brand.name}
                     </option>
                   ))}
@@ -292,7 +293,7 @@ const SYC = () => {
                     <select name="modelId" value={formData.modelId} onChange={handleModelChange} required={!formData.customModel}>
                       <option value="">Select model</option>
                       {models.map((model) => (
-                        <option key={model._id} value={model._id}>
+                        <option key={model.id} value={model.id}>
                           {model.name}
                         </option>
                       ))}
@@ -348,12 +349,9 @@ const SYC = () => {
                     zoom={10}
                     center={markerLocation}
                     mapContainerClassName={styles.map}
-                    options={{
-                      mapId: import.meta.env.VITE_GOOGLE_MAPS_MAP_ID,
-                      gestureHandling: "greedy",
-                    }}
+                    options={{ gestureHandling: "greedy" }}
                   >
-                    <AdvancedMarker
+                    <Marker
                       position={markerLocation}
                       draggable={true}
                       onDragEnd={handleMarkerDragEnd}
