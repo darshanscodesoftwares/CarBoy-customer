@@ -115,12 +115,15 @@ export default function Profile() {
     }
   };
 
+  const CANCELLED_STATUSES = ["CANCELLED", "REFUNDED", "CANCELLATION_REQUESTED"];
   const canCancel = (status, serviceType) =>
-    serviceType === "VSH"
-      ? status === "PAID"
-      : ["FORWARDED", "RESCHEDULED", "RESCHEDULE_REQUESTED", "PAID", "PARTIALLY_PAID"].includes(status);
+    !CANCELLED_STATUSES.includes(status) &&
+    (serviceType === "VSH" ? status === "PAID" : true);
+  const RESCHEDULE_LOCKED_JOB_STATUSES = ["reached", "in_inspection", "inspection_completed", "completed", "report_sent"];
   const canReschedule = (status, serviceType) =>
-    serviceType !== "VSH" && ["FORWARDED", "PAID", "PARTIALLY_PAID"].includes(status);
+    serviceType !== "VSH" && ["FORWARDED", "PAID", "PARTIALLY_PAID", "EXPERT_ASSIGNED", "RESCHEDULED", "RESCHEDULE_REQUESTED"].includes(status);
+  const isRescheduleLocked = (jobStatus) =>
+    !!jobStatus && RESCHEDULE_LOCKED_JOB_STATUSES.includes(jobStatus);
 
   return (
     <div className="profile-page">
@@ -245,6 +248,21 @@ export default function Profile() {
                     badgeClass = "badge--report-ready";
                     statusMsg = null;
                   }
+                }
+
+                // Live job status overrides — show real-time IE progress
+                const JOB_STATUS_BADGE = {
+                  traveling:            { badge: "Expert On The Way",   badgeClass: "badge--traveling" },
+                  reached:              { badge: "Expert Arrived",       badgeClass: "badge--reached" },
+                  in_inspection:        { badge: "Inspection In Progress", badgeClass: "badge--in-inspection" },
+                  inspection_completed: { badge: "Inspection Completed", badgeClass: "badge--completed" },
+                  completed:            { badge: "Inspection Completed", badgeClass: "badge--completed" },
+                  report_sent:          { badge: "Report Ready",         badgeClass: "badge--report-ready" },
+                };
+                if (b.jobStatus && JOB_STATUS_BADGE[b.jobStatus]) {
+                  badge = JOB_STATUS_BADGE[b.jobStatus].badge;
+                  badgeClass = JOB_STATUS_BADGE[b.jobStatus].badgeClass;
+                  statusMsg = null;
                 }
               }
 
@@ -381,7 +399,10 @@ export default function Profile() {
                       {canReschedule(effectiveStatus, b.serviceType) && (
                         <button
                           className="btn btn--outline-primary btn--sm"
-                          onClick={() => setRescheduleTarget(b)}
+                          disabled={isRescheduleLocked(b.jobStatus)}
+                          title={isRescheduleLocked(b.jobStatus) ? "Reschedule is not available after the inspection expert has arrived" : undefined}
+                          onClick={() => !isRescheduleLocked(b.jobStatus) && setRescheduleTarget(b)}
+                          style={isRescheduleLocked(b.jobStatus) ? { opacity: 0.45, cursor: "not-allowed" } : undefined}
                         >
                           Reschedule
                         </button>
