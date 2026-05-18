@@ -115,18 +115,6 @@ const SYC = () => {
     setFormData((prev) => ({ ...prev, modelId: e.target.value, customModel: "" }));
   };
 
-  const buildMessage = () => {
-    const vehicleLabel = formData.brandId
-      ? `${brands.find((b) => b._id === formData.brandId)?.name || ""} ${
-          formData.modelId ? models.find((m) => m._id === formData.modelId)?.name : formData.customModel
-        } (${formData.year})`
-      : `${formData.customBrand} ${formData.customModel} (${formData.year})`;
-
-    return `SYC Enquiry | Email: ${formData.email} | City: ${formData.city} | Vehicle: ${vehicleLabel} | Notes: ${
-      formData.notes || "—"
-    }`;
-  };
-
   const validateForm = () => {
     if (!formData.fullName.trim()) return "Full name is required";
     if (!formData.phone || formData.phone.length !== 10 || !/^[6-9]\d{9}$/.test(formData.phone)) {
@@ -158,11 +146,22 @@ const SYC = () => {
 
     setIsLoading(true);
     try {
+      const brandName = formData.brandId === "other"
+        ? formData.customBrand.trim()
+        : brands.find((b) => b._id === formData.brandId)?.name || "";
+      const modelName = formData.modelId === "other"
+        ? formData.customModel.trim()
+        : models.find((m) => m._id === formData.modelId)?.name || formData.customModel.trim();
+
       await api.post("/api/customer/enquiry", {
-        name: formData.fullName.trim(),
+        fullName: formData.fullName.trim(),
         phone: formData.phone,
+        email: formData.email.trim(),
         address: resolvedAddress,
-        message: buildMessage(),
+        city: formData.city,
+        location: { lat: markerLocation.lat, lng: markerLocation.lng },
+        vehicle: { brand: brandName, model: modelName, year: formData.year },
+        notes: formData.notes.trim(),
       });
       setSubmitSuccess(true);
       setFormData({
