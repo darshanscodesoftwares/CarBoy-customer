@@ -249,6 +249,21 @@ export default function Profile() {
                     statusMsg = null;
                   }
                 }
+
+                // Live job status overrides — show real-time IE progress
+                const JOB_STATUS_BADGE = {
+                  traveling:            { badge: "Expert On The Way",   badgeClass: "badge--traveling" },
+                  reached:              { badge: "Expert Arrived",       badgeClass: "badge--reached" },
+                  in_inspection:        { badge: "Inspection In Progress", badgeClass: "badge--in-inspection" },
+                  inspection_completed: { badge: "Inspection Completed", badgeClass: "badge--completed" },
+                  completed:            { badge: "Inspection Completed", badgeClass: "badge--completed" },
+                  report_sent:          { badge: "Report Ready",         badgeClass: "badge--report-ready" },
+                };
+                if (b.jobStatus && JOB_STATUS_BADGE[b.jobStatus]) {
+                  badge = JOB_STATUS_BADGE[b.jobStatus].badge;
+                  badgeClass = JOB_STATUS_BADGE[b.jobStatus].badgeClass;
+                  statusMsg = null;
+                }
               }
 
               return (
