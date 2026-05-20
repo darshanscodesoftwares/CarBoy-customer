@@ -120,7 +120,6 @@ export default function StepPayment({
               <strong>₹{fullPrice.toLocaleString("en-IN")}</strong>
             </div>
           )}
-        <p style={{ fontSize: 11, color: "#6b7280", marginTop: 4, marginBottom: 0 }}>* All prices are inclusive of GST</p>
         </div>
 
         <div className="booking-flow__summary-section">
