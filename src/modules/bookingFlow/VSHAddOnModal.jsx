@@ -1,6 +1,6 @@
 import "./BookingFlow.css";
 
-const ADDON_PRICE = 499;
+const ADDON_PRICE = 588;
 
 export default function VSHAddOnModal({ onAccept, onDecline }) {
   return (

@@ -110,7 +110,7 @@ export default function BookingFlowPage() {
 
   const handleAddOnAccept = () => {
     updateBooking("addOnVSH", true);
-    updateBooking("addOnVSHPrice", 499);
+    updateBooking("addOnVSHPrice", 588);
     setShowAddOnModal(false);
     setAddOnModalShown(true);
   };
@@ -391,7 +391,7 @@ export default function BookingFlowPage() {
         },
         customerNotes: notesText,
         addOnVSH: bookingState.addOnVSH === true,
-        addOnVSHPrice: bookingState.addOnVSH === true ? (bookingState.addOnVSHPrice || 499) : 0,
+        addOnVSHPrice: bookingState.addOnVSH === true ? (bookingState.addOnVSHPrice || 588) : 0,
       };
 
       try {
@@ -476,7 +476,7 @@ export default function BookingFlowPage() {
             addOnVSHPrice={bookingState.addOnVSHPrice}
             onAddOnToggle={(active) => {
               updateBooking("addOnVSH", active);
-              updateBooking("addOnVSHPrice", active ? 499 : 0);
+              updateBooking("addOnVSHPrice", active ? 588 : 0);
             }}
           />
         )}
@@ -515,7 +515,7 @@ export default function BookingFlowPage() {
             addOnVSHPrice={bookingState.addOnVSHPrice}
             onAddOnToggle={(active) => {
               updateBooking("addOnVSH", active);
-              updateBooking("addOnVSHPrice", active ? 499 : 0);
+              updateBooking("addOnVSHPrice", active ? 588 : 0);
             }}
             onSubmit={handleSubmit}
             loading={loading}
