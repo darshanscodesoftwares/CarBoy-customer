@@ -183,7 +183,7 @@ export default function StepPayment({
                 <div className="addon-toggle__inactive">
                   <div className="addon-toggle__inactive-info">
                     <p className="addon-toggle__name">Car Service History</p>
-                    <p className="addon-toggle__desc">Add a verified history report — ₹499</p>
+                    <p className="addon-toggle__desc">Add a verified history report — ₹588</p>
                   </div>
                   <button className="addon-toggle__add-btn" onClick={() => onAddOnToggle(true)}>
                     + Add
