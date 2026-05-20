@@ -95,6 +95,7 @@ export default function PaymentModal({
               </div>
             )}
           </div>
+          <p style={{ fontSize: 11, color: "#6b7280", marginTop: 6 }}>* All prices are inclusive of GST</p>
 
           {error && (
             <div className="payment-modal__error">
