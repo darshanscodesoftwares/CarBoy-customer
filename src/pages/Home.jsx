@@ -430,30 +430,46 @@ zero seller influence.
       {videoTestimonials.length > 0 && (
         <section className="video-testimonials">
           <h3 className="vt-heading">What They're Saying</h3>
-          <div className="vt-player-wrap">
-            {playingVideo ? (
-              <video
-                ref={videoRef}
-                className="vt-video"
-                src={buildVideoUrl(currentV?.videoUrl)}
-                autoPlay
-                controls
-                onEnded={handleVideoEnded}
-              />
-            ) : (
-              <div className="vt-thumb-wrap" onClick={handleVideoPlay}>
-                {currentV?.thumbnailUrl ? (
-                  <img src={buildVideoUrl(currentV.thumbnailUrl)} alt={currentV.name} className="vt-thumb" />
-                ) : (
-                  <div className="vt-thumb-placeholder" />
-                )}
-                <div className="vt-play-btn">
-                  <svg viewBox="0 0 24 24" fill="white" width="52" height="52">
-                    <circle cx="12" cy="12" r="12" fill="rgba(0,0,0,0.45)" />
-                    <polygon points="9.5,7 18,12 9.5,17" fill="white" />
-                  </svg>
+          <div className="vt-nav">
+            {videoTestimonials.length > 1 && (
+              <button className="vt-arrow" onClick={() => goToVideo((vIndex - 1 + videoTestimonials.length) % videoTestimonials.length)} aria-label="Previous">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+            )}
+            <div className="vt-player-wrap">
+              {playingVideo ? (
+                <video
+                  ref={videoRef}
+                  className="vt-video"
+                  src={buildVideoUrl(currentV?.videoUrl)}
+                  autoPlay
+                  controls
+                  onEnded={handleVideoEnded}
+                />
+              ) : (
+                <div className="vt-thumb-wrap" onClick={handleVideoPlay}>
+                  {currentV?.thumbnailUrl ? (
+                    <img src={buildVideoUrl(currentV.thumbnailUrl)} alt={currentV.name} className="vt-thumb" />
+                  ) : (
+                    <div className="vt-thumb-placeholder" />
+                  )}
+                  <div className="vt-play-btn">
+                    <svg viewBox="0 0 24 24" fill="white" width="52" height="52">
+                      <circle cx="12" cy="12" r="12" fill="rgba(0,0,0,0.45)" />
+                      <polygon points="9.5,7 18,12 9.5,17" fill="white" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
+              )}
+            </div>
+            {videoTestimonials.length > 1 && (
+              <button className="vt-arrow" onClick={() => goToVideo((vIndex + 1) % videoTestimonials.length)} aria-label="Next">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
             )}
           </div>
 

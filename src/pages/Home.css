@@ -567,7 +567,7 @@
    VIDEO TESTIMONIALS
 ------------------------------------- */
 .video-testimonials {
-  background: linear-gradient(170deg, #0a1a14 0%, #0f2920 50%, #0a1a14 100%);
+  background: linear-gradient(170deg, #1a2e24 0%, #223b2e 50%, #1a2e24 100%);
   padding: 48px 24px 40px;
   display: flex;
   flex-direction: column;
@@ -585,7 +585,7 @@
   transform: translate(-50%, -50%);
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(13,116,94,0.12) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(13,116,94,0.1) 0%, transparent 65%);
   pointer-events: none;
 }
 
@@ -690,6 +690,34 @@
   font-style: italic;
   margin: 8px 0 0;
 }
+
+/* Arrow nav */
+.vt-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.vt-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  color: rgba(255,255,255,0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  flex-shrink: 0;
+}
+.vt-arrow:hover { background: rgba(255,255,255,0.16); color: #fff; transform: scale(1.08); }
+.vt-arrow:disabled { opacity: 0.25; cursor: default; transform: none; }
+.vt-arrow svg { display: block; }
 
 .vt-thumbs {
   display: flex;
