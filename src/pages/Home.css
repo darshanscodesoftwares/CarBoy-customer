@@ -740,7 +740,9 @@
 ------------------------------------- */
 .cta-banner-wrap {
   background: #fff;
-  padding: 0 24px;
+  padding: 60px 24px 60px;
+  margin-top: -1px;
+  margin-bottom: -1px;
 }
 
 .cta-banner {
@@ -750,7 +752,7 @@
   color: white;
   border-radius: 18px;
   max-width: 1100px;
-  margin: 60px auto 40px;
+  margin: 0 auto;
   box-shadow:
     0 6px 24px rgba(13, 116, 94, 0.22),
     0 2px 8px rgba(0, 0, 0, 0.06);
