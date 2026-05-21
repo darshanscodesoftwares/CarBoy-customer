@@ -502,6 +502,7 @@ zero seller influence.
       {/* ------------------------------
           READY TO INSPECT CTA
       ------------------------------ */}
+      <div className="cta-banner-wrap">
       <section className="cta-banner">
         <h2>Ready to Inspect Your Car?</h2>
         <p>
@@ -514,7 +515,7 @@ zero seller influence.
           Book Your Inspection Now →
         </button>
       </section>
-
+      </div>
 
       <Footer />
 

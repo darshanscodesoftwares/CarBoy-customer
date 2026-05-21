@@ -738,6 +738,11 @@
 /* -------------------------------------
    CTA BANNER
 ------------------------------------- */
+.cta-banner-wrap {
+  background: #fff;
+  padding: 0 24px;
+}
+
 .cta-banner {
   background: linear-gradient(135deg, #0d745e, #2aa588);
   padding: 56px 24px;
