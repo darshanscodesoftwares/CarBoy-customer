@@ -429,6 +429,7 @@ zero seller influence.
       ------------------------------ */}
       {videoTestimonials.length > 0 && (
         <section className="video-testimonials">
+          <h3 className="vt-heading">What They're Saying</h3>
           <div className="vt-player-wrap">
             {playingVideo ? (
               <video
