@@ -1662,7 +1662,7 @@
   margin: 0 0 18px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 11px;
 }
 
 .addon-modal__benefit-item {
@@ -1729,6 +1729,11 @@
 
 .addon-modal__reg-field {
   margin: 0 26px 20px;
+  background: rgba(13, 116, 94, 0.06);
+  border: 1px solid rgba(13, 116, 94, 0.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  backdrop-filter: blur(4px);
 }
 
 .addon-modal__reg-label {
