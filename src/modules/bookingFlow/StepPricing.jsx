@@ -83,6 +83,7 @@ export default function StepPricing({
           </div>
         )}
 
+        <p style={{ fontSize: 11, color: "#6b7280", margin: "4px 0 0" }}>* All prices are inclusive of GST</p>
         <p className="booking-flow__pricing-note">
           * Confirm car availability with seller and inform about our inspection, before scheduling inspection to avoid last minute confusions.
         </p>
