@@ -54,6 +54,7 @@ export default function BookingFlowPage() {
       coordinates: { lat: null, lng: null },
       addOnVSH: false,
       addOnVSHPrice: 0,
+      addOnVSHRegNo: "",
     };
     const saved = sessionStorage.getItem("booking_progress");
     if (saved) {
@@ -108,9 +109,10 @@ export default function BookingFlowPage() {
     }
   }, [currentStep, serviceType, addOnModalShown]);
 
-  const handleAddOnAccept = () => {
+  const handleAddOnAccept = (regNo = "") => {
     updateBooking("addOnVSH", true);
     updateBooking("addOnVSHPrice", 588);
+    updateBooking("addOnVSHRegNo", regNo);
     setShowAddOnModal(false);
     setAddOnModalShown(true);
   };
@@ -118,6 +120,7 @@ export default function BookingFlowPage() {
   const handleAddOnDecline = () => {
     updateBooking("addOnVSH", false);
     updateBooking("addOnVSHPrice", 0);
+    updateBooking("addOnVSHRegNo", "");
     setShowAddOnModal(false);
     setAddOnModalShown(true);
   };
@@ -392,6 +395,7 @@ export default function BookingFlowPage() {
         customerNotes: notesText,
         addOnVSH: bookingState.addOnVSH === true,
         addOnVSHPrice: bookingState.addOnVSH === true ? (bookingState.addOnVSHPrice || 588) : 0,
+        addOnVSHRegNo: bookingState.addOnVSH === true ? (bookingState.addOnVSHRegNo || "") : "",
       };
 
       try {
@@ -474,10 +478,13 @@ export default function BookingFlowPage() {
             selectedModel={selectedModel}
             addOnVSH={bookingState.addOnVSH}
             addOnVSHPrice={bookingState.addOnVSHPrice}
+            addOnVSHRegNo={bookingState.addOnVSHRegNo}
             onAddOnToggle={(active) => {
               updateBooking("addOnVSH", active);
               updateBooking("addOnVSHPrice", active ? 588 : 0);
+              if (!active) updateBooking("addOnVSHRegNo", "");
             }}
+            onVSHRegNoChange={(val) => updateBooking("addOnVSHRegNo", val)}
           />
         )}
 

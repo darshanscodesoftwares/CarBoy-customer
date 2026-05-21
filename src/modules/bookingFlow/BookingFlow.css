@@ -1712,6 +1712,39 @@
   background: #0a5f4c;
 }
 
+.addon-modal__reg-field {
+  margin-top: 14px;
+}
+
+.addon-modal__reg-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.addon-modal__reg-optional {
+  font-weight: 400;
+  color: #9CA3AF;
+  font-size: 12px;
+}
+
+.addon-modal__reg-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  letter-spacing: 0.05em;
+}
+
+.addon-modal__reg-input:focus {
+  border-color: #0d745e;
+}
+
 /* Add-on rows in pricing/summary */
 .booking-flow__pricing-row--addon-header .booking-flow__pricing-label {
   font-weight: 600;
