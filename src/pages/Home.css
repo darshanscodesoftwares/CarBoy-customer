@@ -568,11 +568,11 @@
 ------------------------------------- */
 .video-testimonials {
   background: linear-gradient(170deg, #0a1a14 0%, #0f2920 50%, #0a1a14 100%);
-  padding: 72px 24px 64px;
+  padding: 48px 24px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 18px;
   position: relative;
   overflow: hidden;
 }
@@ -590,20 +590,21 @@
 }
 
 .vt-heading {
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: 1.3rem;
+  font-weight: 700;
   color: #fff;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin: 0;
   position: relative;
   z-index: 1;
+  opacity: 0.85;
 }
 
 .vt-player-wrap {
   width: 100%;
-  max-width: 720px;
+  max-width: 520px;
   aspect-ratio: 16/9;
-  border-radius: 20px;
+  border-radius: 16px;
   overflow: hidden;
   background: #000;
   position: relative;
@@ -669,10 +670,10 @@
 
 .vt-name {
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 700;
-  margin: 0 0 4px;
-  letter-spacing: -0.02em;
+  margin: 0 0 3px;
+  letter-spacing: -0.01em;
 }
 
 .vt-location {
