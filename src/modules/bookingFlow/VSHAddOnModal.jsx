@@ -1,13 +1,14 @@
 import { useState } from "react";
+import { LuClipboardList, LuBell, LuClock, LuMail } from "react-icons/lu";
 import "./BookingFlow.css";
 
 const ADDON_PRICE = 588;
 
 const BENEFITS = [
-  { icon: "📋", text: "Complete service & repair history in one place" },
-  { icon: "🔔", text: "We notify you before purchase if cost differs by brand" },
-  { icon: "⏱️", text: "Delivered within 15 hours" },
-  { icon: "📧", text: "Sent to your email with the inspection report" },
+  { icon: LuClipboardList, text: "Complete service & repair history in one place" },
+  { icon: LuBell,          text: "We notify you before purchase if cost differs by brand" },
+  { icon: LuClock,         text: "Delivered within 15 hours" },
+  { icon: LuMail,          text: "Sent to your email with the inspection report" },
 ];
 
 export default function VSHAddOnModal({ onAccept, onDecline }) {
@@ -34,7 +35,7 @@ export default function VSHAddOnModal({ onAccept, onDecline }) {
         <ul className="addon-modal__benefits">
           {BENEFITS.map((b, i) => (
             <li key={i} className="addon-modal__benefit-item">
-              <span className="addon-modal__benefit-icon">{b.icon}</span>
+              <b.icon className="addon-modal__benefit-icon" size={15} />
               <span className="addon-modal__benefit-text">{b.text}</span>
             </li>
           ))}
