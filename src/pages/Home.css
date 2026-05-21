@@ -532,6 +532,109 @@
 }
 
 /* -------------------------------------
+   VIDEO TESTIMONIALS
+------------------------------------- */
+.video-testimonials {
+  background: #111;
+  padding: 48px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.vt-player-wrap {
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 16/9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  position: relative;
+}
+
+.vt-thumb-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+}
+
+.vt-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vt-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #2C5F5F;
+}
+
+.vt-play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.2);
+  transition: background 0.2s;
+}
+.vt-thumb-wrap:hover .vt-play-btn { background: rgba(0,0,0,0.35); }
+
+.vt-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vt-meta {
+  text-align: center;
+}
+.vt-name {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+.vt-location {
+  color: #68d391;
+  font-size: 0.8rem;
+}
+.vt-caption {
+  color: #9CA3AF;
+  font-size: 0.82rem;
+  font-style: italic;
+  margin: 6px 0 0;
+}
+
+.vt-thumbs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.vt-thumb-btn {
+  width: 72px;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  background: #333;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.vt-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vt-thumb-btn-placeholder { width: 100%; height: 100%; background: #2C5F5F; }
+.vt-thumb-btn--active { border-color: #68d391; transform: scale(1.06); }
+.vt-thumb-btn:hover { border-color: #9CA3AF; }
+
+/* -------------------------------------
    CTA BANNER
 ------------------------------------- */
 .cta-banner {

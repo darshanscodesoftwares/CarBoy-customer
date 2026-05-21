@@ -79,6 +79,13 @@ export default function Home() {
   const serviceGridRef = useRef(null);
   const [showScrollHint, setShowScrollHint] = useState(true);
 
+  // video testimonials
+  const [videoTestimonials, setVideoTestimonials] = useState([]);
+  const [vIndex, setVIndex] = useState(0);
+  const [playingVideo, setPlayingVideo] = useState(false);
+  const videoRef = useRef(null);
+  const vInterval = useRef(null);
+
   const SERVICES_DATA = [
     { key: "uci", title: "Used-Car Inspection (UCI)       ", desc: "Know the Car's Condition Before You Pay. Get a 360° deep-dive inspection to avoid costly post-purchase surprises and hidden repairs.", image: img8, link: "/services/uci", icon: <HiOutlineSearchCircle />, color: "#1565c0" },
     { key: "pdi", title: "Pre-Delivery Inspection (PDI)", desc: "Is your brand-new car actually brand-new? Let's confirm the truth together with a true professional factory-standard check.", image: img7, link: "/services/pdi", icon: <HiOutlineShieldCheck />, color: "#0d745e" },
@@ -104,7 +111,11 @@ export default function Home() {
 
     axios.get(`${ADMIN_BASE}/cms/testimonials/active`).then((res) => {
       const data = res.data?.data;
-      if (Array.isArray(data) && data.length > 0) setTestimonials(data);
+      if (Array.isArray(data) && data.length > 0) {
+        setTestimonials(data.filter((t) => t.type !== "video"));
+        const vids = data.filter((t) => t.type === "video");
+        if (vids.length > 0) setVideoTestimonials(vids);
+      }
     }).catch(() => {});
   }, []);
 
@@ -139,6 +150,38 @@ export default function Home() {
   }, [testimonials]);
 
   const currentT = testimonials[tIndex] || testimonials[0];
+
+  // Video testimonial helpers
+  const startVRotate = () => {
+    if (videoTestimonials.length <= 1) return;
+    stopVRotate();
+    vInterval.current = setInterval(() => {
+      setVIndex((prev) => (prev + 1) % videoTestimonials.length);
+      setPlayingVideo(false);
+    }, 6000);
+  };
+  const stopVRotate = () => { if (vInterval.current) clearInterval(vInterval.current); };
+
+  useEffect(() => {
+    if (!playingVideo) startVRotate();
+    return stopVRotate;
+  }, [videoTestimonials, playingVideo]);
+
+  const goToVideo = (i) => { setVIndex(i); setPlayingVideo(false); };
+
+  const handleVideoPlay = () => { stopVRotate(); setPlayingVideo(true); };
+  const handleVideoEnded = () => {
+    setPlayingVideo(false);
+    setVIndex((prev) => (prev + 1) % videoTestimonials.length);
+  };
+
+  const currentV = videoTestimonials[vIndex];
+
+  const buildVideoUrl = (url) => {
+    if (!url) return "";
+    if (url.startsWith("http")) return url;
+    return `${ADMIN_BASE.replace("/api/admin", "")}${url}`;
+  };
 
   return (
     <div className="home-page">
@@ -381,6 +424,63 @@ zero seller influence.
         )}
       </section>
 
+      {/* ------------------------------
+          VIDEO TESTIMONIALS
+      ------------------------------ */}
+      {videoTestimonials.length > 0 && (
+        <section className="video-testimonials">
+          <div className="vt-player-wrap">
+            {playingVideo ? (
+              <video
+                ref={videoRef}
+                className="vt-video"
+                src={buildVideoUrl(currentV?.videoUrl)}
+                autoPlay
+                controls
+                onEnded={handleVideoEnded}
+              />
+            ) : (
+              <div className="vt-thumb-wrap" onClick={handleVideoPlay}>
+                {currentV?.thumbnailUrl ? (
+                  <img src={buildVideoUrl(currentV.thumbnailUrl)} alt={currentV.name} className="vt-thumb" />
+                ) : (
+                  <div className="vt-thumb-placeholder" />
+                )}
+                <div className="vt-play-btn">
+                  <svg viewBox="0 0 24 24" fill="white" width="52" height="52">
+                    <circle cx="12" cy="12" r="12" fill="rgba(0,0,0,0.45)" />
+                    <polygon points="9.5,7 18,12 9.5,17" fill="white" />
+                  </svg>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="vt-meta">
+            <p className="vt-name">{currentV?.name}</p>
+            {currentV?.location && <span className="vt-location">{currentV.location}</span>}
+            {currentV?.quote && <p className="vt-caption">"{currentV.quote}"</p>}
+          </div>
+
+          {videoTestimonials.length > 1 && (
+            <div className="vt-thumbs">
+              {videoTestimonials.map((v, i) => (
+                <button
+                  key={v._id}
+                  className={`vt-thumb-btn ${i === vIndex ? "vt-thumb-btn--active" : ""}`}
+                  onClick={() => goToVideo(i)}
+                >
+                  {v.thumbnailUrl ? (
+                    <img src={buildVideoUrl(v.thumbnailUrl)} alt={v.name} />
+                  ) : (
+                    <div className="vt-thumb-btn-placeholder" />
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* ------------------------------
           READY TO INSPECT CTA
