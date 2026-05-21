@@ -375,14 +375,18 @@ export default function Profile() {
                   )}
 
                   {hasRefund && (
-                    <div className="booking-card__info booking-card__info--green">
-                      ₹{b.refund.amount} has been refunded to your account
+                    <div className="booking-card__refund-block">
+                      <p className="booking-card__refund-amount">
+                        ₹{b.refund.amount} refunded to your account
+                      </p>
                       {b.refund.cancellationFee > 0 && (
-                        <span className="booking-card__refund-fee">
-                          {" "}A cancellation fee of ₹{b.refund.cancellationFee} ({b.refund.cancellationFeePercent}%) was deducted due to late cancellation (within 1 hour of inspection)
-                        </span>
+                        <p className="booking-card__refund-fee">
+                          A cancellation fee of ₹{b.refund.cancellationFee} ({b.refund.cancellationFeePercent}%) was deducted — late cancellation (within 1 hour of inspection)
+                        </p>
                       )}
-                      <span className="booking-card__refund-note">Refund typically takes 5-7 business days to reflect</span>
+                      <p className="booking-card__refund-note">
+                        Refund typically takes 5–7 business days to reflect
+                      </p>
                     </div>
                   )}
 

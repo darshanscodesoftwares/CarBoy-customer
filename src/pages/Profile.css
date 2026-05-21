@@ -288,6 +288,35 @@
   color: #c53030;
 }
 
+/* Refund block */
+.booking-card__refund-block {
+  border-left: 3px solid #68d391;
+  padding: 0.4rem 0.75rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.booking-card__refund-amount {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #276749;
+  margin: 0;
+}
+
+.booking-card__refund-fee {
+  font-size: 0.75rem;
+  color: #975a16;
+  margin: 0;
+}
+
+.booking-card__refund-note {
+  font-size: 0.72rem;
+  color: #a0aec0;
+  margin: 0;
+}
+
 /* Settled booking card (cancelled/refunded) */
 .booking-card--settled {
   opacity: 0.85;
