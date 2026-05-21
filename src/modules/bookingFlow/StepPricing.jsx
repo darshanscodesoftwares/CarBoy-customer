@@ -95,8 +95,8 @@ export default function StepPricing({
       {serviceType === "UCI" && basePrice > 0 && onAddOnToggle && (
         <div className="addon-toggle">
           {addOnVSH ? (
-            <>
-              <div className="addon-toggle__active">
+            <div className="addon-toggle__active" style={{ flexDirection: "column", alignItems: "stretch" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                 <div className="addon-toggle__active-info">
                   <span className="addon-toggle__check">✓</span>
                   <div>
@@ -108,7 +108,7 @@ export default function StepPricing({
                   Remove
                 </button>
               </div>
-              <div className="addon-modal__reg-field" style={{ marginTop: 10 }}>
+              <div className="addon-modal__reg-field" style={{ marginTop: 12 }}>
                 <label className="addon-modal__reg-label">
                   Vehicle Registration No. <span className="addon-modal__reg-optional">(optional)</span>
                 </label>
@@ -121,7 +121,7 @@ export default function StepPricing({
                   maxLength={15}
                 />
               </div>
-            </>
+            </div>
           ) : (
             <div className="addon-toggle__inactive">
               <div className="addon-toggle__inactive-info">
