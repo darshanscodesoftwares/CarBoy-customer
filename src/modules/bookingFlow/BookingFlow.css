@@ -1621,13 +1621,8 @@
 }
 
 .addon-modal__social-proof-icon {
-  font-size: 1rem;
-  animation: pulse 1.8s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.25); }
+  flex-shrink: 0;
+  opacity: 0.9;
 }
 
 .addon-modal__header {

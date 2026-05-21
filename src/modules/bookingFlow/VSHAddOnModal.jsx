@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LuClipboardList, LuBell, LuClock, LuMail } from "react-icons/lu";
+import { LuClipboardList, LuBell, LuClock, LuMail, LuTrendingUp } from "react-icons/lu";
 import "./BookingFlow.css";
 
 const ADDON_PRICE = 588;
@@ -20,7 +20,7 @@ export default function VSHAddOnModal({ onAccept, onDecline }) {
 
         {/* Social proof banner */}
         <div className="addon-modal__social-proof">
-          <span className="addon-modal__social-proof-icon">🔥</span>
+          <LuTrendingUp className="addon-modal__social-proof-icon" size={15} />
           <span>80% of customers add this to their inspection</span>
         </div>
 
