@@ -567,7 +567,7 @@
    VIDEO TESTIMONIALS
 ------------------------------------- */
 .video-testimonials {
-  background: linear-gradient(170deg, #1a2e24 0%, #223b2e 50%, #1a2e24 100%);
+  background: #cfe0d4;
   padding: 48px 24px 40px;
   display: flex;
   flex-direction: column;
@@ -577,27 +577,14 @@
   overflow: hidden;
 }
 
-.video-testimonials::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(13,116,94,0.1) 0%, transparent 65%);
-  pointer-events: none;
-}
-
 .vt-heading {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #fff;
+  color: #1a3a2a;
   letter-spacing: -0.02em;
   margin: 0;
   position: relative;
   z-index: 1;
-  opacity: 0.85;
 }
 
 .vt-player-wrap {
@@ -669,7 +656,7 @@
 }
 
 .vt-name {
-  color: #fff;
+  color: #1a3a2a;
   font-size: 1rem;
   font-weight: 700;
   margin: 0 0 3px;
@@ -677,7 +664,7 @@
 }
 
 .vt-location {
-  color: #4ade80;
+  color: #0d745e;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -685,7 +672,7 @@
 }
 
 .vt-caption {
-  color: rgba(255,255,255,0.5);
+  color: #4a6a5a;
   font-size: 0.875rem;
   font-style: italic;
   margin: 8px 0 0;
@@ -705,17 +692,17 @@
   height: 44px;
   border-radius: 50%;
   border: none;
-  background: rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.55);
   backdrop-filter: blur(8px);
-  color: rgba(255,255,255,0.8);
+  color: #0d745e;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s, color 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s;
   flex-shrink: 0;
 }
-.vt-arrow:hover { background: rgba(255,255,255,0.16); color: #fff; transform: scale(1.08); }
+.vt-arrow:hover { background: rgba(255,255,255,0.85); transform: scale(1.08); }
 .vt-arrow:disabled { opacity: 0.25; cursor: default; transform: none; }
 .vt-arrow svg { display: block; }
 
@@ -742,11 +729,11 @@
 .vt-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vt-thumb-btn-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #0d745e55, #1a4a3a55); }
 .vt-thumb-btn--active {
-  border-color: #4ade80;
+  border-color: #0d745e;
   transform: scale(1.08);
-  box-shadow: 0 0 16px rgba(74,222,128,0.3);
+  box-shadow: 0 0 12px rgba(13,116,94,0.25);
 }
-.vt-thumb-btn:hover { border-color: rgba(255,255,255,0.35); }
+.vt-thumb-btn:hover { border-color: rgba(13,116,94,0.4); }
 
 /* -------------------------------------
    CTA BANNER
