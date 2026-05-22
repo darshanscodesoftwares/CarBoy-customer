@@ -4,6 +4,7 @@ import api from "../../services/api";
 import { useAuth } from "../../contexts/AuthContext";
 import { useVehicleMaster } from "../../hooks/useVehicleMaster";
 import { isValidIndianPhone } from "../../utils/phoneValidation";
+import { resolveChennaiZone } from "../../utils/resolveDistrict";
 import StepProgressBar from "./StepProgressBar";
 import StepLocation from "./StepLocation";
 import StepCarDetails from "./StepCarDetails";
@@ -85,6 +86,12 @@ export default function BookingFlowPage() {
   const [paymentError, setPaymentError] = useState(null);
   const [showAddOnModal, setShowAddOnModal] = useState(false);
   const [addOnModalShown, setAddOnModalShown] = useState(false);
+  // Refresh counter — bumps every time currentStep changes so slot
+  // availability re-fetches on each back/forward navigation.
+  const [refreshKey, setRefreshKey] = useState(0);
+  useEffect(() => {
+    setRefreshKey((k) => k + 1);
+  }, [currentStep]);
 
   // Persist booking progress to sessionStorage on every change
   useEffect(() => {
@@ -333,15 +340,26 @@ export default function BookingFlowPage() {
     updateBooking(field, value);
   };
 
-  // Handle address change (Step 4)
+  // Handle address change (Step 4) — clears coords so customer must re-pin
   const handleAddressChange = (address) => {
     updateBooking("locationAddress", address);
+    if (bookingState.coordinates.lat !== null || bookingState.coordinates.lng !== null) {
+      updateBooking("coordinates", { lat: null, lng: null });
+    }
   };
 
   // Handle location confirmation (Step 4)
   const handleConfirmLocation = (lat, lng) => {
     updateBooking("coordinates", { lat, lng });
   };
+
+  // Resolve the effective district sent to backend.
+  // "Chennai" → "Chennai North" / "Chennai South" once lat is known.
+  // Everything else passes through as-is.
+  const resolvedDistrict =
+    bookingState.district === "Chennai" && bookingState.coordinates?.lat != null
+      ? resolveChennaiZone(bookingState.coordinates.lat)
+      : bookingState.district;
 
   // Handle date change (Step 5)
   const handleDateChange = (date) => {
@@ -367,7 +385,7 @@ export default function BookingFlowPage() {
       const notesText = bookingState.customerNotes?.trim() || "";
       const payload = {
         serviceType,
-        district: bookingState.district,
+        district: resolvedDistrict,
         customerSnapshot: {
           name: bookingState.customerName,
           phone: bookingState.customerPhone,
@@ -507,9 +525,10 @@ export default function BookingFlowPage() {
             scheduledSlot={bookingState.scheduledSlot}
             onDateChange={handleDateChange}
             onSlotChange={handleSlotChange}
-            district={bookingState.district}
+            district={resolvedDistrict}
             serviceType={serviceType}
             errors={errors}
+            refreshKey={refreshKey}
           />
         )}
 
