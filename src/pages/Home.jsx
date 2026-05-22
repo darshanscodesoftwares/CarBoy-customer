@@ -31,6 +31,7 @@ const fallbackSlides = [
     highlight: "Pre-Delivery Inspection",
     description:
       "Get peace of mind knowing your new vehicle meets the highest standards before taking it home.",
+    popupBlurb: "For brand-new cars — verifies your new vehicle meets factory standards before delivery.",
     image: img1,
     serviceType: "PDI",
   },
@@ -39,6 +40,7 @@ const fallbackSlides = [
     highlight: "Used-Car Inspection",
     description:
       "Detect hidden mechanical or electrical issues before buying a used car. Includes full OBD scan and Service History as add-on.",
+    popupBlurb: "A 360° check on a used car — detects hidden mechanical, electrical, and accident issues.",
     image: img3,
     serviceType: "UCI",
   },
@@ -47,6 +49,7 @@ const fallbackSlides = [
     highlight: "Service History",
     description:
       "Access real past service records, mileage verification, and background checks.",
+    popupBlurb: "Verified service records, mileage check, and background verification of the vehicle.",
     image: img6,
     serviceType: "VSH",
   },
@@ -103,6 +106,7 @@ export default function Home() {
           title: b.title,
           highlight: b.highlight,
           description: b.description,
+          popupBlurb: b.popupBlurb || "",
           image: fullUrl(b.image),
           serviceType: b.serviceType || "",
         })));

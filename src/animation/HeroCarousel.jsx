@@ -1,12 +1,20 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import "./HeroCarousel.css";
+
+const SERVICE_LABELS = {
+  PDI: "Pre-Delivery Inspection",
+  UCI: "Used-Car Inspection",
+  VSH: "Vehicle Service History",
+};
 
 export default function HeroCarousel({ slides }) {
   const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [imagesReady, setImagesReady] = useState(false);
+  const [confirmSlide, setConfirmSlide] = useState(null);
   const intervalRef = useRef(null);
   const touchedRef = useRef(false);
 
@@ -35,12 +43,12 @@ export default function HeroCarousel({ slides }) {
   }, [slides]);
 
   useEffect(() => {
-    if (!paused && imagesReady) {
+    if (!paused && imagesReady && !confirmSlide) {
       startAutoPlay();
     }
     return stopAutoPlay;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, paused, imagesReady]);
+  }, [index, paused, imagesReady, confirmSlide]);
 
   const startAutoPlay = () => {
     stopAutoPlay();
@@ -85,7 +93,7 @@ export default function HeroCarousel({ slides }) {
           {slides[index].serviceType ? (
             <button
               className="primary-btn"
-              onClick={() => navigate(`/book-inspection?type=${slides[index].serviceType}`)}
+              onClick={() => setConfirmSlide(slides[index])}
             >
               Book Inspection Now →
             </button>
@@ -122,6 +130,49 @@ export default function HeroCarousel({ slides }) {
           />
         ))}
       </div>
+
+      {confirmSlide && createPortal(
+        <div className="service-confirm-overlay" onClick={() => setConfirmSlide(null)}>
+          <div className="service-confirm-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="service-confirm-close"
+              onClick={() => setConfirmSlide(null)}
+              aria-label="Close"
+            >
+              ×
+            </button>
+            <div className="service-confirm-tag">{confirmSlide.serviceType}</div>
+            <h3 className="service-confirm-title">
+              {SERVICE_LABELS[confirmSlide.serviceType] || confirmSlide.highlight}
+            </h3>
+            <p className="service-confirm-blurb">
+              {confirmSlide.popupBlurb || confirmSlide.description}
+            </p>
+            <div className="service-confirm-actions">
+              <button
+                type="button"
+                className="service-confirm-cancel"
+                onClick={() => setConfirmSlide(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="service-confirm-continue"
+                onClick={() => {
+                  const type = confirmSlide.serviceType;
+                  setConfirmSlide(null);
+                  navigate(`/book-inspection?type=${type}`);
+                }}
+              >
+                Continue to Booking →
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }
