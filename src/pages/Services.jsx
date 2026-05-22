@@ -123,7 +123,7 @@ export default function Services() {
             <p>Service coming soon...</p>
           </div>
 
-          <div className="service-card1 service-card1--coming-soon">
+          <div className="service-card1">
             <TiltedCard
               imageSrc={img5}
               containerHeight="300px"
@@ -137,7 +137,15 @@ export default function Services() {
               displayOverlayContent={true}
             />
             <h4>Sell Your Car (SYC)</h4>
-            <p>Service coming soon...</p>
+            <p>
+              Ready to sell your car? Get a professional evaluation with transparent pricing. Our experts will assess your vehicle and provide you with a fair market offer.
+            </p>
+            <button
+              className="service-readmore"
+              onClick={() => (window.location.href = "/services/syc")}
+            >
+              view details →
+            </button>
           </div>
 
           <div className="service-card1 service-card1--coming-soon">

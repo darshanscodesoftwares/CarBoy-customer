@@ -390,6 +390,22 @@
   opacity: 0.6;
 }
 
+.slot-card--expired {
+  background: #fafafa;
+  border-color: #FECACA;
+  color: #9CA3AF;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.slot-card__label--expired {
+  color: #EF4444;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
 .slot-card__time {
   font-size: 0.82rem;
   font-weight: 600;
@@ -1597,82 +1613,97 @@
 
 .addon-modal {
   background: #fff;
-  border-radius: 18px;
-  padding: 32px 28px 24px;
-  max-width: 480px;
+  border-radius: 20px;
+  padding: 0 0 24px;
+  max-width: 440px;
   width: 100%;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
   animation: slideUp 0.25s ease-out;
+  overflow: hidden;
+}
+
+.addon-modal__social-proof {
+  background: linear-gradient(135deg, #0d745e, #14a97d);
+  color: #fff;
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.addon-modal__social-proof-icon {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.addon-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px 4px;
 }
 
 .addon-modal__title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #1a1a1a;
-  margin: 0 0 6px;
+  margin: 0;
+}
+
+.addon-modal__price-badge {
+  background: #e8f5f0;
+  color: #0d745e;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
 .addon-modal__subtitle {
-  font-size: 0.9rem;
-  color: #666;
-  margin: 0 0 20px;
-}
-
-.addon-modal__card {
-  background: #f7fbf9;
-  border: 1.5px solid #d1ece3;
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin-bottom: 24px;
-}
-
-.addon-modal__card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.addon-modal__card-name {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #1a1a1a;
-}
-
-.addon-modal__card-price {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #0d745e;
+  font-size: 0.88rem;
+  color: #777;
+  margin: 0 0 18px;
+  padding: 0 26px;
+  line-height: 1.5;
 }
 
 .addon-modal__benefits {
   list-style: none;
-  padding: 0;
-  margin: 0;
+  padding: 0 26px;
+  margin: 0 0 18px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 11px;
 }
 
-.addon-modal__benefits li {
-  font-size: 0.87rem;
-  color: #444;
-  padding-left: 20px;
-  position: relative;
-  line-height: 1.45;
+.addon-modal__benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0;
 }
 
-.addon-modal__benefits li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
+.addon-modal__benefit-icon {
+  flex-shrink: 0;
   color: #0d745e;
-  font-weight: 700;
+  opacity: 0.75;
+}
+
+.addon-modal__benefit-text {
+  font-size: 0.84rem;
+  color: #6B7280;
+  line-height: 1.4;
 }
 
 .addon-modal__actions {
   display: flex;
   gap: 12px;
+  padding: 0 26px;
 }
 
 .addon-modal__decline-btn {
@@ -1710,6 +1741,44 @@
 
 .addon-modal__accept-btn:hover {
   background: #0a5f4c;
+}
+
+.addon-modal__reg-field {
+  margin: 0 26px 20px;
+  background: rgba(13, 116, 94, 0.06);
+  border: 1px solid rgba(13, 116, 94, 0.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  backdrop-filter: blur(4px);
+}
+
+.addon-modal__reg-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.addon-modal__reg-optional {
+  font-weight: 400;
+  color: #9CA3AF;
+  font-size: 12px;
+}
+
+.addon-modal__reg-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  letter-spacing: 0.05em;
+}
+
+.addon-modal__reg-input:focus {
+  border-color: #0d745e;
 }
 
 /* Add-on rows in pricing/summary */

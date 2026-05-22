@@ -114,6 +114,12 @@ export default function StepPayment({
               <strong>+₹{addOnVSHPrice.toLocaleString("en-IN")}</strong>
             </div>
           )}
+          {addOnVSH && bookingState.addOnVSHRegNo && (
+            <div className="booking-flow__summary-row">
+              <span>Vehicle Registration No.:</span>
+              <strong>{bookingState.addOnVSHRegNo}</strong>
+            </div>
+          )}
           {addOnVSH && (
             <div className="booking-flow__summary-row booking-flow__summary-row--total">
               <span>Total:</span>
@@ -173,6 +179,11 @@ export default function StepPayment({
                     <div>
                       <p className="addon-toggle__name">Car Service History added</p>
                       <p className="addon-toggle__desc">+₹{addOnVSHPrice} · Report delivered via email</p>
+                      {bookingState.addOnVSHRegNo && (
+                        <p className="addon-toggle__desc" style={{ marginTop: 4 }}>
+                          Reg No: <strong>{bookingState.addOnVSHRegNo}</strong>
+                        </p>
+                      )}
                     </div>
                   </div>
                   <button className="addon-toggle__remove-btn" onClick={() => onAddOnToggle(false)}>

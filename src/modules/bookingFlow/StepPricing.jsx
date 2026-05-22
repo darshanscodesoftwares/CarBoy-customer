@@ -6,7 +6,9 @@ export default function StepPricing({
   selectedModel,
   addOnVSH,
   addOnVSHPrice,
+  addOnVSHRegNo,
   onAddOnToggle,
+  onVSHRegNoChange,
 }) {
   const basePrice = selectedModel?.price || 0;
   const totalPrice = basePrice + (addOnVSH ? addOnVSHPrice : 0);
@@ -93,17 +95,32 @@ export default function StepPricing({
       {serviceType === "UCI" && basePrice > 0 && onAddOnToggle && (
         <div className="addon-toggle">
           {addOnVSH ? (
-            <div className="addon-toggle__active">
-              <div className="addon-toggle__active-info">
-                <span className="addon-toggle__check">✓</span>
-                <div>
-                  <p className="addon-toggle__name">Car Service History added</p>
-                  <p className="addon-toggle__desc">+₹{addOnVSHPrice} · Report delivered via email</p>
+            <div className="addon-toggle__active" style={{ flexDirection: "column", alignItems: "stretch" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <div className="addon-toggle__active-info">
+                  <span className="addon-toggle__check">✓</span>
+                  <div>
+                    <p className="addon-toggle__name">Car Service History added</p>
+                    <p className="addon-toggle__desc">+₹{addOnVSHPrice} · Report delivered via email</p>
+                  </div>
                 </div>
+                <button className="addon-toggle__remove-btn" onClick={() => onAddOnToggle(false)}>
+                  Remove
+                </button>
               </div>
-              <button className="addon-toggle__remove-btn" onClick={() => onAddOnToggle(false)}>
-                Remove
-              </button>
+              <div className="addon-modal__reg-field" style={{ marginTop: 12 }}>
+                <label className="addon-modal__reg-label">
+                  Vehicle Registration No. <span className="addon-modal__reg-optional">(optional)</span>
+                </label>
+                <input
+                  className="addon-modal__reg-input"
+                  type="text"
+                  placeholder="e.g. TN09AB1234"
+                  value={addOnVSHRegNo || ""}
+                  onChange={(e) => onVSHRegNoChange && onVSHRegNoChange(e.target.value.toUpperCase())}
+                  maxLength={15}
+                />
+              </div>
             </div>
           ) : (
             <div className="addon-toggle__inactive">

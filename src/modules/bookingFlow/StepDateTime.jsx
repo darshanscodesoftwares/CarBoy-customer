@@ -24,6 +24,7 @@ export default function StepDateTime({
   district,
   serviceType,
   errors,
+  refreshKey = 0,
 }) {
   const [slotData, setSlotData] = useState(null);
   const [loadingSlots, setLoadingSlots] = useState(false);
@@ -57,7 +58,7 @@ export default function StepDateTime({
       }
     };
     fetchSlots();
-  }, [scheduledDate, district, serviceType]);
+  }, [scheduledDate, district, serviceType, refreshKey]);
 
   const handleDateChange = (e) => {
     onDateChange(e.target.value);
@@ -72,14 +73,30 @@ export default function StepDateTime({
     return found.available ? "available" : "full";
   };
 
-  // If the currently selected slot is now unavailable (e.g. restored from
-  // session or taken by another booking), clear it so the user must pick again.
+  const isSlotExpired = (slotName) => {
+    const nowIST = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+    const todayStr = `${nowIST.getFullYear()}-${String(nowIST.getMonth() + 1).padStart(2, "0")}-${String(nowIST.getDate()).padStart(2, "0")}`;
+    if (scheduledDate !== todayStr) return false;
+
+    const startPart = slotName.split(/\s*[-–—]\s*/)[0].trim();
+    const [time, meridiem] = startPart.split(" ");
+    let [hours, minutes] = time.split(":").map(Number);
+    if (meridiem?.toUpperCase() === "PM" && hours !== 12) hours += 12;
+    if (meridiem?.toUpperCase() === "AM" && hours === 12) hours = 0;
+
+    const slotStart = new Date(nowIST);
+    slotStart.setHours(hours, minutes, 0, 0);
+    return nowIST >= slotStart;
+  };
+
+  // If the currently selected slot is now unavailable (full or expired),
+  // clear it so the user must pick again.
   useEffect(() => {
-    if (!slotData?.slots || !scheduledSlot) return;
-    if (getSlotStatus(scheduledSlot) === "full") {
+    if (!scheduledSlot) return;
+    if (getSlotStatus(scheduledSlot) === "full" || isSlotExpired(scheduledSlot)) {
       onSlotChange("");
     }
-  }, [slotData, scheduledSlot]);
+  }, [slotData, scheduledSlot, scheduledDate]);
 
   const allFull = slotData?.slots?.every((s) => !s.available);
 
@@ -123,17 +140,20 @@ export default function StepDateTime({
                 const status = getSlotStatus(slot);
                 const isSelected = scheduledSlot === slot;
                 const isFull = status === "full";
+                const isExpired = !isFull && isSlotExpired(slot);
+                const isDisabled = isFull || isExpired;
 
                 return (
                   <button
                     key={slot}
                     type="button"
-                    className={`slot-card ${isSelected ? "slot-card--selected" : ""} ${isFull ? "slot-card--full" : ""}`}
-                    disabled={isFull}
+                    className={`slot-card ${isSelected ? "slot-card--selected" : ""} ${isFull ? "slot-card--full" : ""} ${isExpired ? "slot-card--expired" : ""}`}
+                    disabled={isDisabled}
                     onClick={() => onSlotChange(slot)}
                   >
                     <span className="slot-card__time">{slot}</span>
                     {isFull && <span className="slot-card__label">Fully Booked</span>}
+                    {isExpired && <span className="slot-card__label slot-card__label--expired">Expired</span>}
                   </button>
                 );
               })}

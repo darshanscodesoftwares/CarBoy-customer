@@ -14,6 +14,7 @@ import Services from "./pages/Services";
 import PDI from "./pages/PDI";
 import UCI from "./pages/UCI";
 import VSH from "./pages/VSH";
+import SYC from "./pages/SYC";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Terms from "./pages/Terms";
@@ -150,6 +151,7 @@ export default function App() {
         <Route path="/services/pdi" element={<PDI />} />
         <Route path="/services/uci" element={<UCI />} />
         <Route path="/services/vsh" element={<VSH />} />
+        <Route path="/services/syc" element={<SYC />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
         <Route path="/terms" element={<Terms />} />

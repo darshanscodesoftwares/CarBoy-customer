@@ -428,68 +428,98 @@
 /* -------------------------------------
    TESTIMONIALS
 ------------------------------------- */
+/* -------------------------------------
+   TEXT TESTIMONIALS
+------------------------------------- */
 .testimonials {
   text-align: center;
-  padding: 70px 20px 60px;
-  max-width: 800px;
-  margin: auto;
+  padding: 80px 24px 64px;
+  background: linear-gradient(160deg, #f0faf6 0%, #e8f5f0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(13,116,94,0.08) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .testimonial-title {
-  font-size: 28px;
+  font-size: 2rem;
   font-weight: 800;
-  margin-bottom: 28px;
-  letter-spacing: -0.01em;
+  margin-bottom: 36px;
+  letter-spacing: -0.03em;
+  color: #0f1f1a;
 }
 
 .testimonial-box {
-  background: #fff;
-  padding: 36px 40px;
-  border-radius: 18px;
-  border: 1px solid #e5e5e5;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 44px 48px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.9);
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.04),
-    0 0 0 1px rgba(0, 0, 0, 0.02);
+    0 8px 32px rgba(13,116,94,0.08),
+    0 2px 8px rgba(0,0,0,0.04);
   position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  transition: transform 0.3s ease;
 }
+
+.testimonial-box:hover { transform: translateY(-3px); }
 
 .testimonial-box::before {
   content: "\201C";
   position: absolute;
-  top: 16px;
-  left: 28px;
-  font-size: 52px;
+  top: 12px;
+  left: 32px;
+  font-size: 96px;
   line-height: 1;
   color: #0d745e;
-  opacity: 0.15;
+  opacity: 0.1;
   font-family: Georgia, serif;
 }
 
 .testimonial-text {
-  font-size: 16px;
-  line-height: 1.7;
-  color: #333;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #1f3830;
   font-style: italic;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
 }
 
 .testimonial-person {
   display: flex;
   align-items: center;
-  margin-top: 22px;
-  gap: 12px;
+  margin-top: 28px;
+  gap: 14px;
   justify-content: center;
 }
 
 .testimonial-person h4 {
-  font-size: 15px;
+  font-size: 1rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #0f1f1a;
   margin: 0;
+  letter-spacing: -0.01em;
 }
 
 .testimonial-person span {
-  font-size: 13px;
-  color: #888;
+  font-size: 0.8rem;
+  color: #0d745e;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .testimonial-img {
@@ -501,26 +531,28 @@
 }
 
 .testimonial-dots {
-  margin-top: 22px;
+  margin-top: 28px;
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .t-dot {
-  width: 9px;
-  height: 9px;
-  background: #d5d5d5;
+  width: 8px;
+  height: 8px;
+  background: rgba(13,116,94,0.2);
   border-radius: 50%;
-  transition: background 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.3s ease, width 0.35s ease, border-radius 0.35s ease;
 }
 
 .t-dot.active {
   background: #0d745e;
-  transform: scale(1.3);
+  width: 28px;
+  border-radius: 4px;
 }
 
-/* Paused state — pulse the active dot */
 .testimonial-box--paused ~ .testimonial-dots .t-dot.active {
   background: #ff6b35;
   animation: tDotPulse 0.8s ease-in-out infinite;
@@ -532,8 +564,185 @@
 }
 
 /* -------------------------------------
+   VIDEO TESTIMONIALS
+------------------------------------- */
+.video-testimonials {
+  background: #cfe0d4;
+  padding: 48px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vt-heading {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a3a2a;
+  letter-spacing: -0.02em;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.vt-player-wrap {
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 32px 64px rgba(0,0,0,0.5),
+    0 0 80px rgba(13,116,94,0.15);
+  z-index: 1;
+}
+
+.vt-thumb-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+}
+
+.vt-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.vt-thumb-wrap:hover .vt-thumb { transform: scale(1.02); }
+
+.vt-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0d745e, #1a4a3a);
+}
+
+.vt-play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.15);
+  transition: background 0.25s;
+}
+.vt-thumb-wrap:hover .vt-play-btn { background: rgba(0,0,0,0.3); }
+
+.vt-play-btn svg {
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+  transform: scale(1);
+  transition: transform 0.2s ease;
+}
+.vt-thumb-wrap:hover .vt-play-btn svg { transform: scale(1.1); }
+
+.vt-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vt-meta {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.vt-name {
+  color: #1a3a2a;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 3px;
+  letter-spacing: -0.01em;
+}
+
+.vt-location {
+  color: #0d745e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vt-caption {
+  color: #4a6a5a;
+  font-size: 0.875rem;
+  font-style: italic;
+  margin: 8px 0 0;
+}
+
+/* Arrow nav */
+.vt-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.vt-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(8px);
+  color: #0d745e;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+  flex-shrink: 0;
+}
+.vt-arrow:hover { background: rgba(255,255,255,0.85); transform: scale(1.08); }
+.vt-arrow:disabled { opacity: 0.25; cursor: default; transform: none; }
+.vt-arrow svg { display: block; }
+
+.vt-thumbs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.vt-thumb-btn {
+  width: 84px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.1);
+  padding: 0;
+  cursor: pointer;
+  background: rgba(255,255,255,0.05);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.vt-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vt-thumb-btn-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #0d745e55, #1a4a3a55); }
+.vt-thumb-btn--active {
+  border-color: #0d745e;
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(13,116,94,0.25);
+}
+.vt-thumb-btn:hover { border-color: rgba(13,116,94,0.4); }
+
+/* -------------------------------------
    CTA BANNER
 ------------------------------------- */
+.cta-banner-wrap {
+  background: linear-gradient(160deg, #f0faf6 0%, #e8f5f0 100%);
+  padding: 60px 24px 60px;
+}
+
 .cta-banner {
   background: linear-gradient(135deg, #0d745e, #2aa588);
   padding: 56px 24px;
@@ -541,7 +750,7 @@
   color: white;
   border-radius: 18px;
   max-width: 1100px;
-  margin: 60px auto 40px;
+  margin: 0 auto;
   box-shadow:
     0 6px 24px rgba(13, 116, 94, 0.22),
     0 2px 8px rgba(0, 0, 0, 0.06);
@@ -1091,4 +1300,27 @@
     from { opacity: 0; }
     to { opacity: 1; }
   }
+}
+
+/* WhatsApp floating button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 52px;
+  height: 52px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }

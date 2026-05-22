@@ -31,6 +31,7 @@ export default function Contact() {
     try {
       setLoading(true);
       await api.post("/api/customer/enquiry", {
+        type: "CONTACT",
         name: form.name,
         phone: form.phone,
         address: form.email,

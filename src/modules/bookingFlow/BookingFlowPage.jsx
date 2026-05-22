@@ -4,6 +4,7 @@ import api from "../../services/api";
 import { useAuth } from "../../contexts/AuthContext";
 import { useVehicleMaster } from "../../hooks/useVehicleMaster";
 import { isValidIndianPhone } from "../../utils/phoneValidation";
+import { resolveChennaiZone } from "../../utils/resolveDistrict";
 import StepProgressBar from "./StepProgressBar";
 import StepLocation from "./StepLocation";
 import StepCarDetails from "./StepCarDetails";
@@ -54,6 +55,7 @@ export default function BookingFlowPage() {
       coordinates: { lat: null, lng: null },
       addOnVSH: false,
       addOnVSHPrice: 0,
+      addOnVSHRegNo: "",
     };
     const saved = sessionStorage.getItem("booking_progress");
     if (saved) {
@@ -84,6 +86,12 @@ export default function BookingFlowPage() {
   const [paymentError, setPaymentError] = useState(null);
   const [showAddOnModal, setShowAddOnModal] = useState(false);
   const [addOnModalShown, setAddOnModalShown] = useState(false);
+  // Refresh counter — bumps every time currentStep changes so slot
+  // availability re-fetches on each back/forward navigation.
+  const [refreshKey, setRefreshKey] = useState(0);
+  useEffect(() => {
+    setRefreshKey((k) => k + 1);
+  }, [currentStep]);
 
   // Persist booking progress to sessionStorage on every change
   useEffect(() => {
@@ -108,9 +116,10 @@ export default function BookingFlowPage() {
     }
   }, [currentStep, serviceType, addOnModalShown]);
 
-  const handleAddOnAccept = () => {
+  const handleAddOnAccept = (regNo = "") => {
     updateBooking("addOnVSH", true);
     updateBooking("addOnVSHPrice", 588);
+    updateBooking("addOnVSHRegNo", regNo);
     setShowAddOnModal(false);
     setAddOnModalShown(true);
   };
@@ -118,6 +127,7 @@ export default function BookingFlowPage() {
   const handleAddOnDecline = () => {
     updateBooking("addOnVSH", false);
     updateBooking("addOnVSHPrice", 0);
+    updateBooking("addOnVSHRegNo", "");
     setShowAddOnModal(false);
     setAddOnModalShown(true);
   };
@@ -330,15 +340,26 @@ export default function BookingFlowPage() {
     updateBooking(field, value);
   };
 
-  // Handle address change (Step 4)
+  // Handle address change (Step 4) — clears coords so customer must re-pin
   const handleAddressChange = (address) => {
     updateBooking("locationAddress", address);
+    if (bookingState.coordinates.lat !== null || bookingState.coordinates.lng !== null) {
+      updateBooking("coordinates", { lat: null, lng: null });
+    }
   };
 
   // Handle location confirmation (Step 4)
   const handleConfirmLocation = (lat, lng) => {
     updateBooking("coordinates", { lat, lng });
   };
+
+  // Resolve the effective district sent to backend.
+  // "Chennai" → "Chennai North" / "Chennai South" once lat is known.
+  // Everything else passes through as-is.
+  const resolvedDistrict =
+    bookingState.district === "Chennai" && bookingState.coordinates?.lat != null
+      ? resolveChennaiZone(bookingState.coordinates.lat)
+      : bookingState.district;
 
   // Handle date change (Step 5)
   const handleDateChange = (date) => {
@@ -364,7 +385,7 @@ export default function BookingFlowPage() {
       const notesText = bookingState.customerNotes?.trim() || "";
       const payload = {
         serviceType,
-        district: bookingState.district,
+        district: resolvedDistrict,
         customerSnapshot: {
           name: bookingState.customerName,
           phone: bookingState.customerPhone,
@@ -392,6 +413,7 @@ export default function BookingFlowPage() {
         customerNotes: notesText,
         addOnVSH: bookingState.addOnVSH === true,
         addOnVSHPrice: bookingState.addOnVSH === true ? (bookingState.addOnVSHPrice || 588) : 0,
+        addOnVSHRegNo: bookingState.addOnVSH === true ? (bookingState.addOnVSHRegNo || "") : "",
       };
 
       try {
@@ -474,10 +496,13 @@ export default function BookingFlowPage() {
             selectedModel={selectedModel}
             addOnVSH={bookingState.addOnVSH}
             addOnVSHPrice={bookingState.addOnVSHPrice}
+            addOnVSHRegNo={bookingState.addOnVSHRegNo}
             onAddOnToggle={(active) => {
               updateBooking("addOnVSH", active);
               updateBooking("addOnVSHPrice", active ? 588 : 0);
+              if (!active) updateBooking("addOnVSHRegNo", "");
             }}
+            onVSHRegNoChange={(val) => updateBooking("addOnVSHRegNo", val)}
           />
         )}
 
@@ -500,9 +525,10 @@ export default function BookingFlowPage() {
             scheduledSlot={bookingState.scheduledSlot}
             onDateChange={handleDateChange}
             onSlotChange={handleSlotChange}
-            district={bookingState.district}
+            district={resolvedDistrict}
             serviceType={serviceType}
             errors={errors}
+            refreshKey={refreshKey}
           />
         )}
 

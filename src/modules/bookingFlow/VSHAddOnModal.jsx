@@ -1,37 +1,69 @@
+import { useState } from "react";
+import { LuClipboardList, LuBell, LuClock, LuMail, LuTrendingUp } from "react-icons/lu";
 import "./BookingFlow.css";
 
 const ADDON_PRICE = 588;
 
+const BENEFITS = [
+  { icon: LuClipboardList, text: "Complete service & repair history in one place" },
+  { icon: LuBell,          text: "We notify you before purchase if cost differs by brand" },
+  { icon: LuClock,         text: "Delivered within 15 hours" },
+  { icon: LuMail,          text: "Sent to your email with the inspection report" },
+];
+
 export default function VSHAddOnModal({ onAccept, onDecline }) {
+  const [regNo, setRegNo] = useState("");
+
   return (
     <div className="addon-modal-overlay">
       <div className="addon-modal">
-        <h3 className="addon-modal__title">Add a Service</h3>
+
+        {/* Social proof banner */}
+        <div className="addon-modal__social-proof">
+          <LuTrendingUp className="addon-modal__social-proof-icon" size={15} />
+          <span>80% of customers add this to their inspection</span>
+        </div>
+
+        <div className="addon-modal__header">
+          <h3 className="addon-modal__title">Car Service History</h3>
+          <span className="addon-modal__price-badge">+₹{ADDON_PRICE}</span>
+        </div>
         <p className="addon-modal__subtitle">
-          Enhance your inspection with these additional services
+          Know your car's full past before you commit to buying it.
         </p>
 
-        <div className="addon-modal__card">
-          <div className="addon-modal__card-header">
-            <span className="addon-modal__card-name">Car Service History</span>
-            <span className="addon-modal__card-price">+₹{ADDON_PRICE}</span>
-          </div>
-          <ul className="addon-modal__benefits">
-            <li>Check your car's complete service and repair history in one place</li>
-            <li>Service History Cost may differ based on brand, if cost increases we will notify before record purchase</li>
-            <li>It will take 15 hours to get</li>
-            <li>Delivered via email along with your inspection report</li>
-          </ul>
+        <ul className="addon-modal__benefits">
+          {BENEFITS.map((b, i) => (
+            <li key={i} className="addon-modal__benefit-item">
+              <b.icon className="addon-modal__benefit-icon" size={15} />
+              <span className="addon-modal__benefit-text">{b.text}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="addon-modal__reg-field">
+          <label className="addon-modal__reg-label">
+            Vehicle Registration No. <span className="addon-modal__reg-optional">(optional)</span>
+          </label>
+          <input
+            className="addon-modal__reg-input"
+            type="text"
+            placeholder="e.g. TN09AB1234"
+            value={regNo}
+            onChange={(e) => setRegNo(e.target.value.toUpperCase())}
+            maxLength={15}
+          />
         </div>
 
         <div className="addon-modal__actions">
           <button className="addon-modal__decline-btn" onClick={onDecline}>
-            No, Continue
+            No, thanks
           </button>
-          <button className="addon-modal__accept-btn" onClick={onAccept}>
-            Add Service — ₹{ADDON_PRICE}
+          <button className="addon-modal__accept-btn" onClick={() => onAccept(regNo.trim())}>
+            Add — ₹{ADDON_PRICE}
           </button>
         </div>
+
       </div>
     </div>
   );
