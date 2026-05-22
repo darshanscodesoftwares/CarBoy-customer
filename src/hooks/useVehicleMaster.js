@@ -59,6 +59,7 @@ export function useVehicleMaster() {
     loadingBrands,
     loadingModels,
     error,
+    fetchBrands,
     fetchModels,
     getYearOptions,
   };
