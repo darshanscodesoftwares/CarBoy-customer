@@ -390,6 +390,22 @@
   opacity: 0.6;
 }
 
+.slot-card--expired {
+  background: #fafafa;
+  border-color: #FECACA;
+  color: #9CA3AF;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.slot-card__label--expired {
+  color: #EF4444;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
 .slot-card__time {
   font-size: 0.82rem;
   font-weight: 600;
