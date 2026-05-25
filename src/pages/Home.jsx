@@ -15,8 +15,10 @@ import img3 from "../assets/6496.jpg"
 import img4 from "../assets/1309.jpg"
 import img5 from "../assets/16351.jpg"
 import img6 from "../assets/21186.jpg"
-import img7 from "../assets/Forbrand-NewCar.jpeg"
-import img8 from "../assets/ForPre-OwnedUsed-Ca.jpeg"
+// import img7 from "../assets/Forbrand-NewCar.jpeg"
+// import img8 from "../assets/ForPre-OwnedUsed-Ca.jpeg"
+const img7 = "/PDI.png";
+const img8 = "/UCI.png";
 import img9 from "../assets/ServiceHistory.jpeg"
 
 
