@@ -108,23 +108,6 @@ export default function Services() {
             </button>
           </div>
 
-          <div className="service-card1 service-card1--coming-soon">
-            <TiltedCard
-              imageSrc={img2}
-              containerHeight="300px"
-              containerWidth="300px"
-              imageHeight="300px"
-              imageWidth="300px"
-              rotateAmplitude={3}
-              scaleOnHover={1.06}
-              showMobileWarning={false}
-              showTooltip={false}
-              displayOverlayContent={true}
-            />
-            <h4>Buy Used Car (BUC)</h4>
-            <p>Service coming soon...</p>
-          </div>
-
           <div className="service-card1">
             <TiltedCard
               imageSrc={img5}
@@ -148,6 +131,23 @@ export default function Services() {
             >
               view details →
             </button>
+          </div>
+
+          <div className="service-card1 service-card1--coming-soon">
+            <TiltedCard
+              imageSrc={img2}
+              containerHeight="300px"
+              containerWidth="300px"
+              imageHeight="300px"
+              imageWidth="300px"
+              rotateAmplitude={3}
+              scaleOnHover={1.06}
+              showMobileWarning={false}
+              showTooltip={false}
+              displayOverlayContent={true}
+            />
+            <h4>Buy Used Car (BUC)</h4>
+            <p>Service coming soon...</p>
           </div>
 
           <div className="service-card1 service-card1--coming-soon">
