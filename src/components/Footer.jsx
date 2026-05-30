@@ -32,7 +32,7 @@ export default function Footer() {
           <a href="https://youtube.com/@mycarboy_in?si=Kz9XoRI13lXIk_TZ" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
             <FaYoutube />
           </a>
-          <a href="https://wa.me/917010682247" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
+          <a href="https://wa.me/919384820218" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
             <FaWhatsapp />
           </a>
         </div>

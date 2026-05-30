@@ -527,7 +527,7 @@ zero seller influence.
 
       {/* WhatsApp floating button */}
       <a
-        href="https://wa.me/917010682247"
+        href="https://wa.me/919384820218"
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-float"
