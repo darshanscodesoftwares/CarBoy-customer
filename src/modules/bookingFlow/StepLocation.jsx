@@ -29,7 +29,7 @@ export default function StepLocation({
   errors,
   onEnquiry,
 }) {
-  const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore"];
+  const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore", "Tiruchirappalli", "Madurai", "Tiruppur"];
 
   const [mapOpen, setMapOpen] = useState(false);
   const [markerPosition, setMarkerPosition] = useState(null);
@@ -129,6 +129,9 @@ export default function StepLocation({
           <option value="">Select a district</option>
           <option value="Chennai">Chennai</option>
           <option value="Coimbatore">Coimbatore</option>
+          <option value="Tiruchirappalli">Tiruchirappalli</option>
+          <option value="Madurai">Madurai</option>
+          <option value="Tiruppur">Tiruppur</option>
           <option value="Other">Other</option>
         </select>
         {errors.district && (

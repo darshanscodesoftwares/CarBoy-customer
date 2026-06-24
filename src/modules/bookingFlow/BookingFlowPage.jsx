@@ -17,7 +17,7 @@ import VSHBookingFlow from "./VSHBookingFlow";
 import VSHAddOnModal from "./VSHAddOnModal";
 import "./BookingFlow.css";
 
-const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore"];
+const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore", "Tiruchirappalli", "Madurai", "Tiruppur"];
 
 export default function BookingFlowPage() {
   const navigate = useNavigate();
@@ -574,7 +574,7 @@ export default function BookingFlowPage() {
         ) : null}
       </div>
 
-      <EnquiryModal isOpen={showEnquiry} onClose={() => setShowEnquiry(false)} />
+      <EnquiryModal isOpen={showEnquiry} onClose={() => { setShowEnquiry(false); updateBooking("district", ""); }} />
 
       {showAddOnModal && (
         <VSHAddOnModal
