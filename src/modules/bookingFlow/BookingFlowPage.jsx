@@ -17,7 +17,9 @@ import VSHBookingFlow from "./VSHBookingFlow";
 import VSHAddOnModal from "./VSHAddOnModal";
 import "./BookingFlow.css";
 
-const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore", "Tiruchirappalli", "Madurai", "Tiruppur"];
+// Tiruchirappalli on hold — client paused this area
+// const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore", "Tiruchirappalli", "Madurai", "Tiruppur"];
+const SERVICEABLE_DISTRICTS = ["Chennai", "Coimbatore", "Madurai", "Tiruppur"];
 
 export default function BookingFlowPage() {
   const navigate = useNavigate();
