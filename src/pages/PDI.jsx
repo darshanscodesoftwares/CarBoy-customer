@@ -17,7 +17,7 @@ export default function PDI() {
       <Seo
         title="Car PDI Service in Coimbatore & Chennai — New Car Pre-Delivery Inspection | Mycarboy"
         description="Third-party car PDI service in Coimbatore and Chennai. 150+ checkpoint new car pre-delivery inspection covering engine, exterior, electrical, and cosmetic — before you take delivery."
-        keywords="car pdi coimbatore, car pdi service in coimbatore, new car pdi service coimbatore, third party pdi inspection in coimbatore, car pdi service near me, new car pdi service near me, car pdi in chennai, new car pdi service in chennai, third party pdi inspection in chennai, best car inspection service in chennai, vehicle inspection"
+        keywords="car pdi coimbatore, car pdi service in coimbatore, new car pdi service coimbatore, third party pdi inspection in coimbatore, car pdi service near me, new car pdi service near me, car pdi in chennai, new car pdi service in chennai, third party pdi inspection in chennai, best car inspection service in chennai, New Car PDI Tiruppur, Pre Delivery Inspection Tiruppur, New Car PDI Madurai, Pre Delivery Inspection Madurai, vehicle inspection"
         path="/services/pdi"
       />
       {/* ===== HERO SECTION ===== */}

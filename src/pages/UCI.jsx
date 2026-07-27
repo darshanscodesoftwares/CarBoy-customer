@@ -17,7 +17,7 @@ export default function UCI() {
       <Seo
         title="Used Car Inspection in Coimbatore & Chennai — 200+ Point Check | Mycarboy"
         description="Used car inspection service in Coimbatore and Chennai. 200+ checkpoints, OBD scan, accident detection, and background verification before you buy a pre-owned car."
-        keywords="used car inspection service coimbatore, car inspection coimbatore, car inspection services coimbatore, car inspection chennai, usedcar inspection service in chennai, used car inspection service in chennai, best car inspection service in chennai, used cars, used car dealers tamilnadu, car evaluation service, vehicle inspection"
+        keywords="used car inspection service coimbatore, car inspection coimbatore, car inspection services coimbatore, car inspection chennai, usedcar inspection service in chennai, used car inspection service in chennai, best car inspection service in chennai, used cars, used car dealers tamilnadu, car evaluation service, Used Car Inspection Tiruppur, Pre Purchase Car Inspection Tiruppur, Second Hand Car Inspection Tiruppur, Used Car Expert Tiruppur, Car Inspection Service Tiruppur, Car Buying Consultant Tiruppur, Car Verification Tiruppur, best car inspection service in Tiruppur, Independent Car Inspection Tiruppur, Used Car Inspection Madurai, Pre Purchase Car Inspection Madurai, Second Hand Car Inspection Madurai, Used Car Expert Madurai, Car Inspection Service Madurai, Car Buying Consultant Madurai, Car Verification Madurai, Independent Car Inspection Madurai, vehicle inspection"
         path="/services/uci"
       />
       {/* ===== HERO SECTION ===== */}
