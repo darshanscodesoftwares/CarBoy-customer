@@ -70,7 +70,10 @@ export default function StepDateTime({
     const normalized = normalizeSlot(slotName);
     const found = slotData.slots.find((s) => normalizeSlot(s.slot) === normalized);
     if (!found) return "available";
-    return found.available ? "available" : "full";
+    if (found.available) return "available";
+    // Full because of a temporary hold (someone on the payment screen) vs a real
+    // paid booking → "reserved" lets us label it differently.
+    return found.reserved ? "reserved" : "full";
   };
 
   const isSlotExpired = (slotName) => {
@@ -93,7 +96,8 @@ export default function StepDateTime({
   // clear it so the user must pick again.
   useEffect(() => {
     if (!scheduledSlot) return;
-    if (getSlotStatus(scheduledSlot) === "full" || isSlotExpired(scheduledSlot)) {
+    const st = getSlotStatus(scheduledSlot);
+    if (st === "full" || st === "reserved" || isSlotExpired(scheduledSlot)) {
       onSlotChange("");
     }
   }, [slotData, scheduledSlot, scheduledDate]);
@@ -140,19 +144,21 @@ export default function StepDateTime({
                 const status = getSlotStatus(slot);
                 const isSelected = scheduledSlot === slot;
                 const isFull = status === "full";
-                const isExpired = !isFull && isSlotExpired(slot);
-                const isDisabled = isFull || isExpired;
+                const isReserved = status === "reserved";
+                const isExpired = !isFull && !isReserved && isSlotExpired(slot);
+                const isDisabled = isFull || isReserved || isExpired;
 
                 return (
                   <button
                     key={slot}
                     type="button"
-                    className={`slot-card ${isSelected ? "slot-card--selected" : ""} ${isFull ? "slot-card--full" : ""} ${isExpired ? "slot-card--expired" : ""}`}
+                    className={`slot-card ${isSelected ? "slot-card--selected" : ""} ${(isFull || isReserved) ? "slot-card--full" : ""} ${isExpired ? "slot-card--expired" : ""}`}
                     disabled={isDisabled}
                     onClick={() => onSlotChange(slot)}
                   >
                     <span className="slot-card__time">{slot}</span>
                     {isFull && <span className="slot-card__label">Fully Booked</span>}
+                    {isReserved && <span className="slot-card__label">Reserved</span>}
                     {isExpired && <span className="slot-card__label slot-card__label--expired">Expired</span>}
                   </button>
                 );

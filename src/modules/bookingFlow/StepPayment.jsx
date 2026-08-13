@@ -15,6 +15,8 @@ export default function StepPayment({
   requestId,
   paymentStatus,
   paymentError,
+  onChooseAnotherSlot,
+  onSlotExpired,
 }) {
   const { user } = useAuth();
   const [showPaymentModal, setShowPaymentModal] = useState(false);
@@ -373,6 +375,14 @@ export default function StepPayment({
             }
           }}
           onClose={() => setShowPaymentModal(false)}
+          onChooseAnotherSlot={() => {
+            setShowPaymentModal(false);
+            onChooseAnotherSlot?.();
+          }}
+          onSlotExpired={() => {
+            setShowPaymentModal(false);
+            onSlotExpired?.();
+          }}
         />
       )}
     </div>
