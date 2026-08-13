@@ -550,6 +550,17 @@ export default function BookingFlowPage() {
             requestId={requestId}
             paymentStatus={paymentStatus}
             paymentError={paymentError}
+            onChooseAnotherSlot={() => setCurrentStep(5)}
+            onSlotExpired={() => {
+              // Hold expired → go back to Location (step 1) and hard-refresh so
+              // the whole flow + slot availability reload clean. Persist step 1
+              // first, else the reload would restore the saved Payment step.
+              try {
+                const saved = JSON.parse(sessionStorage.getItem("booking_progress") || "{}");
+                sessionStorage.setItem("booking_progress", JSON.stringify({ ...saved, currentStep: 1 }));
+              } catch { /* ignore — reload still proceeds */ }
+              window.location.reload();
+            }}
           />
         )}
       </div>
