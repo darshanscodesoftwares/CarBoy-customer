@@ -20,7 +20,7 @@ export async function createPaymentOrder(requestId, paymentType = "FULL", coupon
 /**
  * Release a Coimbatore slot hold (best-effort). Called when the customer closes
  * the Razorpay window without paying, so the slot frees for the next customer
- * immediately instead of waiting for the 2-minute hold to expire.
+ * immediately instead of waiting for the 5-minute hold to expire.
  */
 export async function releaseSlotHold(requestNumber) {
   if (!requestNumber) return;
@@ -57,11 +57,11 @@ export function initiateRazorpayCheckout({
       return;
     }
 
-    // Auto-close after the slot hold (2 min) expires. This prevents the
+    // Auto-close after the slot hold (5 min) expires. This prevents the
     // "stale Razorpay window" double booking: if the customer keeps Razorpay
     // open past the hold, the slot may have been booked by someone else — so we
     // force-close the window before they can pay on a lapsed reservation.
-    const HOLD_TIMEOUT_MS = 2 * 60 * 1000;
+    const HOLD_TIMEOUT_MS = 5 * 60 * 1000;
     let expiryTimer = null;
     const clearExpiry = () => {
       if (expiryTimer) clearTimeout(expiryTimer);
@@ -116,7 +116,7 @@ export function initiateRazorpayCheckout({
         ondismiss: function () {
           clearExpiry();
           // Customer closed Razorpay without paying → free the held slot right
-          // away so the next customer isn't stuck waiting for the 2-min hold.
+          // away so the next customer isn't stuck waiting for the 5-min hold.
           releaseSlotHold(requestNumber);
           reject(new Error("Payment cancelled by user"));
         },
