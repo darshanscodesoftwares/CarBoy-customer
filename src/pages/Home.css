@@ -612,7 +612,7 @@
 .vt-thumb {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transition: transform 0.4s ease;
 }
@@ -645,7 +645,7 @@
 .vt-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -723,10 +723,10 @@
   border: 2px solid rgba(255,255,255,0.1);
   padding: 0;
   cursor: pointer;
-  background: rgba(255,255,255,0.05);
+  background: #000;
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.vt-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vt-thumb-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .vt-thumb-btn-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #0d745e55, #1a4a3a55); }
 .vt-thumb-btn--active {
   border-color: #0d745e;
