@@ -72,8 +72,9 @@ export default function Contact() {
               <FaPhoneAlt />
             </div>
             <div>
-              <h4>Our Workshop</h4>
+              <h4>Contact Us</h4>
               <p>+91 93848-20218</p>
+              <p><a href="mailto:operations@mycarboy.in">operations@mycarboy.in</a></p>
             </div>
           </div>
 
@@ -83,7 +84,7 @@ export default function Contact() {
             </div>
             <div>
               <h4>Head Office</h4>
-              <p>161, Big Bazaar Street, TownHall, Coimbatore-641001</p>
+              <p>410, 4th Floor, Maruti Towers, Trichy Road, Coimbatore – 641018</p>
             </div>
           </div>
 

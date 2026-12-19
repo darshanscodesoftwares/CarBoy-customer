@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import "./App.css";
 
 import { Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
@@ -32,6 +32,15 @@ export default function App() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [locked, setLocked] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
+  useLayoutEffect(() => {
+    const isInspectionServicePage = /^\/services\/(pdi|uci|vsh)\/?$/.test(pathname);
+    window.history.scrollRestoration = isInspectionServicePage ? "manual" : "auto";
+
+    if (isInspectionServicePage) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileServicesOpen) return;

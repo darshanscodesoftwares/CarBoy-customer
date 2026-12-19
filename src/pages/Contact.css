@@ -68,6 +68,16 @@
   opacity: 0.75;
 }
 
+.contact-box a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-box a:hover {
+  color: #0d745e;
+  text-decoration: underline;
+}
+
 /* ---------- RIGHT SIDE ---------- */
 .contact-right {
   width: 60%;

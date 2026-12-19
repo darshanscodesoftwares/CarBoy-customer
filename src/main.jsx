@@ -10,6 +10,10 @@ import BookingSelectionProvider from "./components/BookingSelectionProvider";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
 
+if (/^\/services\/(pdi|uci|vsh)\/?$/.test(window.location.pathname)) {
+  window.history.scrollRestoration = "manual";
+}
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <HelmetProvider>
     <BrowserRouter>
