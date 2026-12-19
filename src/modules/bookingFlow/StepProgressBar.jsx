@@ -1,9 +1,9 @@
 import { FiCheck } from "react-icons/fi";
 
 const STEPS = [
-  { number: 1, label: "Location" },
-  { number: 2, label: "Car Details" },
-  { number: 3, label: "Pricing" },
+  { number: 1, label: "Car Details" },
+  { number: 2, label: "Pricing" },
+  { number: 3, label: "Location" },
   { number: 4, label: "Your Info" },
   { number: 5, label: "Date & Time" },
   { number: 6, label: "Payment" },

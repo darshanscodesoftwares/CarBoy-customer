@@ -10,8 +10,8 @@ import { FiEdit2 } from "react-icons/fi";
 import "./Profile.css";
 
 const SERVICE_LABELS = {
-  PDI: "Pre-Delivery Inspection",
-  UCI: "Used Car Inspection",
+  PDI: "Pre-Delivery Inspection (PDI)",
+  UCI: "Used Car Inspection (UCI)",
   VSH: "Vehicle Service History",
 };
 

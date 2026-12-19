@@ -7,7 +7,7 @@ import "./Services.css";
 import img2 from "../assets/20980.jpg";
 // import img3 from "../assets/6496.jpg";
 import img4 from "../assets/1309.jpg";
-import img5 from "../assets/16351.jpg";
+
 // import img6 from "../assets/21186.jpg";
 // import img7 from "../assets/Forbrand-NewCar.jpeg";
 // import img8 from "../assets/ForPre-OwnedUsed-Ca.jpeg";
@@ -20,7 +20,7 @@ export default function Services() {
     <>
       <Seo
         title="Car Inspection Services | Mycarboy"
-        description="PDI, UCI, and Vehicle Service History — all the car inspection services Mycarboy offers across Coimbatore and Chennai."
+        description="Pre-Delivery Inspection (PDI), Used Car Inspection (UCI), and Vehicle Service History — all the car inspection services Mycarboy offers across Coimbatore and Chennai."
         keywords="car inspection services, vehicle inspection, car evaluation service, car inspection coimbatore, car inspection chennai"
         path="/services"
       />
@@ -67,7 +67,7 @@ export default function Services() {
               showTooltip={false}
               displayOverlayContent={true}
             />
-            <h4>Used-Car Inspection (UCI)</h4>
+            <h4>Used Car Inspection (UCI)</h4>
             <p>
               Know the Car's Condition Before You Pay. Get a 360° deep-dive
               inspection to avoid costly post-purchase surprises and hidden
@@ -108,30 +108,7 @@ export default function Services() {
             </button>
           </div>
 
-          <div className="service-card1">
-            <TiltedCard
-              imageSrc={img5}
-              containerHeight="300px"
-              containerWidth="300px"
-              imageHeight="300px"
-              imageWidth="300px"
-              rotateAmplitude={3}
-              scaleOnHover={1.06}
-              showMobileWarning={false}
-              showTooltip={false}
-              displayOverlayContent={true}
-            />
-            <h4>Sell Your Car (SYC)</h4>
-            <p>
-              Ready to sell your car? Get a professional evaluation with transparent pricing. Our experts will assess your vehicle and provide you with a fair market offer.
-            </p>
-            <button
-              className="service-readmore"
-              onClick={() => (window.location.href = "/services/syc")}
-            >
-              view details →
-            </button>
-          </div>
+          {/* Sell Your Car is temporarily hidden. */}
 
           <div className="service-card1 service-card1--coming-soon">
             <TiltedCard

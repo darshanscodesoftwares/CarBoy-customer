@@ -4,7 +4,7 @@ const SITE_URL = "https://mycarboy.in";
 const BRAND = "Mycarboy";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/MCboy%20Logo.png`;
 const DEFAULT_DESCRIPTION =
-  "Mycarboy offers expert car inspection, PDI, used-car evaluation, and vehicle service history checks across Coimbatore and Chennai.";
+  "Mycarboy offers Pre-Delivery Inspection (PDI), Used Car Inspection (UCI), used-car evaluation, and vehicle service history checks across Coimbatore and Chennai.";
 
 export default function Seo({
   title,

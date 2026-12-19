@@ -1,3 +1,4 @@
+import { getServiceLabel } from "../../utils/serviceLabels";
 export default function StepPricing({
   serviceType,
   vehicleBrand,
@@ -23,15 +24,15 @@ export default function StepPricing({
       <div className="booking-flow__pricing-card">
         <div className="booking-flow__pricing-row">
           <span className="booking-flow__pricing-label">Service Type:</span>
-          <span className="booking-flow__pricing-value">{serviceType}</span>
+          <span className="booking-flow__pricing-value">{getServiceLabel(serviceType)}</span>
         </div>
 
-        <div className="booking-flow__pricing-row">
+        {vehicleModel && <div className="booking-flow__pricing-row">
           <span className="booking-flow__pricing-label">Vehicle:</span>
           <span className="booking-flow__pricing-value">
             {vehicleBrand} {vehicleModel} ({vehicleYear})
           </span>
-        </div>
+        </div>}
 
         <div className="booking-flow__pricing-divider" />
 
@@ -39,7 +40,7 @@ export default function StepPricing({
           <>
             <div className="booking-flow__pricing-row">
               <span className="booking-flow__pricing-label">
-                {serviceType === "UCI" ? "Used Car Inspection" : "Inspection Price"}:
+                {serviceType === "UCI" ? "Used Car Inspection (UCI)" : "Inspection Price"}:
               </span>
               <span className="booking-flow__pricing-value">₹{basePrice.toLocaleString("en-IN")}</span>
             </div>
@@ -80,7 +81,7 @@ export default function StepPricing({
               Inspection Price:
             </span>
             <span className="booking-flow__pricing-value booking-flow__pricing-value--bold">
-              Pricing on request
+              {vehicleModel ? "Pricing on request" : "Available after selecting your car"}
             </span>
           </div>
         )}
@@ -92,7 +93,7 @@ export default function StepPricing({
       </div>
 
       {/* UCI add-on toggle — always visible so user can change their mind */}
-      {serviceType === "UCI" && basePrice > 0 && onAddOnToggle && (
+      {serviceType === "UCI" && onAddOnToggle && (
         <div className="addon-toggle">
           {addOnVSH ? (
             <div className="addon-toggle__active" style={{ flexDirection: "column", alignItems: "stretch" }}>

@@ -73,7 +73,8 @@
   color: #fff;
   border-radius: 12px;
   padding: 10px 0;
-  width: 250px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
   display: flex;
   flex-direction: column;
 
@@ -100,7 +101,9 @@
 .services-dropdown li {
   padding: 12px 18px;
   font-size: 15px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
   transition:
     background 0.35s ease,
     color 0.35s ease,
@@ -221,6 +224,46 @@
   z-index: 201;
 }
 
+.mobile-nav-actions {
+  display: none;
+}
+
+.floating-social {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.floating-social a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 26px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #0003;
+}
+
+.floating-social__instagram {
+  background: linear-gradient(135deg, #833ab4, #e1306c, #f77737);
+}
+
+.floating-social__whatsapp {
+  background: #25d366;
+}
+
+.floating-social a:focus-visible,
+.mobile-profile:focus-visible {
+  outline: 3px solid #0d745e;
+  outline-offset: 3px;
+}
+
 /* Mobile overlay */
 .mobile-overlay {
   display: none;
@@ -235,6 +278,42 @@
 
 /* ========== MOBILE NAV (768px and below) ========== */
 @media (max-width: 768px) {
+  .mobile-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mobile-profile {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #0d745e;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .mobile-profile svg {
+    font-size: 20px;
+  }
+
+  .nav-links .nav-auth {
+    display: none;
+  }
+
+  .floating-social {
+    right: 14px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .floating-social a {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
   .navbar {
     padding: 14px 20px;
   }
@@ -430,4 +509,60 @@
     padding: 5px 16px 5px 5px;
     align-self: flex-start;
   }
+}
+
+/* Bottom navigation replaces the mobile sidebar. */
+.mobile-bottom-nav { display: none; }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-bottom-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 150;
+    display: flex;
+    align-items: stretch;
+    background: #fff;
+    border-top: 1px solid #e1eee8;
+    box-shadow: 0 -4px 18px rgba(17, 70, 51, 0.08);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-bottom-nav a {
+    flex: 1;
+    min-width: 0;
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #61736b;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .mobile-bottom-nav a svg { font-size: 21px; }
+  .mobile-bottom-nav a.active,
+  .mobile-bottom-nav a.active svg { color: #0d745e; }
+  .mobile-bottom-nav a:focus-visible { outline: 2px solid #0d745e; outline-offset: -3px; }
+  .app-container { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .floating-social { bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
+
+.mobile-services-overlay { display: none; }
+@media (max-width: 768px) {
+  .mobile-services-trigger {
+    display: flex; align-items: center; gap: 6px; padding: 8px 0;
+    border: 0; background: transparent; color: #0d745e;
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .mobile-services-trigger svg { font-size: 21px; }
+  .mobile-services-trigger.is-active, .mobile-services-trigger.is-active svg { color: #0d745e; }
+  .mobile-services-overlay { position: fixed; inset: 0; z-index: 250; display: flex; justify-content: flex-end; background: #0006; }
+  .mobile-services-panel { width: min(320px, 85vw); height: 100%; overflow-y: auto; background: #fff; box-shadow: -8px 0 24px #0002; }
+  .mobile-services-panel__header { display: flex; align-items: center; justify-content: space-between; padding: 24px 20px 14px; border-bottom: 1px solid #e7efeb; }
+  .mobile-services-panel__header h2 { margin: 0; font-size: 20px; color: #153d33; }
+  .mobile-services-panel__header button { display: grid; place-items: center; border: 0; background: transparent; color: #153d33; font-size: 26px; cursor: pointer; }
+  .mobile-services-panel nav { display: flex; flex-direction: column; padding: 8px 20px; }
+  .mobile-services-panel nav a { padding: 18px 0; border-bottom: 1px solid #edf2ef; color: #1a3028; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .mobile-services-trigger:focus-visible, .mobile-services-panel a:focus-visible, .mobile-services-panel button:focus-visible { outline: 2px solid #0d745e; outline-offset: 3px; }
 }

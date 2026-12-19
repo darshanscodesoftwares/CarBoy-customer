@@ -1,3 +1,4 @@
+import { getServiceLabel } from "../../utils/serviceLabels";
 import { useState } from "react";
 import api from "../../services/api";
 import { useAuth } from "../../contexts/AuthContext";
@@ -88,7 +89,7 @@ export default function StepPayment({
           <h3>Service Information</h3>
           <div className="booking-flow__summary-row">
             <span>Service Type:</span>
-            <strong>{serviceType}</strong>
+            <strong>{getServiceLabel(serviceType)}</strong>
           </div>
         </div>
 

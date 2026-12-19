@@ -69,7 +69,10 @@ export default function BookingFlowPage() {
   const [currentStep, setCurrentStep] = useState(() => {
     const saved = sessionStorage.getItem("booking_progress");
     if (saved) {
-      try { return JSON.parse(saved).currentStep || 1; } catch { return 1; }
+      try {
+        const progress = JSON.parse(saved);
+        return progress.stepOrderVersion !== 3 && progress.currentStep <= 3 ? 1 : (progress.currentStep || 1);
+      } catch { return 1; }
     }
     return 1;
   });
@@ -87,7 +90,6 @@ export default function BookingFlowPage() {
   const [paymentStatus] = useState(null);
   const [paymentError, setPaymentError] = useState(null);
   const [showAddOnModal, setShowAddOnModal] = useState(false);
-  const [addOnModalShown, setAddOnModalShown] = useState(false);
   // Refresh counter — bumps every time currentStep changes so slot
   // availability re-fetches on each back/forward navigation.
   const [refreshKey, setRefreshKey] = useState(0);
@@ -101,6 +103,7 @@ export default function BookingFlowPage() {
       bookingState,
       currentStep,
       serviceType,
+      stepOrderVersion: 3,
     }));
   }, [bookingState, currentStep, serviceType]);
 
@@ -111,27 +114,19 @@ export default function BookingFlowPage() {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Show VSH add-on modal when entering step 3 for UCI (once per session)
-  useEffect(() => {
-    if (currentStep === 3 && serviceType === "UCI" && !addOnModalShown) {
-      setShowAddOnModal(true);
+  const handleAddOnDecision = (accepted, regNo = "") => {
+    const updatedBooking = {
+      ...bookingState,
+      addOnVSH: accepted,
+      addOnVSHPrice: accepted ? 588 : 0,
+      addOnVSHRegNo: accepted ? regNo : "",
+    };
+    setBookingState(updatedBooking);
+    setShowAddOnModal(false);
+    if (!accepted) {
+      setCurrentStep(3);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [currentStep, serviceType, addOnModalShown]);
-
-  const handleAddOnAccept = (regNo = "") => {
-    updateBooking("addOnVSH", true);
-    updateBooking("addOnVSHPrice", 588);
-    updateBooking("addOnVSHRegNo", regNo);
-    setShowAddOnModal(false);
-    setAddOnModalShown(true);
-  };
-
-  const handleAddOnDecline = () => {
-    updateBooking("addOnVSH", false);
-    updateBooking("addOnVSHPrice", 0);
-    updateBooking("addOnVSHRegNo", "");
-    setShowAddOnModal(false);
-    setAddOnModalShown(true);
   };
 
   const currentYear = useMemo(() => new Date().getFullYear(), []);
@@ -187,7 +182,7 @@ export default function BookingFlowPage() {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const maxYear = currentYear + 1;
 
-    if (step === 1) {
+    if (step === 3) {
       if (!bookingState.district) {
         nextErrors.district = "District is required.";
       }
@@ -223,7 +218,7 @@ export default function BookingFlowPage() {
       }
     }
 
-    if (step === 2) {
+    if (step === 1) {
       if (!bookingState.vehicleBrandId) {
         nextErrors.vehicleBrand = "Brand is required.";
       }
@@ -273,16 +268,25 @@ export default function BookingFlowPage() {
     return Object.keys(nextErrors).length === 0;
   };
 
+  const advanceFromLocation = (nextBooking = bookingState) => {
+    if (!isAuthenticated) {
+      sessionStorage.setItem("booking_draft", JSON.stringify({ bookingState: nextBooking, serviceType }));
+      navigate("/login?return=/book-inspection");
+      return;
+    }
+    setCurrentStep(4);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   // Handle next step
   const handleNext = () => {
     if (validateStep(currentStep)) {
-      // Gate at step 3 → 4: require login
-      if (currentStep === 3 && !isAuthenticated) {
-        sessionStorage.setItem(
-          "booking_draft",
-          JSON.stringify({ bookingState, serviceType })
-        );
-        navigate("/login?return=/book-inspection");
+      if (currentStep === 2 && serviceType === "UCI" && !bookingState.addOnVSH && selectedModel?.price > 0) {
+        setShowAddOnModal(true);
+        return;
+      }
+      if (currentStep === 3) {
+        advanceFromLocation();
         return;
       }
       if (currentStep < 6) {
@@ -308,7 +312,7 @@ export default function BookingFlowPage() {
     }
   };
 
-  // Handle location change (Step 1)
+  // Handle location change (Step 3)
   const handleDistrictChange = (district) => {
     updateBooking("district", district);
     if (SERVICEABLE_DISTRICTS.includes(district)) {
@@ -318,7 +322,7 @@ export default function BookingFlowPage() {
     }
   };
 
-  // Handle brand change (Step 2)
+  // Handle brand change (Step 1)
   const handleBrandChange = (brandId, brandName) => {
     updateBooking("vehicleBrandId", brandId);
     updateBooking("vehicleBrand", brandName);
@@ -326,13 +330,13 @@ export default function BookingFlowPage() {
     updateBooking("vehicleModel", "");
   };
 
-  // Handle model change (Step 2)
+  // Handle model change (Step 1)
   const handleModelChange = (modelId, modelName) => {
     updateBooking("vehicleModelId", modelId);
     updateBooking("vehicleModel", modelName);
   };
 
-  // Handle year change (Step 2)
+  // Handle year change (Step 1)
   const handleYearChange = (year) => {
     updateBooking("vehicleYear", year);
   };
@@ -446,7 +450,7 @@ export default function BookingFlowPage() {
     <div className="booking-flow">
       <header className="booking-flow__header">
         <span className="booking-flow__service-badge">
-          {serviceType === "PDI" ? "Pre-Delivery Inspection (PDI)" : "Used-Car Inspection (UCI)"}
+          {serviceType === "PDI" ? "Pre-Delivery Inspection (PDI)" : "Used Car Inspection (UCI)"}
         </span>
         <h1>Book Your Inspection</h1>
         <p>Fill in the details to schedule your inspection.</p>
@@ -455,7 +459,7 @@ export default function BookingFlowPage() {
       <StepProgressBar currentStep={currentStep} onStepClick={handleStepClick} />
 
       <div className="booking-flow__content">
-        {currentStep === 1 && (
+        {currentStep === 3 && (
           <StepLocation
             district={bookingState.district}
             locationAddress={bookingState.locationAddress}
@@ -468,7 +472,7 @@ export default function BookingFlowPage() {
           />
         )}
 
-        {currentStep === 2 && (
+        {currentStep === 1 && (
           <StepCarDetails
             vehicleBrandId={bookingState.vehicleBrandId}
             vehicleBrand={bookingState.vehicleBrand}
@@ -489,7 +493,7 @@ export default function BookingFlowPage() {
           />
         )}
 
-        {currentStep === 3 && (
+        {currentStep === 2 && (
           <StepPricing
             serviceType={serviceType}
             vehicleBrand={bookingState.vehicleBrand}
@@ -552,12 +556,12 @@ export default function BookingFlowPage() {
             paymentError={paymentError}
             onChooseAnotherSlot={() => setCurrentStep(5)}
             onSlotExpired={() => {
-              // Hold expired → go back to Location (step 1) and hard-refresh so
-              // the whole flow + slot availability reload clean. Persist step 1
+              // Hold expired → go back to Location (step 3) and hard-refresh so
+              // the whole flow + slot availability reload clean. Persist step 3
               // first, else the reload would restore the saved Payment step.
               try {
                 const saved = JSON.parse(sessionStorage.getItem("booking_progress") || "{}");
-                sessionStorage.setItem("booking_progress", JSON.stringify({ ...saved, currentStep: 1 }));
+                sessionStorage.setItem("booking_progress", JSON.stringify({ ...saved, currentStep: 3, stepOrderVersion: 3 }));
               } catch { /* ignore — reload still proceeds */ }
               window.location.reload();
             }}
@@ -591,8 +595,8 @@ export default function BookingFlowPage() {
 
       {showAddOnModal && (
         <VSHAddOnModal
-          onAccept={handleAddOnAccept}
-          onDecline={handleAddOnDecline}
+          onAccept={(regNo) => handleAddOnDecision(true, regNo)}
+          onDecline={() => handleAddOnDecision(false)}
         />
       )}
     </div>

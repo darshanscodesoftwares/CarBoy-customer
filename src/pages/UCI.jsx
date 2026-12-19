@@ -1,42 +1,42 @@
 import "./UCI.css";
 import Footer from "../components/Footer";
 import Seo from "../components/Seo";
-import { useNavigate } from "react-router-dom";
+import { useBookingSelection } from "../contexts/BookingSelectionContext";
 import { FaArrowLeft, FaFilePdf, FaDownload } from "react-icons/fa";
 
-import heroImg from "../assets/4309.jpg";
-import img1 from "../assets/1309.jpg";
-import img2 from "../assets/20980.jpg";
+import heroImg from "../assets/uci-garage-inspection.png";
+import img1 from "../assets/uci-engine-inspection.webp";
+import img2 from "../assets/uci-buyer-report.webp";
 
 export default function UCI() {
-  const navigate = useNavigate();
+  const openBooking = useBookingSelection();
   const sampleReportUrl = "/sample-reports/uci-sample-report.pdf";
 
   return (
     <>
       <Seo
-        title="Used Car Inspection in Coimbatore & Chennai — 200+ Point Check | Mycarboy"
+        title="Used Car Inspection (UCI) in Coimbatore & Chennai — 200+ Point Check | Mycarboy"
         description="Used car inspection service in Coimbatore and Chennai. 200+ checkpoints, OBD scan, accident detection, and background verification before you buy a pre-owned car."
-        keywords="used car inspection service coimbatore, car inspection coimbatore, car inspection services coimbatore, car inspection chennai, usedcar inspection service in chennai, used car inspection service in chennai, best car inspection service in chennai, used cars, used car dealers tamilnadu, car evaluation service, Used Car Inspection Tiruppur, Pre Purchase Car Inspection Tiruppur, Second Hand Car Inspection Tiruppur, Used Car Expert Tiruppur, Car Inspection Service Tiruppur, Car Buying Consultant Tiruppur, Car Verification Tiruppur, best car inspection service in Tiruppur, Independent Car Inspection Tiruppur, Used Car Inspection Madurai, Pre Purchase Car Inspection Madurai, Second Hand Car Inspection Madurai, Used Car Expert Madurai, Car Inspection Service Madurai, Car Buying Consultant Madurai, Car Verification Madurai, Independent Car Inspection Madurai, vehicle inspection"
+        keywords="used car inspection service coimbatore, car inspection coimbatore, car inspection services coimbatore, car inspection chennai, usedcar inspection service in chennai, used car inspection service in chennai, best car inspection service in chennai, used cars, used car dealers tamilnadu, car evaluation service, Used Car Inspection (UCI) Tiruppur, Pre Purchase Car Inspection Tiruppur, Second Hand Car Inspection Tiruppur, Used Car Expert Tiruppur, Car Inspection Service Tiruppur, Car Buying Consultant Tiruppur, Car Verification Tiruppur, best car inspection service in Tiruppur, Independent Car Inspection Tiruppur, Used Car Inspection (UCI) Madurai, Pre Purchase Car Inspection Madurai, Second Hand Car Inspection Madurai, Used Car Expert Madurai, Car Inspection Service Madurai, Car Buying Consultant Madurai, Car Verification Madurai, Independent Car Inspection Madurai, vehicle inspection"
         path="/services/uci"
       />
       {/* ===== HERO SECTION ===== */}
       <section className="uci-hero">
-        <img src={heroImg} className="uci-hero-img" alt="Used Car Inspection" />
+        <img src={heroImg} className="uci-hero-img" alt="Used Car Inspection (UCI)" />
 
         <div className="uci-hero-content">
           <button className="uci-back-btn" onClick={() => window.history.back()}>
             <FaArrowLeft /> Back
           </button>
 
-          <h1 className="uci-title">Used Car Inspection</h1>
+          <h1 className="uci-title">Used Car Inspection (UCI)</h1>
           <p className="uci-subtitle">
             Comprehensive 200+ point inspection for pre-owned vehicles
           </p>
 
           <button
             className="uci-book-btn"
-            onClick={() => navigate("/book-inspection?type=UCI")}
+            onClick={() => openBooking("UCI")}
           >
             Book Inspection Now →
           </button>
@@ -96,24 +96,24 @@ export default function UCI() {
         <div className="uci-right">
           <div className="uci-card">
             <h4>Service Duration:</h4>
-            <p>60min Approx</p>
+            <p><strong>2 hours</strong> (1 hour for inspection + 1 hour for report generation)</p>
 
             <h4>Report Delivery:</h4>
-            <p>2hrs</p>
+            <p>Sent to your e-mail within <strong>1 hour</strong> after the inspection is completed.</p>
 
             <h4>Location:</h4>
-            <p>Chennai & Coimbatore</p>
+            <p>Chennai, Coimbatore & Tiruppur</p>
 
             <button
               className="uci-book-btn"
-              onClick={() => navigate("/book-inspection?type=UCI")}
+              onClick={() => openBooking("UCI")}
             >
-              Book Now
+              Book Inspection Now →
             </button>
           </div>
 
-          <img src={img1} alt="UCI Side" className="uci-side-img" />
-          <img src={img2} alt="UCI Side" className="uci-side-img" />
+          <img src={img1} alt="Used Car Inspection (UCI)" className="uci-side-img" />
+          <img src={img2} alt="Used Car Inspection (UCI)" className="uci-side-img" />
         </div>
       </section>
 
@@ -121,7 +121,7 @@ export default function UCI() {
       <section className="uci-sample-report">
         <div className="uci-sample-report__content">
           <span className="uci-sample-report__eyebrow">Sample Report</span>
-          <h2>Preview a real UCI report before booking</h2>
+          <h2>Preview a real Used Car Inspection (UCI) report before booking</h2>
           <p>
             Download the sample PDF to see the report layout, inspection
             categories, and the kind of notes customers receive after the check.
@@ -131,7 +131,7 @@ export default function UCI() {
         <a
           className="uci-sample-report__link"
           href={sampleReportUrl}
-          download="MYCARBOY-UCI-Sample-Report.pdf"
+          download="MYCARBOY-Used-Car-Inspection-Sample-Report.pdf"
         >
           <FaFilePdf size={18} />
           <span>Download Sample PDF</span>
@@ -153,7 +153,7 @@ export default function UCI() {
         }}
       >
         <h3 style={{ fontSize: "13px", fontWeight: 600, color: "#777", margin: "0 0 8px" }}>
-          Used Car Inspection in Coimbatore &amp; Chennai
+          Used Car Inspection (UCI) in Coimbatore &amp; Chennai
         </h3>
         <p style={{ margin: "0 0 8px" }}>
           Mycarboy's used car inspection service in Coimbatore and Chennai uses OBD scanners, paint-thickness gauges, and a 200+ point checklist to expose what a test drive cannot. Buying privately or from a used car dealer in Tamil Nadu? A clean exterior often hides accident history, frame damage, flood damage, or odometer tampering — our car inspection services in Coimbatore and Chennai catch them before you pay.
@@ -168,7 +168,7 @@ export default function UCI() {
         <h2>Frequently Asked Questions</h2>
 
         <details>
-          <summary>What exactly is a Used Car Inspection?</summary>
+          <summary>What exactly is a Used Car Inspection (UCI)?</summary>
           <p>It is a comprehensive physical and digital evaluation of a pre-owned vehicle to identify hidden mechanical, structural, or electrical issues before a purchase.</p>
         </details>
 

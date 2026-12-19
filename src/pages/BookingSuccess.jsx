@@ -12,7 +12,7 @@ const CONTENT = {
     icon: "✅",
     title: "Booking Submitted Successfully",
     subtitle: null,
-    description: "Our team will review your request and assign an Inspection Expert. You'll be notified once confirmed.",
+    description: "Your inspection slot has been reserved. Our inspection executive will call you 30 minutes before your scheduled slot time.",
   },
 };
 

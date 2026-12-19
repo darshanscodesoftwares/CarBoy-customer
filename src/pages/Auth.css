@@ -492,3 +492,35 @@
     font-size: 1.25rem;
   }
 }
+
+.auth-card__password {
+  position: relative;
+}
+
+.auth-card__field .auth-card__password input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 48px;
+}
+
+.auth-card__password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #526561;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.auth-card__password-toggle:focus-visible {
+  outline: 2px solid #347b65;
+  outline-offset: -3px;
+}

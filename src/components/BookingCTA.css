@@ -1,0 +1,128 @@
+.home-page .home-booking {
+  position: sticky;
+  top: 80px;
+  z-index: 90;
+  margin: 16px 28px 32px;
+  pointer-events: none;
+}
+
+.home-booking__position {
+  position: relative;
+  left: 50%;
+  translate: -50% 0;
+  scale: 1;
+  transform-origin: right center;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.home-booking--docked .home-booking__position {
+  left: 100%;
+  translate: -100% 0;
+  scale: 0.72;
+}
+
+.home-booking__flight[data-merged="true"] {
+  visibility: hidden;
+}
+
+.home-booking__button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 328px;
+  max-width: 100%;
+  min-height: 72px;
+  padding: 12px 16px;
+  border: 1px solid #c5e3d8;
+  border-radius: 12px;
+  background: #fff;
+  color: #0d745e;
+  box-shadow: 0 3px 12px #07544114;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.home-booking__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(15px, 4.5vw, 19px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.home-booking__locations {
+  margin-top: 5px;
+  color: #3a6559;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.home-booking__arrow {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: #e6f6ed;
+}
+
+.home-booking__arrow::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid #87beaa;
+  border-inline-start-color: transparent;
+  border-block-end-color: transparent;
+  border-radius: 50%;
+  rotate: -25deg;
+  pointer-events: none;
+}
+
+.home-booking__button:focus-visible {
+  outline: 3px solid #0d745e;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-booking__position {
+    transition:
+      left 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .home-booking__arrow::after {
+    transition: rotate 550ms ease;
+  }
+
+  .home-booking__button:hover .home-booking__arrow::after,
+  .home-booking__button:focus-visible .home-booking__arrow::after {
+    rotate: 125deg;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-page .home-booking {
+    top: 76px;
+    margin: 16px 16px;
+  }
+
+  .home-booking--docked .home-booking__position {
+    scale: 0.84;
+  }
+
+  .home-booking__button {
+    width: min(300px, calc(100vw - 32px));
+    min-height: 64px;
+  }
+}

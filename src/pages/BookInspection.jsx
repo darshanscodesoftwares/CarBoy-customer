@@ -1,3 +1,4 @@
+import { getServiceLabel } from "../utils/serviceLabels";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
@@ -407,7 +408,7 @@ export default function BookInspection() {
             <input
               id="serviceType"
               type="text"
-              value={serviceType}
+              value={getServiceLabel(serviceType)}
               readOnly
               aria-readonly="true"
             />

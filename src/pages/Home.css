@@ -6,7 +6,7 @@
   background: #c6e6d3;
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Decorative circles — same style as Vision/Mission rings */
@@ -51,6 +51,17 @@
 ------------------------------------- */
 .hero {
   padding: 20px 0 10px;
+}
+
+@media (max-width: 680px) {
+  .hero {
+    padding-top: 28px;
+    padding-bottom: 16px;
+  }
+
+  .home-page .about {
+    padding-top: 24px;
+  }
 }
 
 /* -------------------------------------
@@ -209,10 +220,10 @@
    VISION & MISSION
 ------------------------------------- */
 .vm-section {
-  max-width: 1200px;
+  max-width: 680px;
   margin: 60px auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   padding: 0 20px;
 }
@@ -220,7 +231,7 @@
 .vm-card {
   position: relative;
   overflow: hidden;
-  padding: 36px 32px;
+  padding: 26px 24px;
   border-radius: 22px;
   color: #fff;
   transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
@@ -244,8 +255,9 @@
 
 .vm-card__inner {
   display: flex;
-  align-items: flex-start;
-  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
   position: relative;
   z-index: 1;
 }
@@ -266,7 +278,8 @@
 }
 
 .vm-card__content {
-  flex: 1;
+  min-width: 0;
+  text-align: center;
 }
 
 .vm-label {
@@ -434,24 +447,13 @@
 .testimonials {
   text-align: center;
   padding: 80px 24px 64px;
-  background: linear-gradient(160deg, #f0faf6 0%, #e8f5f0 100%);
+  background: #fff;
   position: relative;
   overflow: hidden;
 }
 
-.testimonials::before {
-  content: "";
-  position: absolute;
-  top: -80px;
-  right: -80px;
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(13,116,94,0.08) 0%, transparent 70%);
-  pointer-events: none;
-}
-
 .testimonial-title {
-  font-size: 2rem;
+  font-size: 28px;
   font-weight: 800;
   margin-bottom: 36px;
   letter-spacing: -0.03em;
@@ -567,7 +569,7 @@
    VIDEO TESTIMONIALS
 ------------------------------------- */
 .video-testimonials {
-  background: #cfe0d4;
+  background: #fff;
   padding: 48px 24px 40px;
   display: flex;
   flex-direction: column;
@@ -577,9 +579,14 @@
   overflow: hidden;
 }
 
+.testimonials + .inspection-brands {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .vt-heading {
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 800;
   color: #1a3a2a;
   letter-spacing: -0.02em;
   margin: 0;
@@ -738,22 +745,41 @@
 /* -------------------------------------
    CTA BANNER
 ------------------------------------- */
-.cta-banner-wrap {
-  background: linear-gradient(160deg, #f0faf6 0%, #e8f5f0 100%);
-  padding: 60px 24px 60px;
+.site-footer--with-banner {
+  margin-top: 0;
+  padding-top: 60px;
+}
+
+.site-footer--with-banner .cta-banner {
+  margin-bottom: 100px;
 }
 
 .cta-banner {
-  background: linear-gradient(135deg, #0d745e, #2aa588);
+  position: relative;
+  background: #e2f4ed url("../assets/mint-inspection-banner.png") center / 105% 150% no-repeat;
   padding: 56px 24px;
   text-align: center;
-  color: white;
+  color: #153d33;
   border-radius: 18px;
   max-width: 1100px;
   margin: 0 auto;
   box-shadow:
     0 6px 24px rgba(13, 116, 94, 0.22),
     0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+
+/* Soften the logo embedded in the banner artwork. */
+.cta-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(150px, 23%, 260px);
+  height: 80px;
+  border-radius: 18px 0 0 0;
+  background: radial-gradient(ellipse at 35% 35%, rgba(224, 244, 236, 0.64) 0%, rgba(224, 244, 236, 0.48) 45%, transparent 78%);
+  pointer-events: none;
 }
 
 .cta-banner h2 {
@@ -768,22 +794,28 @@
   font-size: 16px;
 }
 
-.cta-banner-btn {
+.inspection-booking-button {
   background: #fff;
   color: #0d745e;
-  padding: 13px 28px;
+  padding: 13px clamp(12px, calc(5vw - 4px), 28px);
   border-radius: 10px;
+  font-family: inherit;
   font-size: 15px;
   font-weight: 700;
-  border: none;
+  border: 1px solid #b8d8cc;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
               box-shadow 0.3s ease;
 }
 
-.cta-banner-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+.inspection-booking-button:hover {
+  background: #f2fbf7;
+  box-shadow: 0 4px 12px rgba(13, 116, 94, 0.14);
+}
+
+.inspection-booking-button:focus-visible {
+  outline: 2px solid #0d745e;
+  outline-offset: 3px;
 }
 
 /* -------------------------------------
@@ -1029,7 +1061,7 @@
   }
 
   .why-title {
-    font-size: 22px;
+    font-size: 21px;
     margin-bottom: 28px;
   }
 
@@ -1067,7 +1099,7 @@
   }
 
   .testimonial-title {
-    font-size: 22px;
+    font-size: 21px;
     margin-bottom: 20px;
   }
 
@@ -1111,26 +1143,44 @@
 
   /* ── CTA Banner ── */
   .cta-banner {
-    margin: 32px 16px 24px;
-    padding: 36px 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 auto;
+    padding: 0 0 24px;
     border-radius: 14px;
+    background: #e2f4ed;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: "";
+    grid-area: 1 / 1;
+    height: clamp(124px, 39vw, 176px);
+    background: url("../assets/mint-inspection-banner.png") center / 109% auto no-repeat;
+  }
+
+  .cta-banner .inspection-booking-button {
+    grid-area: 1 / 1;
+    place-self: end center;
+    position: relative;
+    max-width: calc(100% - 24px);
+    margin-bottom: 12px;
   }
 
   .cta-banner h2 {
+    grid-row: 2;
+    margin: 18px 16px 8px;
+    font-size: 21px;
+  }
+
+  .vt-heading {
     font-size: 21px;
   }
 
   .cta-banner p {
+    grid-row: 3;
     font-size: 14.5px;
-    margin-bottom: 18px;
-  }
-
-  .cta-banner-btn {
-    display: inline-block;
-    width: auto;
-    padding: 14px 36px;
-    font-size: 15px;
-    border-radius: 10px;
+    margin: 0 16px;
   }
 
   /* ── Footer ── */
@@ -1302,25 +1352,29 @@
   }
 }
 
-/* WhatsApp floating button */
-.whatsapp-float {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 999;
-  width: 52px;
-  height: 52px;
-  background: #25D366;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  text-decoration: none;
+@media (max-width: 768px) {
+  .vt-nav { width: 100%; max-width: 520px; gap: 8px; }
+  .vt-player-wrap { min-width: 0; flex: 1; }
+  .vt-arrow { width: 36px; height: 36px; }
 }
 
-.whatsapp-float:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+/* Client introduction to the inspection process. */
+.home-page .inspection-process:has(+ .inspection-video) {
+  margin-bottom: 0;
+  padding-bottom: 26px;
+}
+.inspection-video {
+  padding: 16px 24px 24px;
+  text-align: center;
+}
+.inspection-video__inner { max-width: 760px; margin: 0 auto; }
+.inspection-video__intro h2 { margin: 0 0 10px; color: #153d33; font-size: 28px; font-weight: 800; }
+.inspection-video__intro p { margin: 0 0 24px; color: #405c51; }
+.inspection-video__player { overflow: hidden; border-radius: 18px; background: #123b31; box-shadow: 0 12px 28px rgba(13, 74, 54, 0.13); }
+.inspection-video__player video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+@media (max-width: 768px) {
+  .inspection-video { padding: 16px 16px 16px; }
+  .inspection-video__intro h2 { font-size: 21px; }
+  .inspection-video__intro p { font-size: 14px; margin-bottom: 18px; }
+  .inspection-video__player { border-radius: 14px; }
 }

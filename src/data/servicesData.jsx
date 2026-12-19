@@ -4,7 +4,7 @@ export const servicesList = [
     path: "/services/pdi",
   },
   {
-    title: "Used-Car Inspection (UCI)",
+    title: "Used Car Inspection (UCI)",
     path: "/services/uci",
   },
   {

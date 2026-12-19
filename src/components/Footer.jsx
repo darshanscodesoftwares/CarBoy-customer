@@ -2,13 +2,14 @@ import { FaInstagram, FaFacebookF, FaYoutube, FaWhatsapp, FaPhoneAlt, FaMapMarke
 import scodeLogoImg from "../assets/scode_logo1.08c34b3ca986e78af1cd.png";
 import "./Footer.css";
 
-export default function Footer() {
+export default function Footer({ children }) {
   return (
-    <footer className="site-footer">
+    <footer className={`site-footer${children ? " site-footer--with-banner" : ""}`}>
+      {children}
       <div className="site-footer__inner">
         <div className="site-footer__brand">
           <h3 className="site-footer__logo"><span className="logo-my">MY</span><span className="logo-carboy">CARBOY</span></h3>
-          <p className="site-footer__tagline">South India's No.1 Growing Car Certification Company</p>
+          <p className="site-footer__tagline">Inspect.Analyse.Buy</p>
         </div>
 
         <div className="site-footer__contact">
@@ -18,12 +19,12 @@ export default function Footer() {
           </div>
           <div className="site-footer__contact-item">
             <FaMapMarkerAlt className="site-footer__icon" />
-            <span>Head Office: 161, Big Bazaar Street, TownHall, Coimbatore-641001</span>
+            <span>Head Office: 410, 4th Floor, Maruti Towers, Trichy Road, Coimbatore – 641018</span>
           </div>
         </div>
 
         <div className="site-footer__social">
-          <a href="https://www.instagram.com/mycarboy.in?igsh=cWkyNjhlMGVoMnQ1" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">
+          <a href="https://www.instagram.com/mycarboy.in?igsh=cWkyNjhlMGVoMnQ1" target="_blank" rel="noopener noreferrer" className="site-footer__social-link" aria-label="Visit MYCARBOY on Instagram">
             <FaInstagram />
           </a>
           <a href="https://www.facebook.com/share/1K7Avc8TaP/" target="_blank" rel="noopener noreferrer" className="site-footer__social-link">

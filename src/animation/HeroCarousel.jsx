@@ -1,177 +1,146 @@
-import { useState, useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
-import { useNavigate } from "react-router-dom";
+import { useLayoutEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import InspectionBookingButton from "../components/InspectionBookingButton";
 import "./HeroCarousel.css";
 
-const SERVICE_LABELS = {
-  PDI: "Pre-Delivery Inspection",
-  UCI: "Used-Car Inspection",
-  VSH: "Vehicle Service History",
-};
+const SLIDE_DURATION = 4;
 
 export default function HeroCarousel({ slides }) {
-  const navigate = useNavigate();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [imagesReady, setImagesReady] = useState(false);
-  const [confirmSlide, setConfirmSlide] = useState(null);
-  const intervalRef = useRef(null);
-  const touchedRef = useRef(false);
+  const [selection, setSelection] = useState({ current: 0, previous: -1 });
+  const [loadedImages, setLoadedImages] = useState(() => new Set());
+  const [hovered, setHovered] = useState(false);
+  const [reading, setReading] = useState(false);
+  const [touchPaused, setTouchPaused] = useState(false);
+  const progressRef = useRef(null);
+  const progressTweenRef = useRef(null);
+  const playbackPausedRef = useRef(false);
 
-  // Preload every slide image on mount so the carousel doesn't stutter
-  // through partial loads on first open. Auto-advance only starts once
-  // every slide's image is in the browser cache.
-  useEffect(() => {
-    if (!slides?.length) return;
-    let loaded = 0;
-    let cancelled = false;
-    const finish = () => {
-      loaded += 1;
-      if (!cancelled && loaded === slides.length) setImagesReady(true);
-    };
-    slides.forEach((slide) => {
-      if (!slide?.image) {
-        finish();
-        return;
-      }
-      const img = new Image();
-      img.onload = finish;
-      img.onerror = finish; // advance even on error; don't block the UI
-      img.src = slide.image;
+  const current = slides.length ? selection.current % slides.length : 0;
+  const next = slides.length ? (current + 1) % slides.length : 0;
+  const currentImage = slides[current]?.image;
+  const nextImage = slides[next]?.image;
+  const currentReady = !currentImage || loadedImages.has(currentImage);
+  const nextReady = !nextImage || loadedImages.has(nextImage);
+
+  const markImageReady = (image) => {
+    setLoadedImages((loaded) => loaded.has(image) ? loaded : new Set(loaded).add(image));
+  };
+
+  useLayoutEffect(() => {
+    playbackPausedRef.current = hovered || reading || touchPaused;
+    progressTweenRef.current?.paused(playbackPausedRef.current);
+  }, [hovered, reading, touchPaused]);
+
+  useLayoutEffect(() => {
+    if (slides.length < 2 || !currentReady || !nextReady) return;
+    const motion = gsap.matchMedia();
+
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const progress = gsap.fromTo(progressRef.current, { scaleX: 0 }, {
+        scaleX: 1,
+        duration: SLIDE_DURATION,
+        ease: "none",
+        paused: playbackPausedRef.current,
+        onComplete: () => setSelection({ current: next, previous: current }),
+      });
+      progressTweenRef.current = progress;
+
+      return () => {
+        progress.kill();
+        progressTweenRef.current = null;
+      };
     });
-    return () => { cancelled = true; };
-  }, [slides]);
 
-  useEffect(() => {
-    if (!paused && imagesReady && !confirmSlide) {
-      startAutoPlay();
-    }
-    return stopAutoPlay;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, paused, imagesReady, confirmSlide]);
+    return () => motion.revert();
+  }, [current, currentImage, currentReady, next, nextReady, slides.length]);
 
-  const startAutoPlay = () => {
-    stopAutoPlay();
-    intervalRef.current = setInterval(() => {
-      setIndex((prev) => (prev + 1) % slides.length);
-    }, 2700);
-  };
-
-  const stopAutoPlay = () => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
-  };
-
-  const handleTap = () => {
-    touchedRef.current = true;
-    setPaused((prev) => !prev);
-    setTimeout(() => { touchedRef.current = false; }, 400);
-  };
+  if (!slides.length) return null;
 
   return (
     <div
-      className={`hero-carousel${paused ? " hero-carousel--paused" : ""}`}
-      onTouchStart={handleTap}
+      className="hero-carousel"
+      role="region"
+      aria-label="Featured services"
+      onMouseMove={(event) => {
+        if (!window.matchMedia("(hover: hover)").matches) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const overImageSide = event.clientX >= bounds.left + bounds.width / 2;
+        const overBookingButton = Boolean(event.target.closest(".inspection-booking-button"));
+        setHovered(overImageSide || overBookingButton);
+      }}
+      onMouseLeave={() => setHovered(false)}
+      onClick={(event) => {
+        if (window.matchMedia("(hover: none) and (max-width: 680px)").matches && !event.target.closest("button, a")) {
+          setTouchPaused((value) => !value);
+        }
+      }}
     >
-
-      <div className="hero-content"
-        onMouseEnter={() => { if (!touchedRef.current) { stopAutoPlay(); setPaused(true); } }}
-        onMouseLeave={() => { if (!touchedRef.current) setPaused(false); }}
-      >
-        {/* key remounts the text block on every slide change so the slide-in
-            animation re-fires — mirrors the image's slide-in-right but from
-            the opposite direction so the two halves feel coordinated. */}
-        <div key={index} className="hero-text slide-in-left">
-          <h1 className="hero-heading">
-            {slides[index].title}{" "}
-            <span className="hero-highlight">{slides[index].highlight}</span>
-          </h1>
-
-          <p className="hero-description">{slides[index].description}</p>
-        </div>
-
-        <div className="hero-buttons">
-          {slides[index].serviceType ? (
-            <button
-              className="primary-btn"
-              onClick={() => setConfirmSlide(slides[index])}
-            >
-              Book Inspection Now →
-            </button>
-          ) : (
-            <button className="primary-btn" disabled>
-              Coming Soon
-            </button>
-          )}
-          <button className="outline-btn" onClick={() => navigate("/services")}>
-            View All Services
-          </button>
-        </div>
-      </div>
-
-      <div className="hero-image-wrapper" aria-hidden={false}>
-        {/* key changes on index so the img mounts fresh and animation runs */}
-        <img
-          key={index}
-          src={slides[index].image}
-          className="hero-image slide-in-right"
-          alt="service"
-          draggable={false}
-        />
-      </div>
-
-      <div className="hero-dots">
-        {slides.map((_, i) => (
-          <span
-            key={i}
-            className={`dot ${i === index ? "active" : ""}`}
-            onClick={() => setIndex(i)}
-            role="button"
-            aria-label={`Go to slide ${i + 1}`}
-          />
+      <div className="hero-carousel__visual" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <div
+            key={index}
+            className={`hero-carousel__frame${index === current ? " is-current" : index === selection.previous ? " is-previous" : ""}`}
+          >
+            {slide.image && (
+              <img
+                src={slide.image}
+                alt=""
+                draggable={false}
+                fetchPriority={index === 0 ? "high" : "low"}
+                onLoad={() => markImageReady(slide.image)}
+                onError={() => markImageReady(slide.image)}
+              />
+            )}
+          </div>
         ))}
       </div>
 
-      {confirmSlide && createPortal(
-        <div className="service-confirm-overlay" onClick={() => setConfirmSlide(null)}>
-          <div className="service-confirm-modal" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="service-confirm-close"
-              onClick={() => setConfirmSlide(null)}
-              aria-label="Close"
+      <div
+        className="hero-carousel__content"
+        onFocus={(event) => { if (event.target.matches(":focus-visible")) setReading(true); }}
+        onBlur={() => setReading(false)}
+      >
+        <div className="hero-carousel__copy">
+          {slides.map((slide, index) => (
+            <div
+              key={index}
+              className={`hero-carousel__slide${index === current ? " is-current" : ""}`}
+              aria-hidden={index !== current}
             >
-              ×
-            </button>
-            <div className="service-confirm-tag">{confirmSlide.serviceType}</div>
-            <h3 className="service-confirm-title">
-              {SERVICE_LABELS[confirmSlide.serviceType] || confirmSlide.highlight}
-            </h3>
-            <p className="service-confirm-blurb">
-              {confirmSlide.popupBlurb || confirmSlide.description}
-            </p>
-            <div className="service-confirm-actions">
-              <button
-                type="button"
-                className="service-confirm-cancel"
-                onClick={() => setConfirmSlide(null)}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="service-confirm-continue"
-                onClick={() => {
-                  const type = confirmSlide.serviceType;
-                  setConfirmSlide(null);
-                  navigate(`/book-inspection?type=${type}`);
-                }}
-              >
-                Continue to Booking →
-              </button>
+              <h1>
+                {slide.title}
+                {slide.highlight && <span>{slide.highlight}</span>}
+              </h1>
+              <p>{slide.description}</p>
             </div>
-          </div>
-        </div>,
-        document.body
+          ))}
+        </div>
+        <InspectionBookingButton
+          serviceType={slides[current].serviceType === "VSH" ? "VSH" : undefined}
+          label={slides[current].serviceType === "VSH" ? "Check Service History" : undefined}
+        />
+      </div>
+
+      {slides.length > 1 && (
+        <div className={`hero-carousel__controls${hovered || touchPaused ? " is-paused" : ""}`} aria-label="Carousel controls">
+          <span className="hero-carousel__paused" aria-hidden={!hovered && !touchPaused}>Paused</span>
+          {slides.map((slide, index) => (
+            <button
+              key={index}
+              className="hero-carousel__indicator"
+              type="button"
+              aria-label={`Go to slide ${index + 1}: ${slide.highlight || slide.title}`}
+              aria-current={index === current ? "true" : undefined}
+              onClick={() => {
+                if (current !== index) setSelection({ current: index, previous: current });
+              }}
+            >
+              <span className="hero-carousel__track">
+                {index === current && <span ref={progressRef} className="hero-carousel__progress" />}
+              </span>
+            </button>
+          ))}
+        </div>
       )}
     </div>
   );

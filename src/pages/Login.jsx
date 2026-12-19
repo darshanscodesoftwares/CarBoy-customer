@@ -5,6 +5,7 @@ import AppleSignin from "react-apple-signin-auth";
 import { useAuth } from "../contexts/AuthContext";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
+import { MdVisibility, MdVisibilityOff } from "react-icons/md";
 import "./Auth.css";
 
 export default function Login() {
@@ -17,6 +18,7 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const validate = () => {
     const nextErrors = {};
@@ -161,13 +163,18 @@ export default function Login() {
 
           <div className="auth-card__field">
             <label htmlFor="password">Password</label>
+            <div className="auth-card__password">
             <input
               id="password"
-              type="password"
+              type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
               value={form.password}
               onChange={(e) => handleChange("password", e.target.value)}
             />
+            <button type="button" className="auth-card__password-toggle" aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>
+              {showPassword ? <MdVisibilityOff /> : <MdVisibility />}
+            </button>
+            </div>
             {errors.password && <span className="auth-card__field-error">{errors.password}</span>}
           </div>
 

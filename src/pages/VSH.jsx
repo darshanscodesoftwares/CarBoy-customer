@@ -9,7 +9,7 @@ import api from "../services/api";
 import PaymentModal from "../modules/bookingFlow/PaymentModal";
 import "./VSH.css";
 
-import heroImg from "../assets/1309.jpg";
+import heroImg from "../assets/vsh-workshop-professional.png";
 import img1 from "../assets/16351.jpg";
 import img2 from "../assets/21186.jpg";
 

@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
-import { Routes, Route, Link } from "react-router-dom";
-import { FaArrowRightLong } from "react-icons/fa6";
-import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
+import { Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
+import { HiOutlineHome, HiOutlineViewGrid, HiOutlinePhone, HiOutlineInformationCircle, HiX } from "react-icons/hi";
 import { IoChevronForward } from "react-icons/io5";
+import { FaInstagram, FaWhatsapp, FaRegUserCircle } from "react-icons/fa";
 
 import { useAuth } from "./contexts/AuthContext";
 import { ProtectedRoute, PublicRoute } from "./components/ProtectedRoute";
@@ -28,9 +28,21 @@ import Profile from "./pages/Profile";
 
 export default function App() {
   const { isAuthenticated, user } = useAuth();
+  const { pathname } = useLocation();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [locked, setLocked] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileServicesOpen) return;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMobileServicesOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [mobileServicesOpen]);
 
   const closeDropdown = (e) => {
     e.stopPropagation();
@@ -45,7 +57,6 @@ export default function App() {
   };
 
   const closeMobileMenu = () => {
-    setMobileMenuOpen(false);
     setServicesOpen(false);
     setLocked(false);
   };
@@ -56,22 +67,13 @@ export default function App() {
       <nav className="navbar">
         <Link to="/" className="logo-link"><h1 className="logo"><span className="logo-my">MY</span><span className="logo-carboy">CARBOY</span></h1></Link>
 
-        {/* Hamburger button - mobile only */}
-        <button
-          className="hamburger"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <HiX size={26} /> : <HiOutlineMenuAlt3 size={26} />}
-        </button>
+        <div className="mobile-nav-actions">
+          <button type="button" className={`mobile-services-trigger${pathname.startsWith("/services") || mobileServicesOpen ? " is-active" : ""}`} aria-expanded={mobileServicesOpen} aria-controls="mobile-services-panel" onClick={() => setMobileServicesOpen(true)}>
+            <HiOutlineViewGrid aria-hidden="true" /><span>Services</span>
+          </button>
+        </div>
 
-        {/* Overlay for mobile menu */}
-        <div
-          className={`mobile-overlay ${mobileMenuOpen ? "mobile-overlay--visible" : ""}`}
-          onClick={closeMobileMenu}
-        />
-
-        <ul className={`nav-links ${mobileMenuOpen ? "nav-links--open" : ""}`}>
+        <ul className="nav-links">
           <li>
             <Link to="/" onClick={closeMobileMenu}>Home</Link>
           </li>
@@ -103,18 +105,15 @@ export default function App() {
               </Link>
 
               <Link to="/services/uci" onClick={(e) => { closeDropdown(e); closeMobileMenu(); }}>
-                <li>Used-Car Inspection (UCI)</li>
+                <li>Used Car Inspection (UCI)</li>
               </Link>
 
               <Link to="/services/vsh" onClick={(e) => { closeDropdown(e); closeMobileMenu(); }}>
                 <li>Vehicle Service History (VSH)</li>
               </Link>
+              {/* Sell Your Car is temporarily hidden. */}
 
-              <Link className="view-services" to="/services" onClick={(e) => { closeDropdown(e); closeMobileMenu(); }}>
-                <li className="view-services-link">
-                  View all services <FaArrowRightLong />
-                </li>
-              </Link>
+
             </ul>
           </li>
 
@@ -144,6 +143,30 @@ export default function App() {
         </ul>
       </nav>
 
+      {mobileServicesOpen && (
+        <div className="mobile-services-overlay" onClick={() => setMobileServicesOpen(false)}>
+          <aside id="mobile-services-panel" className="mobile-services-panel" aria-label="Services" onClick={(event) => event.stopPropagation()}>
+            <div className="mobile-services-panel__header">
+              <h2>Services</h2>
+              <button type="button" aria-label="Close services" onClick={() => setMobileServicesOpen(false)}><HiX aria-hidden="true" /></button>
+            </div>
+            <nav aria-label="Service pages">
+              <Link to="/services/pdi" onClick={() => setMobileServicesOpen(false)}>Pre-Delivery Inspection (PDI)</Link>
+              <Link to="/services/uci" onClick={() => setMobileServicesOpen(false)}>Used Car Inspection (UCI)</Link>
+              <Link to="/services/vsh" onClick={() => setMobileServicesOpen(false)}>Vehicle Service History (VSH)</Link>
+
+            </nav>
+          </aside>
+        </div>
+      )}
+
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        <NavLink to="/" end><HiOutlineHome aria-hidden="true" /><span>Home</span></NavLink>
+        <NavLink to="/contact"><HiOutlinePhone aria-hidden="true" /><span>Contact</span></NavLink>
+        <NavLink to="/about"><HiOutlineInformationCircle aria-hidden="true" /><span>About</span></NavLink>
+        <NavLink to={isAuthenticated ? "/profile" : "/login"}><FaRegUserCircle aria-hidden="true" /><span>{isAuthenticated ? "Profile" : "Sign In"}</span></NavLink>
+      </nav>
+
       {/* ROUTES */}
       <Routes>
         <Route path="/" element={<Home />} />
@@ -167,6 +190,14 @@ export default function App() {
         <Route path="/book-inspection" element={<BookingFlowPage />} />
         <Route path="/booking-success" element={<ProtectedRoute><BookingSuccess /></ProtectedRoute>} />
       </Routes>
+      <div className="floating-social" aria-label="Social links">
+        <a href="https://www.instagram.com/mycarboy.in?igsh=cWkyNjhlMGVoMnQ1" target="_blank" rel="noopener noreferrer" className="floating-social__instagram" aria-label="Visit MYCARBOY on Instagram">
+          <FaInstagram aria-hidden="true" />
+        </a>
+        <a href="https://wa.me/919384820218" target="_blank" rel="noopener noreferrer" className="floating-social__whatsapp" aria-label="Chat on WhatsApp">
+          <FaWhatsapp aria-hidden="true" />
+        </a>
+      </div>
     </div>
   );
 }

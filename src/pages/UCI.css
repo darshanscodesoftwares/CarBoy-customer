@@ -11,7 +11,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(65%);
+    object-position: center 42%;
+    filter: brightness(90%);
 }
 
 .uci-hero-content {
@@ -230,7 +231,8 @@
     opacity: 0.92;
 }
 
-.uci-sample-report__link {
+.uci-sample-report__link,
+.uci-sample-report__link:visited {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -245,6 +247,11 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.uci-sample-report__link:focus-visible {
+    outline: 3px solid #b2fdef;
+    outline-offset: 3px;
+}
+
 .uci-sample-report__link:hover {
     background: #b2fdeff3;
     color: #062c25;
@@ -256,6 +263,10 @@
 @media (max-width: 768px) {
     .uci-hero {
         height: 280px;
+    }
+
+    .uci-hero-img {
+        object-position: 65% center;
     }
 
     .uci-hero-content {
@@ -371,4 +382,29 @@
         width: 100%;
         justify-content: center;
     }
+}
+
+/* Match the site's inspection booking buttons. */
+.uci-book-btn {
+    background: #fff;
+    color: #0d745e;
+    border: 1px solid #b8d8cc;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.uci-book-btn:hover {
+    background: #f2fbf7;
+    box-shadow: 0 4px 12px rgba(13, 116, 94, 0.14);
+}
+
+.uci-book-btn:focus-visible {
+    outline: 2px solid #0d745e;
+    outline-offset: 3px;
+}
+
+.uci-card p strong {
+    color: #075641;
 }

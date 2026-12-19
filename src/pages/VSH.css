@@ -15,7 +15,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(55%);
+  object-position: center;
+  filter: brightness(90%);
 }
 
 .vsh-hero-content {
@@ -310,6 +311,10 @@
 
 /* -------------------- RESPONSIVE -------------------- */
 @media (max-width: 860px) {
+  .vsh-hero-img {
+    object-position: 68% center;
+  }
+
   .vsh-content {
     flex-direction: column;
     padding: 28px 20px;
