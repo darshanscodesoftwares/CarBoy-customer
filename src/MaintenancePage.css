@@ -1,0 +1,62 @@
+.maintenance-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f6f8f8;
+  color: #19343a;
+  text-align: center;
+}
+
+.maintenance-content {
+  width: min(100%, 570px);
+}
+
+.maintenance-brand {
+  margin: 0;
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.maintenance-brand span { color: #238b88; }
+
+.maintenance-line {
+  width: 44px;
+  height: 4px;
+  margin: 36px auto;
+  border-radius: 4px;
+  background: #238b88;
+}
+
+.maintenance-content h1 {
+  margin: 0;
+  font-size: clamp(32px, 7vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.maintenance-message {
+  margin: 22px auto 30px;
+  max-width: 440px;
+  color: #52686c;
+  font-size: clamp(16px, 2.5vw, 18px);
+  line-height: 1.6;
+}
+
+.maintenance-phone {
+  display: inline-block;
+  padding: 16px 28px;
+  border-radius: 8px;
+  background: #207d7a;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.maintenance-phone:hover { background: #176663; }
+.maintenance-phone:focus-visible { outline: 3px solid #19343a; outline-offset: 4px; }
+.maintenance-hint { margin: 12px 0 0; color: #728487; font-size: 13px; }

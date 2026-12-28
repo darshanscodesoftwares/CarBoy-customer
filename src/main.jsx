@@ -7,6 +7,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AuthProvider } from "./contexts/AuthContext.jsx";
 import BookingSelectionProvider from "./components/BookingSelectionProvider";
+import MaintenancePage from "./MaintenancePage.jsx";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
 
@@ -15,6 +16,7 @@ if (/^\/services\/(pdi|uci|vsh)\/?$/.test(window.location.pathname)) {
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(
+  import.meta.env.VITE_MAINTENANCE_MODE === "true" ? <MaintenancePage /> : (
   <HelmetProvider>
     <BrowserRouter>
       <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
@@ -26,4 +28,5 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       </GoogleOAuthProvider>
     </BrowserRouter>
   </HelmetProvider>
+  )
 );
