@@ -280,6 +280,31 @@
   opacity: 0.7;
 }
 
+/* Draw the dropdown list inside the page where the browser supports it.
+   The native popup can open under the pointer and pick an option by itself. */
+@supports (appearance: base-select) {
+  .book-inspection__field select,
+  .book-inspection__field select::picker(select) {
+    appearance: base-select;
+  }
+
+  .book-inspection__field select::picker(select) {
+    max-height: min(320px, 45vh);
+    overflow-y: auto;
+    margin-block: 4px;
+    padding: 4px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 11px;
+    background: var(--color-card);
+    box-shadow: var(--shadow-md);
+  }
+
+  .book-inspection__field option {
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+}
+
 .book-inspection__field textarea {
   resize: vertical;
   min-height: 100px;
