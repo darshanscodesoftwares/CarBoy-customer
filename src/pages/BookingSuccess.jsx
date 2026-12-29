@@ -29,9 +29,6 @@ export default function BookingSuccess() {
         <div className="booking-success__icon">{content.icon}</div>
         <h1>{content.title}</h1>
         {content.subtitle && <p className="booking-success__subtitle">{content.subtitle}</p>}
-        <p className="booking-success__request-id">
-          Request ID: <strong>{requestId || "Pending"}</strong>
-        </p>
         <p className="booking-success__desc">{content.description}</p>
       </div>
     </div>

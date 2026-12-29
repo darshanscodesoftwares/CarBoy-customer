@@ -39,10 +39,13 @@ export function useVehicleMaster() {
 
       const res = await api.get(`/api/customer/vehicle-master/brands/${brandId}/models`);
 
-      setModels(res.data.data || []);
+      const list = res.data.data || [];
+      setModels(list);
+      return list;
     } catch (err) {
       setError("Failed to load vehicle models");
       setModels([]);
+      return null;
     } finally {
       setLoadingModels(false);
     }

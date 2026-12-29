@@ -107,12 +107,22 @@ export default function BookingFlowPage() {
     }));
   }, [bookingState, currentStep, serviceType]);
 
-  // Re-fetch models if restoring from session with a brand selected
+  // Load models whenever the brand changes, including when a saved booking is
+  // restored. The price comes from this list, so a saved car must be in it.
   useEffect(() => {
-    if (bookingState.vehicleBrandId) {
-      fetchModels(bookingState.vehicleBrandId);
-    }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    const { vehicleBrandId, vehicleModelId, vehicleModel } = bookingState;
+    if (!vehicleBrandId) return;
+    fetchModels(vehicleBrandId).then((list) => {
+      if (!list || !vehicleModelId || list.some((m) => m.id === vehicleModelId)) return;
+      const sameName = list.find((m) => m.name === vehicleModel);
+      setBookingState((prev) => ({
+        ...prev,
+        vehicleModelId: sameName?.id || "",
+        vehicleModel: sameName?.name || "",
+      }));
+      if (!sameName) setCurrentStep(1);
+    });
+  }, [bookingState.vehicleBrandId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleAddOnDecision = (accepted, regNo = "") => {
     const updatedBooking = {
@@ -488,7 +498,6 @@ export default function BookingFlowPage() {
             loadingModels={loadingModels}
             errors={errors}
             vehicleError={vehicleError}
-            onFetchModels={fetchModels}
             getYearOptions={getYearOptions}
           />
         )}

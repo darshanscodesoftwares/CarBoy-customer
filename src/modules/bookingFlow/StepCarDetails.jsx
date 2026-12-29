@@ -13,7 +13,6 @@ export default function StepCarDetails({
   loadingModels,
   errors,
   vehicleError,
-  onFetchModels,
   getYearOptions,
 }) {
   const handleBrandChange = (e) => {
@@ -21,10 +20,6 @@ export default function StepCarDetails({
     const selectedBrand = brands.find((b) => b.id === selectedBrandId);
 
     onBrandChange(selectedBrandId, selectedBrand?.name || "");
-
-    if (selectedBrandId) {
-      onFetchModels(selectedBrandId);
-    }
   };
 
   const handleModelChange = (e) => {

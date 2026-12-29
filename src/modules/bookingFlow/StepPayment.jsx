@@ -172,7 +172,7 @@ export default function StepPayment({
         <div className="booking-flow__summary-divider" />
 
         {/* VSH Add-on toggle — UCI only, before payment is initiated */}
-        {serviceType === "UCI" && !requestId && onAddOnToggle && (
+        {serviceType === "UCI" && basePrice > 0 && !requestId && onAddOnToggle && (
           <div className="booking-flow__summary-section">
             <div className="addon-toggle">
               {addOnVSH ? (
@@ -209,7 +209,7 @@ export default function StepPayment({
         )}
 
         {/* Coupon Code Section — full payment only */}
-        {fullPrice > 0 && paymentStatus !== "PAID" && paymentType === "FULL" && (
+        {basePrice > 0 && paymentStatus !== "PAID" && paymentType === "FULL" && (
           <div className="booking-flow__summary-section coupon-section">
             <h3>Have a coupon code?</h3>
             {appliedCoupon ? (
@@ -266,7 +266,7 @@ export default function StepPayment({
         )}
 
         {/* Payment Type Selection */}
-        {fullPrice > 0 && paymentStatus !== "PAID" && (
+        {basePrice > 0 && paymentStatus !== "PAID" && (
           <div className="booking-flow__summary-section">
             <h3>Choose Payment Option</h3>
             <div className="payment-type-options">
@@ -330,7 +330,7 @@ export default function StepPayment({
         </p>
       </div>
 
-      {fullPrice > 0 && paymentStatus !== "PAID" && (
+      {basePrice > 0 && paymentStatus !== "PAID" && (
         <label className="terms-checkbox">
           <input
             type="checkbox"
@@ -346,7 +346,7 @@ export default function StepPayment({
         </label>
       )}
 
-      {fullPrice > 0 ? (
+      {basePrice > 0 ? (
         <button
           type="button"
           className="book-inspection__primary-btn booking-flow__confirm-button"
@@ -357,7 +357,11 @@ export default function StepPayment({
             ? "Payment Confirmed ✓"
             : `Pay ₹${(paymentType === "PARTIAL" ? effectivePartialPrice : effectivePrice).toLocaleString("en-IN")}`}
         </button>
-      ) : null}
+      ) : (
+        <p className="booking-flow__error-message">
+          We couldn't load the price for your car. Please refresh the page, or go back and select your car again.
+        </p>
+      )}
 
       {showPaymentModal && requestId && (
         <PaymentModal
