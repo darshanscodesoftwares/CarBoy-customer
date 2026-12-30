@@ -625,12 +625,6 @@
 }
 .vt-thumb-wrap:hover .vt-thumb { transform: scale(1.02); }
 
-.vt-thumb-placeholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #0d745e, #1a4a3a);
-}
-
 .vt-play-btn {
   position: absolute;
   inset: 0;
@@ -689,6 +683,8 @@
 .vt-nav {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%; /* without this the player collapses when it has no image */
   gap: 20px;
   position: relative;
   z-index: 1;
@@ -733,8 +729,8 @@
   background: #000;
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.vt-thumb-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.vt-thumb-btn-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #0d745e55, #1a4a3a55); }
+.vt-thumb-btn img,
+.vt-thumb-btn video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .vt-thumb-btn--active {
   border-color: #0d745e;
   transform: scale(1.08);

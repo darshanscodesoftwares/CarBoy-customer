@@ -70,6 +70,22 @@ function fullUrl(url) {
   return `${base}${url}`;
 }
 
+// Stands in for a missing thumbnail by showing a frame from the video itself.
+// "#t=0.1" makes the browser, iOS Safari included, paint a frame without playing.
+function VideoFrame({ src, className }) {
+  return (
+    <video
+      className={className}
+      src={`${src}#t=0.1`}
+      preload="metadata"
+      muted
+      playsInline
+      tabIndex={-1}
+      aria-hidden="true"
+    />
+  );
+}
+
 export default function Home() {
   const bannerBookingRef = useRef(null);
   const [slides, setSlides] = useState(fallbackSlides);
@@ -279,7 +295,7 @@ export default function Home() {
                   {currentV?.thumbnailUrl ? (
                     <img src={buildVideoUrl(currentV.thumbnailUrl)} alt={currentV.name} className="vt-thumb" />
                   ) : (
-                    <div className="vt-thumb-placeholder" />
+                    <VideoFrame className="vt-thumb" src={buildVideoUrl(currentV?.videoUrl)} />
                   )}
                   <div className="vt-play-btn">
                     <svg viewBox="0 0 24 24" fill="white" width="52" height="52">
@@ -316,7 +332,7 @@ export default function Home() {
                   {v.thumbnailUrl ? (
                     <img src={buildVideoUrl(v.thumbnailUrl)} alt={v.name} />
                   ) : (
-                    <div className="vt-thumb-btn-placeholder" />
+                    <VideoFrame src={buildVideoUrl(v.videoUrl)} />
                   )}
                 </button>
               ))}
